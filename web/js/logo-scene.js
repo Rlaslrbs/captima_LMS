@@ -10,7 +10,8 @@ if (fx) {
   // 로고 그림을 읽으면 CSS 로고·빛기둥을 끄고 글자판으로 바꾼다 (못 읽으면 원래 모습 그대로)
   const scene = mountScene(fx, {
     before: hint, burst: true,
-    ready() { root.classList.add("spot-ascii"); hint.textContent = "마우스나 손가락으로 휘저어 보세요 · 버튼을 다시 누르면 돌아가요"; }
+    ready() { root.classList.add("spot-ascii"); },
+    onScene(s) { hint.textContent = s && s.hint || "마우스나 손가락으로 휘저어 보세요 · 버튼을 다시 누르면 돌아가요"; }   // 장면마다 안내가 다르다
   });
   let on = false;
   new MutationObserver(() => {
