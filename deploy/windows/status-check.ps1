@@ -23,10 +23,12 @@ if ($p) {
   Select-Object LastRunTime, LastTaskResult, NextRunTime | Format-List | Out-String).Trim()
 
 "=== 4 외부 주소 ==="
-$m = Select-String -Path "$ROOT\data\logs\tunnel.err.log" -Pattern "https://[a-z0-9-]+\.trycloudflare\.com" -ErrorAction SilentlyContinue |
-  Select-Object -First 1
-if ($m) {
-  $u = [regex]::Match($m.Line, "https://[a-z0-9-]+\.trycloudflare\.com").Value
+# 고정 주소(start-all.ps1의 $TunnelName)를 쓰면 그 주소를, 아니면 로그의 임시 주소(trycloudflare)를 본다
+$fixed = "https://www.captima.xyz"
+$named = Select-String -Path "$ROOT\deploy\windows\start-all.ps1" -Pattern '^\$TunnelName = "[^"]+"' -ErrorAction SilentlyContinue
+$m = if ($named) { $null } else { Select-String -Path "$ROOT\data\logs\tunnel.err.log" -Pattern "https://[a-z0-9-]+\.trycloudflare\.com" -ErrorAction SilentlyContinue | Select-Object -First 1 }
+if ($named -or $m) {
+  $u = if ($named) { $fixed } else { [regex]::Match($m.Line, "https://[a-z0-9-]+\.trycloudflare\.com").Value }
   $u
   try {
     $r2 = Invoke-WebRequest -Uri "$u/health" -UseBasicParsing -TimeoutSec 20

@@ -8,7 +8,7 @@
 #   $Port       : 서버 포트 (기본 4000)
 
 $ErrorActionPreference = "Stop"
-$TunnelName = ""
+$TunnelName = "munje-note"   # 고정 주소 www.captima.xyz (2026-11-29). 비우면 임시 주소(trycloudflare)
 $Port = 4000
 
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
