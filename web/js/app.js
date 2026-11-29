@@ -1,6 +1,6 @@
 // 사용자 웹 시작점: 화면 이동(라우터), 위쪽 바, 테마, 첫 접속 안내, 내 강의실(홈), 과목 둘러보기
 import { $, esc, LS, barHTML, pct, ago, toast } from "./util.js";
-import { S, api, hasDevice, createDevice, adoptDevice, loadCatalog, courseMeta, courseCounts, toggleEnroll, isEnrolled, pull, startSession, onChange, savedCount, dday, ddText } from "./store.js";
+import { S, api, hasDevice, createDevice, adoptDevice, loadCatalog, courseMeta, courseCounts, toggleEnroll, isEnrolled, pull, startSession, onChange, savedCount, dday, ddText, nextExam, examTab, examChapters, EXAMS } from "./store.js";
 import { mountCourse, REVIEW_AFTER } from "./course.js";
 import { mountMe } from "./me.js";
 import { CURRICULUM, KINDS } from "./curriculum.js";
@@ -83,9 +83,10 @@ function courseCard(c, { browse = false } = {}) {
   const k = courseCounts(c.id, c.problems); const p = pct(k); const on = isEnrolled(c.id); const sv = savedCount(c.id);
   const last = S.last[c.id];
   const col = c.color || { light: "#0066cc", dark: "#2997ff" };
-  const stats = k.done
+  const ex = examTab(c.id), exTag = ex !== "all" && examChapters(c.id, ex).length ? `<span class="ex-tag">${EXAMS[ex]} 범위</span>` : "";
+  const stats = exTag + (k.done
     ? `<span>풀이 <b>${k.done}</b>/${k.all}</span><span>정답률 <b>${p}%</b></span>${k.w ? `<span class="w">오답 <b>${k.w}</b></span>` : ""}${sv ? `<span>나중에 볼 <b>${sv}</b></span>` : ""}${k.last ? `<span>${ago(k.last)}</span>` : ""}`
-    : `<span>${c.problems}문제</span><span>${c.lang === "en" ? "영어 문제 + 한국어 번역" : "아직 안 풀었어요"}</span>`;
+    : `<span>${k.all || c.problems}문제</span><span>${c.lang === "en" ? "영어 문제 + 한국어 번역" : "아직 안 풀었어요"}</span>`);
   return `<div class="course" style="--c:${esc(col.light)};--cd:${esc(col.dark)}">
     <a class="cmain" href="/course/${c.id}" data-link>
       <span class="badge">${esc(c.short)}</span>
@@ -101,10 +102,10 @@ function courseCard(c, { browse = false } = {}) {
 // ───────── 내 강의실 (홈) ─────────
 /** 다가오는 시험: 가장 가까운 시험 하나와 남은 문제·오답 */
 function examHTML(cs) {
-  const x = cs.map(c => ({ c, n: dday(c.id) })).filter(x => x.n !== null).sort((a, b) => a.n - b.n)[0]; if (!x) return "";
-  const { c, n } = x, k = courseCounts(c.id, c.problems), col = c.color || { light: "#0066cc", dark: "#2997ff" };
+  const x = cs.map(c => ({ c, e: nextExam(c.id) })).filter(x => x.e).sort((a, b) => a.e.n - b.e.n)[0]; if (!x) return "";
+  const { c } = x, n = x.e.n, k = courseCounts(c.id, c.problems), col = c.color || { light: "#0066cc", dark: "#2997ff" };
   return `<a class="exam-big ${n <= 7 ? "soon" : ""}" href="/course/${c.id}" data-link style="--c:${esc(col.light)};--cd:${esc(col.dark)}">
-    <span class="eb-d"><small>시험까지</small><b>${ddText(n)}</b></span>
+    <span class="eb-d"><small>${x.e.label}까지</small><b>${ddText(n)}</b></span>
     <span class="eb-t"><b>${esc(c.name)}</b><span>안 푼 문제 ${k.all - k.done}개${k.w ? ` · 오답 ${k.w}개` : ""}</span></span><i aria-hidden="true">›</i></a>`;
 }
 /** 복습할 오답: 틀린 지 하루가 지난 문제를 과목별로 센다 (간격을 두고 다시 꺼내 풀기) */

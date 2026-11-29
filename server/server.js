@@ -8,7 +8,7 @@ import { randomBytes, randomInt, createHash } from "node:crypto";
 import { gzipSync, brotliCompressSync, constants as Z } from "node:zlib";
 import { db, ROOT, DATA, now, J, tx, importPack, checkPack, coursePayload, problemStats, overview, versionStats, activity, backup, listBackups, BACKUP_DIR, aiSave, aiSetUserVerdict, aiStats, carryTags } from "./db.js";
 import * as ai from "./ai.js";
-import { initInsight, getSnap, makeSnap, overview as insightOverview, courseVisible, warmUp } from "./insight/report.js";
+import { initInsight, getSnap, makeSnap, overview as insightOverview, courseVisible, warmUp, EXAMS } from "./insight/report.js";
 import { insightAdmin, initTagger } from "./insight/admin.js";
 
 const PORT = +process.env.PORT || 4000;
@@ -177,11 +177,12 @@ function serveStatic(req, res, base, rel, pub = false) {
 
 // ───────── 사용자 API ─────────
 const INSIGHT_DEV = process.env.INSIGHT_DEV === "1";
-function insightRoute(m, d, fn) {
-  const cid = +m.cid;
+function insightRoute(m, d, fn, q) {
+  const cid = +m.cid, exam = q && q.get("exam") || null;
   if (!Number.isInteger(cid) || cid <= 0 || !courseVisible(cid)) return { $status: 404, error: "없는 과목이에요" };
+  if (exam && !EXAMS.includes(exam)) return { $status: 400, error: "exam은 mid 또는 final이에요" };
   if (!d.consent) return { v: 1, cid, state: "no_consent" };
-  const t = performance.now(), pk = fn(d.id, cid);
+  const t = performance.now(), pk = fn(d.id, cid, exam);
   if (!pk) return { $status: 404, error: "없는 과목이에요" };
   return { $packed: pk, $cache: "private, no-cache",
     $headers: { Vary: "Accept-Encoding, X-Device", "Server-Timing": `insight;dur=${(performance.now() - t).toFixed(2)}` } };
@@ -303,8 +304,33 @@ const user = {
   // 학습 리포트 (server/insight/). 풀이 기록에 동의한 기기만. 보기(GET)는 저장한 것만, 뽑기(POST)만 계산한다 (결정 7)
   // 기기마다 내용이 달라 private + Vary: X-Device, 그대로면 304
   "GET /api/me/insight": (req, m, b, d) => insightOverview(d.id, { consent: !!d.consent }),
-  "GET /api/me/insight/:cid": (req, m, b, d) => insightRoute(m, d, getSnap),
-  "POST /api/me/insight/:cid": (req, m, b, d) => insightRoute(m, d, makeSnap),
+  "GET /api/me/insight/:cid": (req, m, b, d, q) => insightRoute(m, d, getSnap, q),      // ?exam=mid|final: 그 시험 범위 리포트
+  "POST /api/me/insight/:cid": (req, m, b, d, q) => insightRoute(m, d, makeSnap, q),
+  // 시험 범위: 과목마다 중간·기말에 넣을 단원과 시험일 (기록 모으기에 동의한 기기만 서버에 둔다)
+  "GET /api/me/exams": (req, m, b, d) => {
+    const scopes = {};
+    for (const r of db.prepare("SELECT course_id, exam, chapters, exam_date, updated_at FROM exam_scope WHERE device_id = ?").all(d.id))
+      (scopes[r.course_id] ||= {})[r.exam] = { chapters: J(r.chapters, []), date: r.exam_date, updated_at: r.updated_at };
+    return { scopes };
+  },
+  "PUT /api/me/exams": (req, m, body, d) => {             // items: [{ course_id, exam, chapters, date, updated_at }] · chapters·date가 둘 다 비면 지운다
+    if (!d.consent) return { saved: 0, skipped: "동의하지 않은 기기는 이 브라우저에만 저장해요" };
+    const items = (Array.isArray(body.items) ? body.items : []).slice(0, 100);
+    const up = db.prepare(`INSERT INTO exam_scope(device_id, course_id, exam, chapters, exam_date, updated_at) SELECT ?, id, ?, ?, ?, ? FROM course WHERE id = ?
+        ON CONFLICT(device_id, course_id, exam) DO UPDATE SET chapters = excluded.chapters, exam_date = excluded.exam_date, updated_at = excluded.updated_at
+        WHERE excluded.updated_at >= exam_scope.updated_at`);
+    const del = db.prepare("DELETE FROM exam_scope WHERE device_id = ? AND course_id = ? AND exam = ?");
+    let n = 0;
+    tx(() => items.forEach(it => {
+      const cid = +it.course_id; if (!Number.isInteger(cid) || !EXAMS.includes(it.exam)) return;
+      const chs = (Array.isArray(it.chapters) ? it.chapters : []).map(x => str(x, 40)).filter(Boolean).slice(0, 80);
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") ? it.date : null;
+      if (!chs.length && !date) del.run(d.id, cid, it.exam);
+      else up.run(d.id, it.exam, JSON.stringify(chs), date, str(it.updated_at, 40) || now(), cid);
+      n++;
+    }));
+    return { saved: n };
+  },
   "POST /api/events": (req, m, body, d) => {
     if (!d.consent) return { stored: 0, skipped: "동의하지 않은 기기는 기록을 모으지 않아요" };
     const evs = (body.events || []).slice(0, 200); const t = now(); let n = 0;

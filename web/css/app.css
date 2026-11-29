@@ -897,3 +897,22 @@ a.ins-me:hover{background:var(--fill2)}
 .subt[aria-pressed="true"]::before{transform:rotate(45deg)}
 .subt:hover{background:var(--fill2);color:var(--ink)}
 .fx-on .card.fx-cur .subt{margin:-14px 0 18px}
+
+/* ── 시험 범위 (과목 메뉴 맨 위): 전체 · 중간 · 기말 탭과 단원 고르기 ── */
+.exbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:4px 0 14px}
+.ex-seg{display:inline-flex}
+.ex-t{appearance:none;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;font-weight:600;padding:6px 16px;border-radius:8px;cursor:pointer;opacity:.75;transition:all .25s var(--ease)}
+.ex-t[aria-selected="true"]{background:var(--sheet);opacity:1;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04)}
+.ex-t:focus-visible{outline:2px solid var(--accent)}
+.ex-s{font-size:13px;color:var(--muted)}
+.ex-e{appearance:none;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;padding:4px 2px}
+.pick h2{margin:0 0 6px}
+.pick-acts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pick-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pick-l li{border-bottom:1px solid var(--line)}
+.pick-l label{display:flex;align-items:center;gap:12px;padding:12px 2px;min-height:44px;cursor:pointer}
+.pick-l input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.pk-t{flex:1;min-width:0}
+.pk-n{font-size:13px;color:var(--muted);white-space:nowrap}
+.pick-go{display:flex;gap:8px;margin-top:16px}
+.ex-tag{font-weight:600;color:var(--accent,var(--ink))}

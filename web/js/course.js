@@ -1,7 +1,7 @@
 // 과목 화면: 메뉴(챕터·시험 대비 카드) → 범위 화면(문제 풀기 / 오답노트, 집중 모드)
 // 문제 카드·채점·오답노트는 이번 학기 문제노트 템플릿(quiz_template.html)을 옮겨 온 것이다.
 import { $, $$, esc, LS, KIND, LETTERS, barHTML, toast, ask } from "./util.js";
-import { S, loadCourse, saveProgress, deleteProgress, setResume, setLast, track, hiddenMs, toggleEnroll, isEnrolled, pullCourse, api, onChange, isSaved, toggleSaved, savedCount, flush, sendEvents, nextPos, sessionSec, setExam, dday, ddText } from "./store.js";
+import { S, loadCourse, saveProgress, deleteProgress, setResume, setLast, track, hiddenMs, toggleEnroll, isEnrolled, pullCourse, api, onChange, isSaved, toggleSaved, savedCount, flush, sendEvents, nextPos, sessionSec, setExam, dday, ddText, EXAMS, examTab, setExamTab, examChapters, setScope } from "./store.js";
 import { initFocus } from "./focus.js";
 import { typeset as typesetMath, clearMath } from "./math.js";
 
@@ -52,6 +52,7 @@ export async function mountCourse(view, route, ctx) {
   const shownAt = {};         // 풀이 시간 측정: problem_id → { t, h }
   const shownLogged = new Set();
   let scopeAsk = false;
+  let pick = null;            // 시험 범위 단원 고르기: null | { exam, chs: Set }
   let toolsOpen = false;      // 머리 줄의 "보기" 단추로 펼치는 탭 · 통계 · 필터
   const enOpen = new Set();   // 영어 원문을 펼친 문제
   const prog = id => S.progress[id] || {};
@@ -93,9 +94,9 @@ export async function mountCourse(view, route, ctx) {
   const mq = matchMedia("(prefers-color-scheme: dark)"); const onScheme = () => { paint(); }; mq.addEventListener("change", onScheme);
   const offTheme = ctx.onTheme(paint);
 
-  function renderExam() {   // 시험일: 누르면 날짜 고르기. 정해 두면 D-day
-    const n = dday(cid), d = S.exam[cid];
-    $("#exam", view).innerHTML = `<button class="enroll ex-b ${n !== null && n <= 7 ? "soon" : ""}" id="examBtn" aria-label="시험일 ${d ? d + " 바꾸기" : "정하기"}"><span class="st" aria-hidden="true">📅</span>${n !== null ? `시험 <b>${ddText(n)}</b>` : "시험일 정하기"}</button>
+  function renderExam() {   // 시험일: 누르면 날짜 고르기. 정해 두면 D-day. 중간·기말 탭이면 그 시험의 날짜
+    const t = exTab(), n = dday(cid, t), d = t === "all" ? S.exam[cid] : ((S.scopes[cid] || {})[t] || {}).date, nm = t === "all" ? "시험" : EXAMS[t] + "고사";
+    $("#exam", view).innerHTML = `<button class="enroll ex-b ${n !== null && n <= 7 ? "soon" : ""}" id="examBtn" aria-label="${nm}일 ${d ? d + " 바꾸기" : "정하기"}"><span class="st" aria-hidden="true">📅</span>${n !== null ? `${nm} <b>${ddText(n)}</b>` : nm + "일 정하기"}</button>
       <input type="date" id="examIn" class="ex-in" value="${esc(d || "")}" tabindex="-1" aria-hidden="true">${d ? `<button class="ex-x" id="examX" aria-label="시험일 지우기">✕</button>` : ""}`;
   }
   function renderEnroll() {
@@ -118,16 +119,21 @@ export async function mountCourse(view, route, ctx) {
   }
   function qTitle(key, ids) {   // Q: 제목은 저장해 둔 리포트(계획)에서 찾는다
     if (qT[key]) return qT[key];
-    const d = LS.get("ins:" + cid, null) || {}, pl = d.plan || {}, st = (pl.steps || []).find(s => s.scope === key);
+    const ex = insCtx().exam, d = LS.get("ins:" + cid + (ex ? ":" + ex : ""), null) || LS.get("ins:" + cid, null) || {}, pl = d.plan || {}, st = (pl.steps || []).find(s => s.scope === key);
     const is = a => Array.isArray(a) && a.length > 0 && key === "Q:" + a.join(".");
     return (qT[key] = st ? st.title : is(pl.today && pl.today.pids) ? "오늘의 복습" : is(d.relearn && d.relearn.due) ? "고친 문제 확인"
       : is(d.next && d.next.pids) ? "지금 풀면 좋은 문제" : ids.length === 1 ? "다시 풀기 · " + (BYID[ids[0]].no || BYID[ids[0]].ext_id) : "추천 문제");
   }
   const isQ = () => /^Q:/.test(set || "");
+  // 시험 범위: 중간·기말 탭에서 고른 단원의 문제만
+  const exTab = () => examTab(cid);
+  const exChs = () => { const t = exTab(); return t === "all" ? null : examChapters(cid, t); };
+  const inExam = p => { const chs = exChs(); return !chs || !chs.length || chs.includes(chOf(p).key); };
+  const PV = () => P.filter(inExam);
   let revIds = null;
   const due = p => { const pr = prog(p.id); return pr.status === "wrong" && Date.now() - Date.parse(pr.updated_at || 0) >= REVIEW_AFTER; };
   const scopeLog = () => isQ() ? "Q" : set;           // 기록에는 Q: 문제 번호 목록을 다 싣지 않는다 (기록 한 줄이 길어져 잘리지 않게)
-  const scoped = () => { const sc = scopeOf(set), l = P.filter(sc.f); return sc.order ? l.sort((a, b) => sc.order.get(a.id) - sc.order.get(b.id)) : l; };
+  const scoped = () => { const sc = scopeOf(set), l = P.filter(p => sc.f(p) && (isQ() || CHS.some(c => c.key === set) || inExam(p))); return sc.order ? l.sort((a, b) => sc.order.get(a.id) - sc.order.get(b.id)) : l; };
   const scopeKey = () => `${cid}|${set}|${tab}`;
   function counts(list) {
     let c = 0, w = 0, r = 0; list.forEach(p => { const s = prog(p.id).status; if (s === "correct") c++; else if (s === "wrong") w++; else if (s === "resolved") r++; });
@@ -466,12 +472,12 @@ export async function mountCourse(view, route, ctx) {
   }
   /** 과목 메뉴 맨 위 "지금 하면 좋은 것": 이어 풀기 → 남은 오답 → 안 푼 단원 → (다 풀었으면) 중요 문제 복습 중 하나만 */
   function suggestion() {
-    const last = S.last[cid];
+    const P = PV(), last = S.last[cid];
     if (last && last.set && last.set !== "NOTE") {
       const sc = scopeOf(last.set), k = counts(P.filter(sc.f));
       if (k.done < k.all) return { key: last.set, icon: "↻", t: "이어 풀기", s: `${sc.title} · ${k.done}/${k.all} 풀이` };
     }
-    const dn = dday(cid), stars = P.filter(p => p.star), sl = stars.filter(p => !S.progress[p.id]).length;
+    const dn = dday(cid, exTab()), stars = P.filter(p => p.star), sl = stars.filter(p => !S.progress[p.id]).length;
     if (dn !== null && dn <= 7 && sl) return { key: "STAR", icon: "📅", t: `시험 ${ddText(dn)} · 중요 문제부터 풀기`, s: `중요 문제 ${stars.length}개 중 ${sl}개가 남았어요` };
     const rv = P.filter(due).length;
     if (rv) return { key: "REVIEW", icon: "↺", t: `복습할 오답 ${rv}개`, s: "틀린 지 하루가 지났어요. 지금 다시 풀면 오래 기억나요" };
@@ -486,9 +492,28 @@ export async function mountCourse(view, route, ctx) {
       ? { key: "STAR", icon: "★", t: "모두 풀었어요! 중요 문제 복습하기", s: "시험 직전에 한 번 더 보면 좋아요" }
       : { key: "ALL", icon: "★", t: "모두 풀었어요! 전체 다시 보기", s: "푼 문제와 해설을 다시 읽어 봐요" };
   }
+  function examBar() {
+    const t = exTab(), chs = exChs();
+    const tabs = [["all", "전체"], ["mid", "중간"], ["final", "기말"]].map(([k, l]) => `<button class="ex-t" data-extab="${k}" role="tab" aria-selected="${t === k}">${l}</button>`).join("");
+    const note = t === "all" ? "" : chs.length
+      ? `<span class="ex-s">${EXAMS[t]}고사 범위 · ${chs.length}개 단원</span><button class="ex-e" data-pick="open">범위 바꾸기</button>`
+      : `<span class="ex-s">${EXAMS[t]}고사 범위를 아직 고르지 않았어요</span>`;
+    return `<div class="exbar"><div class="seg ex-seg" role="tablist" aria-label="시험 범위">${tabs}</div>${note}</div>`;
+  }
+  function pickHTML() {
+    const L = CHS.filter(c => P.some(p => p.chapter_id === c.id));
+    return `<section class="panel pick"><h2>${EXAMS[pick.exam]}고사 범위 고르기</h2>
+      <p class="muted">시험에 나오는 단원을 골라 주세요. 이 탭의 문제 수·정답률과 학습 리포트가 고른 단원만으로 따로 나와요.</p>
+      <div class="pick-acts"><button class="btn sm" data-pick="all">모두 고르기</button><button class="btn sm ghost" data-pick="none">모두 빼기</button><span class="muted">고른 단원 <b id="pickN">${pick.chs.size}</b>개</span></div>
+      <ul class="pick-l">${L.map(c => { const n = P.filter(p => p.chapter_id === c.id).length;
+        return `<li><label><input type="checkbox" data-pch="${esc(c.key)}" ${pick.chs.has(c.key) ? "checked" : ""}><span class="pk-t">${esc(c.title)}</span><span class="pk-n">${n}문제</span></label></li>`; }).join("")}</ul>
+      <div class="pick-go"><button class="btn pri" data-pick="save">이 범위로 정하기</button>${exChs().length ? `<button class="btn ghost" data-pick="cancel">취소</button>` : ""}</div></section>`;
+  }
   function renderHub() {
+    if (pick) { main.innerHTML = examBar() + pickHTML(); return; }
+    const P = PV();                                   // 중간·기말 탭이면 그 범위 문제만 (아래 집계·카드 모두)
     const t = counts(P); const pc = t.done ? Math.round((t.c + t.r) / t.done * 100) : null;
-    let h = `<div class="overall"><span class="ov-n"><b>${t.done}</b> / ${t.all}문제 풀이</span>${barHTML(t, "in")}<span>정답률 <b>${pc === null ? "–" : pc + "%"}</b></span>${t.w ? `<span class="w">남은 오답 <b>${t.w}</b></span>` : ""}</div>`;
+    let h = examBar() + `<div class="overall"><span class="ov-n"><b>${t.done}</b> / ${t.all}문제 풀이</span>${barHTML(t, "in")}<span>정답률 <b>${pc === null ? "–" : pc + "%"}</b></span>${t.w ? `<span class="w">남은 오답 <b>${t.w}</b></span>` : ""}</div>`;
     const sg = suggestion();
     h += `<button class="next-up" data-open="${esc(sg.key)}"><span class="nu-i" aria-hidden="true">${sg.icon}</span><span class="nu-t"><small>지금 하면 좋은 것</small><b>${esc(sg.t)}</b><span>${esc(sg.s)}</span></span><i aria-hidden="true">›</i></button>`;
     // 챕터 카드 (묶음이 있으면 묶음별로)
@@ -517,8 +542,8 @@ export async function mountCourse(view, route, ctx) {
   }
   function insMeta() {   // 학습 리포트 카드 한 줄: 개요(서버)가 오면 그것으로, 그 전엔 이 기기에 받아 둔 리포트·이 기기 풀이 수로
     if (!insDev && !(S.device && S.device.consent)) return "<span>기록 저장을 켜면 열려요</span>";
-    const n = counts(P).done, c = LS.get("ins:" + cid, null), mine = c && S.device && c._did === S.device.id ? c : null;
-    const o = insOv || (mine && mine.made_at ? { state: mine.state, made_at: mine.made_at, since: null, can_make: mine.can_make } : null);
+    const ex = insCtx().exam, n = counts(PV()).done, c = LS.get("ins:" + cid + (ex ? ":" + ex : ""), null), mine = c && S.device && c._did === S.device.id ? c : null;
+    const o = (!ex && insOv) || (mine && mine.made_at ? { state: mine.state, made_at: mine.made_at, since: null, can_make: mine.can_make } : null);
     const md = iso => { const t = new Date(iso || ""); return isNaN(t) ? "" : `${t.getMonth() + 1}/${t.getDate()}`; };
     const k = o && o.since ? +o.since.answers || 0 : 0;
     if (o && o.state === "ready") return `<span>${md(o.made_at)} 리포트</span>${k > 0 ? `<span>새 기록 <b>${k}</b></span>` : ""}`;
@@ -582,7 +607,8 @@ export async function mountCourse(view, route, ctx) {
   function renderInsight() {
     ["#tabsNav", "#stats", "#toolbar"].forEach(s => { $(s, view).hidden = true; });
     const crumb = $("#crumb", view); crumb.hidden = false;
-    crumb.innerHTML = `<button class="back" data-go="hub">‹ 메뉴</button><span class="ct">학습 리포트</span>`;
+    const ex = insCtx().exam;
+    crumb.innerHTML = `<button class="back" data-go="hub">‹ 메뉴</button><span class="ct">${ex ? EXAMS[ex] + "고사 " : ""}학습 리포트</span>`;
     view.classList.add("in-set"); renderEnroll(); document.title = "학습 리포트 · " + C.short;
     if (ins) { ins.update(); return; }
     clearMath(main); main.innerHTML = `<div class="loading"><span class="spin"></span>리포트를 여는 중…</div>`;
@@ -590,7 +616,7 @@ export async function mountCourse(view, route, ctx) {
     import("./insight.js").then(m => { if (my === insTok && !gone && set === "INSIGHT") ins = m.mount(main, insCtx()); })
       .catch(e => { console.error(e); if (my === insTok && set === "INSIGHT") main.innerHTML = `<div class="empty">리포트 화면을 열지 못했어요. 새로 고침해 주세요.</div>`; });
   }
-  const insCtx = () => ({ C, cid, go, show: showOne, setResume, typeset: typesetMath, clearMath, api, flush, sendEvents, track, dev: insDev,
+  const insCtx = () => ({ C, cid, exam: exTab() === "all" || !exChs().length ? null : exTab(), go, show: showOne, setResume, typeset: typesetMath, clearMath, api, flush, sendEvents, track, dev: insDev,
     consent: () => !!(S.device && S.device.consent), did: () => (S.device && S.device.id) || "" });
   /** 리포트의 근거 칩 → 그 문제가 있는 장을 열고 그 카드로 (setResume + go) */
   function showOne(pid) {
@@ -707,7 +733,9 @@ export async function mountCourse(view, route, ctx) {
     finally { aiBusy.delete(id); renderCard(id); }
   }
 
-  function onExam(e) { if (e.target.id === "examIn") { setExam(cid, e.target.value || null); const n = dday(cid); toast(n !== null ? `시험까지 ${ddText(n)}! 중요 문제부터 챙겨요` : "시험일을 정했어요"); } }
+  const putDate = v => { const t = exTab(); if (t === "all") setExam(cid, v); else setScope(cid, t, { date: v }); };
+  function onPick(e) { if (pick && e.target.dataset && e.target.dataset.pch) { e.target.checked ? pick.chs.add(e.target.dataset.pch) : pick.chs.delete(e.target.dataset.pch); const n = $("#pickN", main); if (n) n.textContent = pick.chs.size; } }
+  function onExam(e) { onPick(e); if (e.target.id === "examIn") { putDate(e.target.value || null); const n = dday(cid, exTab()); toast(n !== null ? `시험까지 ${ddText(n)}! 중요 문제부터 챙겨요` : "시험일을 정했어요"); } }
   function onInput(e) { const t = e.target; if (t.id && t.id.startsWith("in-")) { const id = +t.id.slice(3); drafts[id] = t.value; firstKey[id] ||= { t: Date.now(), h: hiddenMs() }; } }
   function onKey(e) { const t = e.target; if (e.key === "Enter" && t.tagName === "INPUT" && t.id && t.id.startsWith("in-")) { e.preventDefault(); checkShort(+t.id.slice(3)); } }
   function onClick(e) {
@@ -716,7 +744,19 @@ export async function mountCourse(view, route, ctx) {
     const d = b.dataset;
     const pm = b.closest("details.pmenu"); if (pm) setTimeout(() => { pm.open = false; }, d.copy ? 1200 : 0);
     if (b.id === "examBtn") { const i = $("#examIn", view); try { i.showPicker(); } catch { i.focus(); i.click(); } return; }
-    if (b.id === "examX") { setExam(cid, null); toast("시험일을 지웠어요"); return; }
+    if (b.id === "examX") { putDate(null); toast("시험일을 지웠어요"); return; }
+    if (d.extab) { pick = null; setExamTab(cid, d.extab); if (d.extab !== "all" && !exChs().length) pick = { exam: d.extab, chs: new Set() }; renderExam(); renderHub(); return; }
+    if (d.pick) {
+      if (d.pick === "open") pick = { exam: exTab(), chs: new Set(exChs()) };
+      else if (d.pick === "all") pick.chs = new Set(CHS.filter(c => P.some(p => p.chapter_id === c.id)).map(c => c.key));
+      else if (d.pick === "none") pick.chs = new Set();
+      else if (d.pick === "cancel") pick = null;
+      else if (d.pick === "save") {
+        if (!pick.chs.size) { toast("시험 범위에 넣을 단원을 하나 이상 골라 주세요", "bad"); return; }
+        setScope(cid, pick.exam, { chapters: CHS.map(c => c.key).filter(k => pick.chs.has(k)) }); toast(`${EXAMS[pick.exam]}고사 범위를 ${pick.chs.size}개 단원으로 정했어요`, "ok"); pick = null;
+      }
+      renderHub(); return;
+    }
     if (b.id === "enrollBtn") { toggleEnroll(cid); renderEnroll(); toast(isEnrolled(cid) ? `${C.short}을(를) 내 강의실에 담았어요` : "내 강의실에서 뺐어요"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); return; }
     if (d.copy) {
       track("ai_copy", { problem_id: +d.copy, version: BYID[+d.copy].v, st: prog(+d.copy).status || "new" });   // 헷갈려서 도움을 찾는 신호
@@ -780,7 +820,7 @@ export async function mountCourse(view, route, ctx) {
     if (what === "progress") { const only = keep.size === 1 ? [...keep][0] : null; only && set ? renderCard(only) : render(); }
     else if (what === "all") render();
     else if (what === "enroll") renderEnroll();
-    else if (what === "exam") { renderExam(); if (!set) renderHub(); }
+    else if (what === "exam" || what === "scope" || what === "examTab") { renderExam(); if (!set) renderHub(); }
   });
 
   render();

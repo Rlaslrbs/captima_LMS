@@ -145,6 +145,24 @@ function v2Of(cid, items, chapters, topics, same) {
   return { ready, facets, misc, tags, fam, famOfFacet, byFacet, bySecond };
 }
 
+/** 시험 범위(고른 단원)만 남긴 내용 묶음. 범위 밖 문제는 ctx.items에 없으니 엔진이 그 기록을 건너뛴다 (확인 문제 후보도 범위 안에서만) */
+const SCOPED = new Map();       // ctx.key + 단원 → 범위 묶음 (최근 16개)
+export function scopedCtx(ctx, chapters) {
+  const keep = new Set(chapters), k = ctx.key + "|ch:" + [...keep].sort().join(",");
+  const o = SCOPED.get(k); if (o) return o;
+  const items = new Map([...ctx.items].filter(([, it]) => keep.has(it.ch)));
+  const inScope = L => (L || []).filter(it => keep.has(it.ch));
+  let v2 = ctx.v2;
+  if (v2) {
+    const byFacet = new Map([...v2.byFacet].map(([f, L]) => [f, inScope(L)]).filter(([, L]) => L.length));
+    const bySecond = new Map([...v2.bySecond].map(([f, L]) => [f, inScope(L)]).filter(([, L]) => L.length));
+    v2 = { ...v2, byFacet, bySecond };
+  }
+  const s = { ...ctx, key: k, chapters: ctx.chapters.filter(c => keep.has(c.key)), items, v2 };
+  SCOPED.set(k, s); if (SCOPED.size > 16) SCOPED.delete(SCOPED.keys().next().value);
+  return s;
+}
+
 const CTX = new Map();          // cid → ctx (최근 8과목)
 /** 과목 내용 묶음. 없는 과목이면 null (숨긴 과목은 visible: false) */
 export function courseCtx(cid, key = ctxKey(cid)) {

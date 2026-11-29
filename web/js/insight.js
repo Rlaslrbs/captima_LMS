@@ -68,7 +68,8 @@ const pctOf = a => a && a.n ? Math.round((a.c / a.n) * 100) : null;
 export function mount(main, ctx) {
   const { C, cid } = ctx;
   const BYID = {}; C.problems.forEach(p => { BYID[p.id] = p; });
-  const key = "ins:" + cid, did = (ctx.did && ctx.did()) || "";
+  const qs = ctx.exam ? "?exam=" + ctx.exam : "";                // 시험 범위 리포트 (중간·기말)
+  const key = "ins:" + cid + (ctx.exam ? ":" + ctx.exam : ""), did = (ctx.did && ctx.did()) || "";
   let aiT = 0, aiN = 0;
   let doc = null, err = false, stale = false, busy = false, at = 0, seq = 0, dead = false, making = false, makeErr = "";
   const typeset = el => ctx.typeset(el, C.math);
@@ -341,7 +342,7 @@ export function mount(main, ctx) {
     if (dead || ctx.dev || !doc || !doc.ai || doc.ai.state !== "pending" || aiN >= 3) return;
     aiT = setTimeout(async () => {
       aiN++;
-      try { const r = await ctx.api("GET", "/api/me/insight/" + cid); if (!dead && !making && valid(r)) { if (take(r)) paint(); } } catch { }
+      try { const r = await ctx.api("GET", "/api/me/insight/" + cid + qs); if (!dead && !making && valid(r)) { if (take(r)) paint(); } } catch { }
       pollAi();
     }, 5000);
   }
@@ -363,7 +364,7 @@ export function mount(main, ctx) {
         r = { ...(all[ctx.dev] || all.ready), _fx: 1 };
       } else {
         try { await ctx.flush(); await ctx.sendEvents(); } catch { }   // 방금 푼 기록까지 세게 (못 보내도 저장한 리포트는 보여 준다)
-        r = await ctx.api("GET", "/api/me/insight/" + cid);
+        r = await ctx.api("GET", "/api/me/insight/" + cid + qs);
       }
       if (my !== seq || dead) return;
       if (take(r)) paint();
@@ -381,7 +382,7 @@ export function mount(main, ctx) {
     ctx.track("insight_make", { cid, since: (doc && doc.since && doc.since.answers) || 0 });
     try {
       await ctx.flush(); await ctx.sendEvents();
-      const r = await ctx.api("POST", "/api/me/insight/" + cid);
+      const r = await ctx.api("POST", "/api/me/insight/" + cid + qs);
       if (my !== seq || dead) return;
       making = false; aiN = 0; take(r); paint(); scrollTo(0, 0); pollAi();
     } catch (e) {
