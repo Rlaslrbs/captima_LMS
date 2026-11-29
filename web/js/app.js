@@ -50,6 +50,7 @@ async function route() {
   if (cur && cur.inst && cur.inst.destroy) cur.inst.destroy();
   cur = { name: r.name, inst: null };
   view.className = "view v-" + r.name; view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter");
+  view.onanimationend = e => { if (e.target === view) view.classList.remove("enter"); };   // 들어오는 움직임이 끝나면 굴절을 다시 켠다 (glass.css)
   scrollTo(0, 0);
   try {
     let inst;

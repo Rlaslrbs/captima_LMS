@@ -38,7 +38,7 @@ export function initFocus(main, opts) {
   function setOpen(v) {
     if (open === v) return; open = v; document.documentElement.classList.toggle("fx-open", v);
     const p = bar.querySelector('[data-fx="dots"]'); if (p) p.setAttribute("aria-expanded", v);
-    if (v) center();
+    if (v) apply();                    // 번호 단추들은 펼칠 때만 만든다 (문제가 수백 개면 넘길 때마다 만드는 것이 비쌌다)
   }
   document.addEventListener("pointerdown", e => { if (open && !bar.contains(e.target)) setOpen(false); }, sig);
 
@@ -83,7 +83,7 @@ export function initFocus(main, opts) {
     lastShownId = cs[i].id;
     if (lastCur !== cs[i].id) { lastCur = cs[i].id; opts.onCurrent && opts.onCurrent(lastCur, i); }
     const sec = section(cs[i]);
-    const dots = cs.map((c, k) => {
+    const dots = !open ? "" : cs.map((c, k) => {
       const s = st[c.id];
       return '<button class="fx-dot' + (k === i ? " cur" : "") + (s ? " s-" + s : "") + '" data-fx="go" data-i="' + k + '" title="' + esc(label(c)) + '" aria-label="' + (k + 1) + '번 문제' + (s === "w" ? " (오답)" : s ? " (풀이 완료)" : "") + '">' + (k + 1) + '</button>';
     }).join("");
@@ -107,8 +107,10 @@ export function initFocus(main, opts) {
   }
   function schedule() { if (busy || queued) return; queued = true; requestAnimationFrame(() => { queued = false; apply(); }); }
   const index = () => Math.max(0, list().findIndex(c => c.id === curId));
+  let moving = 0;
   function go(i) {
     let cs = list(); if (!cs.length) return;
+    const html = document.documentElement; html.classList.add("fx-moving"); clearTimeout(moving); moving = setTimeout(() => html.classList.remove("fx-moving"), 650);
     i = Math.max(0, Math.min(cs.length - 1, i)); const tid = cs[i].id;
     const from = index(); enterFrom = i > from ? 1 : i < from ? -1 : 0;     // 새 카드가 들어오는 방향
     opts.onLeave && opts.onLeave();   // 방금 푼 문제를 목록에서 내리게 (안 푼 문제 필터)
@@ -192,7 +194,7 @@ export function initFocus(main, opts) {
     next: () => go(index() + 1),                  // 카드 안 "다음 문제" 버튼·Enter 키
     destroy() {
       ac.abort(); mo.disconnect(); bar.remove();
-      document.documentElement.classList.remove("fx-on", "fx-open", "fx-has-bar");
+      clearTimeout(moving); document.documentElement.classList.remove("fx-on", "fx-open", "fx-has-bar", "fx-moving");
     },
   };
 }
