@@ -14,12 +14,14 @@ export const S = {
   resume: LS.get("resume", {}),            // scope_key → problem_id
   saved: LS.get("saved", {}),              // 나중에 볼 문제: problem_id → { cid, at }
   last: LS.get("last", {}),                // course_id → { set, at }  (홈의 "이어 풀기")
-  exam: LS.get("exam", {}),                // course_id → "YYYY-MM-DD" 시험일 (이 기기에만 저장)
+  exam: LS.get("exam", {}),                // course_id → "YYYY-MM-DD" 시험일 ('전체' 탭, 이 기기에만 저장)
+  scopes: LS.get("scopes", {}),            // course_id → { mid|final: { chapters: [단원 key], date, updated_at } } 시험 범위
+  examTab: LS.get("examTab", {}),          // course_id → "all" | "mid" | "final" 지금 보는 범위 (이 기기에만)
   catalog: null,                           // GET /api/catalog
   online: navigator.onLine,
 };
-const pending = Object.assign({ progress: {}, enroll: false, resume: {}, saved: {} }, LS.get("pending", {}));
-pending.saved ||= {};
+const pending = Object.assign({ progress: {}, enroll: false, resume: {}, saved: {}, scopes: {} }, LS.get("pending", {}));
+pending.saved ||= {}; pending.scopes ||= {};
 const savePending = () => LS.set("pending", pending);
 const synced = () => !!(S.device && S.device.consent);
 
@@ -61,9 +63,9 @@ export async function adoptDevice(id) {
   S.device = { id, nickname: "", consent: true };
   const me = await api("GET", "/api/me");
   S.device = { id, nickname: me.nickname || "", consent: !!me.consent }; LS.set("device", S.device);
-  S.enroll = []; S.progress = {}; S.resume = {}; S.last = {}; S.saved = {};
-  pending.progress = {}; pending.enroll = false; pending.resume = {}; pending.saved = {}; savePending();
-  ["enroll", "progress", "resume", "last", "saved"].forEach(k => LS.set(k, S[k])); dropInsight();
+  S.enroll = []; S.progress = {}; S.resume = {}; S.last = {}; S.saved = {}; S.scopes = {};
+  pending.progress = {}; pending.enroll = false; pending.resume = {}; pending.saved = {}; pending.scopes = {}; savePending();
+  ["enroll", "progress", "resume", "last", "saved", "scopes"].forEach(k => LS.set(k, S[k])); dropInsight();
   await pull(); emit("all");
 }
 
@@ -107,11 +109,14 @@ export function deleteProgress(pids) {
   LS.set("progress", S.progress); if (synced()) { savePending(); flushSoon(); }
   emit("progress");
 }
-/** 과목별 집계: { c, r, w, done, all } */
+/** 과목별 집계: { c, r, w, done, all }. 그 과목에서 중간·기말 탭을 보고 있으면 그 범위 단원의 문제만 센다 */
 export function courseCounts(cid, all) {
   let c = 0, r = 0, w = 0, last = "";
+  const sc = scopeSet(cid);
+  if (sc) all = sc.n;
   for (const k in S.progress) {
     const p = S.progress[k]; if (p.cid !== cid) continue;
+    if (sc && !sc.pids.has(+k)) continue;
     if (p.status === "correct") c++; else if (p.status === "resolved") r++; else if (p.status === "wrong") w++;
     if (p.updated_at > last) last = p.updated_at;
   }
@@ -124,17 +129,60 @@ export function setResume(key, pid) {
   S.resume[key] = pid; LS.set("resume", S.resume);
   if (synced()) { pending.resume[key] = pid; savePending(); flushSoon(2000); }
 }
+// ───────── 시험 범위 (중간 · 기말) ─────────
+export const EXAMS = { mid: "중간", final: "기말" };
+export const examTab = cid => { const t = S.examTab[cid]; return t === "mid" || t === "final" ? t : "all"; };
+export function setExamTab(cid, tab) { S.examTab[cid] = tab; LS.set("examTab", S.examTab); emit("examTab"); }
+/** 고른 단원 (없으면 빈 배열) */
+export const examChapters = (cid, exam) => ((S.scopes[cid] || {})[exam] || {}).chapters || [];
+/** 범위 고치기: patch = { chapters?, date? }. 둘 다 비면 지운다. 기록 모으기에 동의했으면 서버에도 */
+export function setScope(cid, exam, patch) {
+  const at = new Date().toISOString(), cur = (S.scopes[cid] || {})[exam] || {}, next = { chapters: cur.chapters || [], date: cur.date || null, ...patch, updated_at: at };
+  const C = S.scopes[cid] ||= {};
+  if (!next.chapters.length && !next.date) delete C[exam]; else C[exam] = next;
+  if (!Object.keys(C).length) delete S.scopes[cid];
+  LS.set("scopes", S.scopes);
+  if (synced()) { pending.scopes[cid + "|" + exam] = { course_id: cid, exam, chapters: next.chapters, date: next.date, updated_at: at }; savePending(); flushSoon(); }
+  scopeMemo.delete(cid);
+  emit("scope");
+}
+// 범위 안 문제 번호: 이 기기에 받아 둔 과목 문제(course:<id>)로 센다. 아직 안 받았으면 범위를 쓰지 않는다(전체로)
+const scopeMemo = new Map();
+function scopeSet(cid) {
+  const tab = examTab(cid); if (tab === "all") return null;
+  const chs = examChapters(cid, tab); if (!chs.length) return null;
+  const C = courseCache.get(cid) || LS.get("course:" + cid, null); if (!C || !C.chapters) return null;
+  const k = tab + "|" + chs.join(",") + "|" + C.problems.length, m = scopeMemo.get(cid);
+  if (m && m.k === k) return m.v;
+  const ids = new Set(C.chapters.filter(ch => chs.includes(ch.key)).map(ch => ch.id));
+  const pids = new Set(C.problems.filter(p => ids.has(p.chapter_id)).map(p => p.id));
+  const v = { pids, n: pids.size };
+  scopeMemo.set(cid, { k, v });
+  return v;
+}
+
 // ───────── 시험일 · D-day ─────────
 export function setExam(cid, date) {
   if (date) S.exam[cid] = date; else delete S.exam[cid];
   LS.set("exam", S.exam); emit("exam");
 }
-/** 시험까지 남은 날 (오늘 = 0). 시험일이 없거나 지났으면 null */
-export function dday(cid) {
-  const d = S.exam[cid]; if (!d) return null;
+const daysTo = d => {
+  if (!d) return null;
   const t = new Date(), today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
   const [y, m, dd] = d.split("-").map(Number), n = Math.round((Date.UTC(y, m - 1, dd) - today) / 864e5);
   return n >= 0 ? n : null;
+};
+/** 다가오는 시험: { n: 남은 날, exam: "mid" | "final" | null, label } — 중간·기말·'전체' 시험일 중 가장 가까운 것. 없으면 null */
+export function nextExam(cid) {
+  const L = [["mid", ((S.scopes[cid] || {}).mid || {}).date], ["final", ((S.scopes[cid] || {}).final || {}).date], [null, S.exam[cid]]]
+    .map(([exam, d]) => ({ exam, n: daysTo(d), label: exam ? EXAMS[exam] + "고사" : "시험" })).filter(x => x.n !== null).sort((a, b) => a.n - b.n);
+  return L[0] || null;
+}
+/** 시험까지 남은 날 (오늘 = 0). 시험일이 없거나 지났으면 null. tab을 주면 그 시험의 날짜만 */
+export function dday(cid, tab) {
+  if (tab === "mid" || tab === "final") return daysTo(((S.scopes[cid] || {})[tab] || {}).date);
+  if (tab === "all") return daysTo(S.exam[cid]);
+  const x = nextExam(cid); return x ? x.n : null;
 }
 export const ddText = n => n === 0 ? "D-day" : "D-" + n;
 
@@ -169,6 +217,8 @@ export async function flush() {
     const sv = Object.entries(pending.saved);
     if (sv.length) { await api("PUT", "/api/me/bookmarks", { items: sv.map(([pid, v]) => ({ problem_id: +pid, ...v })) }); sv.forEach(([pid]) => delete pending.saved[pid]); savePending(); }
     for (const [k, pid] of Object.entries(pending.resume)) { await api("PUT", "/api/me/resume", { scope_key: k, problem_id: pid }); delete pending.resume[k]; savePending(); }
+    const sc = Object.entries(pending.scopes);
+    if (sc.length) { await api("PUT", "/api/me/exams", { items: sc.map(([, v]) => v) }); sc.forEach(([k]) => delete pending.scopes[k]); savePending(); }
     setOnline(true);
   } catch (e) { if (!e.status) setOnline(false); flushSoon(15000); }
   finally { flushing = false; }
@@ -176,6 +226,7 @@ export async function flush() {
 function uploadAll() {
   for (const [pid, rec] of Object.entries(S.progress)) pending.progress[pid] = rec;
   pending.enroll = true; Object.assign(pending.resume, S.resume);
+  for (const [cid, E] of Object.entries(S.scopes)) for (const [exam, v] of Object.entries(E)) pending.scopes[cid + "|" + exam] = { course_id: +cid, exam, ...v };
   for (const [pid, v] of Object.entries(S.saved)) pending.saved[pid] = { on: true, at: v.at };
   savePending(); flush();
 }
@@ -192,6 +243,13 @@ export async function pull() {
     const next = {}; for (const b of bm.bookmarks) next[b.problem_id] = { cid: b.course_id, at: b.added_at };
     for (const [pid, v] of Object.entries(pending.saved)) { if (v.on) next[pid] = S.saved[pid] || { cid: null, at: v.at }; else delete next[pid]; }
     S.saved = next; LS.set("saved", S.saved);
+    const ex = await api("GET", "/api/me/exams");                   // 시험 범위: 더 최근에 고친 쪽이 이긴다 (아직 못 보낸 이 기기 변경은 그대로)
+    for (const [cid, E] of Object.entries(ex.scopes || {})) for (const [exam, v] of Object.entries(E)) {
+      const mine = (S.scopes[cid] || {})[exam];
+      if (pending.scopes[cid + "|" + exam] || (mine && mine.updated_at >= v.updated_at)) continue;
+      (S.scopes[cid] ||= {})[exam] = { chapters: v.chapters || [], date: v.date || null, updated_at: v.updated_at };
+    }
+    LS.set("scopes", S.scopes); scopeMemo.clear();
     const cids = new Set([...S.enroll, ...Object.values(S.progress).map(p => p.cid)]);
     for (const cid of cids) await pullCourse(cid, false);
     LS.set("progress", S.progress); setOnline(true); emit("all");

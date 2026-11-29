@@ -266,3 +266,16 @@ CREATE INDEX IF NOT EXISTS family_member_f ON family_member(course_id, family);
 
 CREATE INDEX IF NOT EXISTS event_device ON event(device_id, type, problem_id);
 CREATE INDEX IF NOT EXISTS ai_grade_device ON ai_grade(device_id, problem_id);   -- 학습 리포트: 기기의 서술형 채점 기록 (지문·기록 읽기)
+
+-- ───────── 시험 범위: 중간·기말마다 학생이 고른 단원 (docs/시험범위.md) ─────────
+CREATE TABLE IF NOT EXISTS exam_scope (
+  device_id TEXT NOT NULL, course_id INTEGER NOT NULL,
+  exam TEXT NOT NULL,                              -- mid | final
+  chapters TEXT NOT NULL DEFAULT '[]',             -- JSON [chapter key]
+  exam_date TEXT,                                  -- YYYY-MM-DD
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (device_id, course_id, exam)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS insight_scope (         -- 시험 범위별 리포트 (insight와 같은 칸, 과목 전체는 insight 그대로)
+  device_id TEXT NOT NULL, course_id INTEGER NOT NULL, exam TEXT NOT NULL,
+  fp TEXT NOT NULL, state TEXT NOT NULL, det TEXT NOT NULL, updated_at TEXT NOT NULL,
+  PRIMARY KEY (device_id, course_id, exam)) WITHOUT ROWID;
