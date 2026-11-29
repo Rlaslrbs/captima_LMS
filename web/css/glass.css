@@ -18,8 +18,8 @@ body{letter-spacing:-.011em}
 .big,.sum b,.eb-d b,.sline .sl-n b{font-weight:760;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
 :root{
-  /* 유리 불투명도: 마이페이지 막대(--lg-v 0~100, 기본 50)로 조절. 50 = 기본(×1), 0 = 가장 맑게(×0.35), 100 = 거의 불투명(×3) */
-  --lg-v:50; --lg-k:calc(.35 + min(var(--lg-v), 50) * .013 + max(var(--lg-v) - 50, 0) * .04);
+  /* 유리 불투명도: 마이페이지 막대(--lg-v 0~100, 기본 0 = 가장 맑게)로 조절. 50 = ×1, 0 = 가장 맑게(×0.35), 100 = 거의 불투명(×3) */
+  --lg-v:0; --lg-k:calc(.35 + min(var(--lg-v), 50) * .013 + max(var(--lg-v) - 50, 0) * .04);
   /* 라이트 모드 흰색: 순백(#fff) 대신 아주 살짝 따뜻하고 낮은 흰색으로 눈부심을 줄인다 */
   --paper:#efefec; --sheet:#f9f9f6;
   --lg-card:rgba(249,249,246,min(1,calc(.66 * var(--lg-k))));
@@ -116,6 +116,8 @@ body:has(> #view.v-home),body:has(> #view.v-course){--logo-a:0;--lg-card-glass:r
   background:linear-gradient(160deg,var(--lg-spec),transparent 38%),var(--lg-chrome);
   backdrop-filter:url(#lg-refract) blur(3px) saturate(190%) brightness(1.05)}
 .sh-card{background:linear-gradient(160deg,var(--lg-spec),transparent 38%),var(--lg-card-hi)}
+/* 굴절(SVG)은 뒤가 움직일 때마다 다시 계산해서 비싸다. 손가락 화면(폰·태블릿)에서는 보통 유리로 */
+@media (hover:none),(pointer:coarse){ .top,.sh-card,.pm,.onb-card,.dialog,.fx-bar,.nudge{backdrop-filter:blur(3px) saturate(190%) brightness(1.05)} }
 /* 큰 면(과목 · 허브 · 리포트 카드)도 마우스 쓰는 큰 화면에서는 진짜 유리로. 문제 카드·보기처럼 많이 쌓이는 것은 빼서 스크롤이 느려지지 않게 */
 @media (hover:hover) and (pointer:fine){
   :root{--lg-card-glass:rgba(249,249,246,min(1,calc(.24 * var(--lg-k))))}
@@ -129,6 +131,10 @@ body:has(> #view.v-home),body:has(> #view.v-course){--logo-a:0;--lg-card-glass:r
   /* 학년을 바꿔 타일이 미끄러지는 동안은 굴절(SVG)을 잠깐 끈다: 움직이는 타일마다 매 프레임 다시 계산해서 끊겼다. 끝나면 app.js가 클래스를 지워 다시 켠다 */
   .years.from-r .ctile,.years.from-l .ctile{backdrop-filter:blur(2px) saturate(180%) brightness(1.04)}
 }
+
+/* 화면·문제를 넘기는 동안은 굴절을 잠깐 끈다 (app.js가 .view.enter를, focus.js가 html.fx-moving을 붙였다 뗀다) */
+html.fx-moving .top,html.fx-moving .fx-bar,html.fx-moving .nudge,
+.view.enter :is(.course,.hc,.ctile,.next-up,.resume-big,.exam-big,.overall,.sum,.panel,.ins-card,.sline,.review){backdrop-filter:blur(3px) saturate(185%) brightness(1.04)}
 
 /* ── 참고 UI(대시보드 카드형) 느낌: 파스텔 표지 · 검은 알약 태그 · 크게 둥근 카드 · 마우스를 올리면 살짝 떠오름 ── */
 /* 허브 카드: 위쪽 4px 선 대신 과목 색이 은은하게 번진 표지. isolation으로 표지를 카드 배경 위 · 글자 아래에 둔다 */
