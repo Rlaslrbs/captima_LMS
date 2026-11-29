@@ -184,7 +184,8 @@ async function mountManage() {
   let sems = [], courses = [], backups = [], bdir = "";
   async function load() {
     [sems, courses] = await Promise.all([api("GET", "/semesters").then(r => r.semesters), api("GET", "/courses").then(r => r.courses)]);
-    const b = await api("GET", "/backups"); backups = b.backups; bdir = b.dir; render();
+    // 초대 링크로 들어온 사람은 백업을 못 본다 (403): 과목·학기 화면은 그대로 보여 준다
+    const b = await api("GET", "/backups").catch(() => ({ backups: [], dir: "" })); backups = b.backups; bdir = b.dir; render();
   }
   const mb = x => (x / 1048576).toFixed(1) + "MB";
   const backupBox = () => `<div class="box"><div class="hd"><h2>백업</h2><small>서버가 하루 한 번 자동으로 만들고 최근 7개만 남겨요</small></div>

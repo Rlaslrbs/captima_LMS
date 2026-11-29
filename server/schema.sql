@@ -279,3 +279,12 @@ CREATE TABLE IF NOT EXISTS insight_scope (         -- 시험 범위별 리포트
   device_id TEXT NOT NULL, course_id INTEGER NOT NULL, exam TEXT NOT NULL,
   fp TEXT NOT NULL, state TEXT NOT NULL, det TEXT NOT NULL, updated_at TEXT NOT NULL,
   PRIMARY KEY (device_id, course_id, exam)) WITHOUT ROWID;
+
+-- ───────── 관리자 초대 링크 (server/invite.js): 링크 값은 해시만 둔다 ─────────
+CREATE TABLE IF NOT EXISTS admin_invite (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  label TEXT NOT NULL,                             -- 누구에게 준 링크인지
+  token_hash TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL, expires_at TEXT NOT NULL,
+  revoked_at TEXT, last_used_at TEXT, uses INTEGER NOT NULL DEFAULT 0
+);

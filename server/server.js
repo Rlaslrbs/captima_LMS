@@ -8,6 +8,7 @@ import { randomBytes, randomInt, createHash, timingSafeEqual } from "node:crypto
 import { gzipSync, brotliCompressSync, constants as Z } from "node:zlib";
 import { db, ROOT, DATA, now, J, tx, importPack, checkPack, coursePayload, problemStats, overview, versionStats, activity, backup, listBackups, BACKUP_DIR, aiSave, aiSetUserVerdict, aiStats, carryTags } from "./db.js";
 import * as ai from "./ai.js";
+import { enterInvite, guestOf, GUEST_ROUTES, scrub } from "./invite.js";
 import { initInsight, getSnap, makeSnap, overview as insightOverview, courseVisible, warmUp, EXAMS } from "./insight/report.js";
 import { insightAdmin, initTagger } from "./insight/admin.js";
 
@@ -476,10 +477,16 @@ const compile = table => Object.entries(table).map(([k, fn]) => {
 });
 const USER = compile(user), ADMINR = compile(admin);
 
-async function handle(routes, req, res, path, q, { limit, isAdmin }) {
+async function handle(routes, req, res, path, q, { limit, isAdmin, guest }) {
   for (const r of routes) {
     if (r.method !== req.method) continue;
     const mm = path.match(r.re); if (!mm) continue;
+    if (guest) {                                          // 초대 링크 손님: 허용한 기능만, 바꾸는 요청은 우리 화면에서 온 것만
+      if (!GUEST_ROUTES.has(r.key)) return fail(res, 403, "초대 링크로는 쓸 수 없는 기능이에요. 운영 PC에서 해 주세요");
+      const origin = req.headers.origin;
+      if (req.method !== "GET" && origin && origin.replace(/^https?:\/\//, "") !== req.headers.host) return fail(res, 403, "다른 사이트에서 온 요청은 받지 않아요");
+      if (req.method !== "GET") console.log(`[초대 ${guest.id} ${guest.label}] ${r.key} ${path}`);
+    }
     const m = Object.fromEntries(r.names.map((n, i) => [n, decodeURIComponent(mm[i + 1])]));
     let d = null;
     if (!isAdmin && LIMITS[r.key]) {
@@ -497,7 +504,7 @@ async function handle(routes, req, res, path, q, { limit, isAdmin }) {
     if (isAdmin && req.method !== "GET") contentVer++;          // 관리자가 무언가 바꿨으면 캐시를 새로
     if (out && out.$packed) return sendPacked(req, res, out.$packed, out.$cache, out.$headers);
     const status = out && out.$status; if (status) delete out.$status;
-    return send(res, status || 200, out ?? {});
+    return send(res, status || 200, guest ? scrub(out ?? {}) : out ?? {});
   }
   return fail(res, 404, "없는 API예요");
 }
@@ -507,12 +514,24 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url.replace(/^\/+/, "/"), "http://x"); const path = decodeURIComponent(url.pathname);
     if (limited("all|" + clientIp(req), 3000, 6e4)) return fail(res, 429, "요청이 너무 많아요. 잠시 뒤에 다시 해 주세요");
     if (path === "/health") return send(res, 200, { ok: true, time: now() });
-    if ((path === ADMIN || path.startsWith(ADMIN + "/")) && !fromThisMac(req) && !ADMIN_REMOTE) return fail(res, 404, "not found");   // 맥 밖(Tunnel·와이파이)에서는 관리자 화면이 없는 것처럼
+    // 초대 링크: 맞으면 쿠키를 주고 관리자 화면으로 보낸다
+    if (req.method === "GET" && path.startsWith("/invite/")) {
+      if (limited("invite|" + clientIp(req), 20, 15 * 6e4)) return fail(res, 429, "시도가 너무 많아요. 15분 뒤에 다시 해 주세요");
+      const token = path.slice("/invite/".length), v = enterInvite(token);
+      if (!v) return fail(res, 404, "초대 링크가 만료됐거나 끊겼어요. 새 링크를 받아 주세요");
+      const age = Math.max(60, Math.floor((Date.parse(v.expires_at) - Date.now()) / 1000));
+      res.writeHead(303, { ...SEC, "Cache-Control": "no-store", Location: ADMIN + "/",
+        "Set-Cookie": `mn_invite=${token}; Path=${ADMIN}; HttpOnly; SameSite=Lax; Max-Age=${age}${viaTunnel(req) ? "; Secure" : ""}` });
+      return res.end();
+    }
+    const isAdminPath = path === ADMIN || path.startsWith(ADMIN + "/");
+    const guest = isAdminPath && !fromThisMac(req) ? guestOf(req) : null;
+    if (isAdminPath && !fromThisMac(req) && !ADMIN_REMOTE && !guest) return fail(res, 404, "not found");   // 맥 밖(Tunnel·와이파이)에서는 관리자 화면이 없는 것처럼
     if (path === ADMIN) { res.writeHead(301, { ...SEC, Location: ADMIN + "/" }); return res.end(); }
     if (path.startsWith(ADMIN + "/")) {
       const rest = path.slice(ADMIN.length);
       // 비밀번호가 설정된 경우 로그인/인증 처리
-      if (ADMIN_PASSWORD) {
+      if (ADMIN_PASSWORD && !guest) {
         if (rest === "/login" && req.method === "POST") {
           // 비밀번호 맞히기를 막는다: IP마다 15분에 10번까지, 비교는 걸린 시간으로 짐작할 수 없게
           if (limited("admin-login|" + clientIp(req), 10, 15 * 6e4)) return fail(res, 429, "로그인 시도가 너무 많아요. 15분 뒤에 다시 해 주세요");
@@ -538,12 +557,13 @@ const server = createServer(async (req, res) => {
         }
       }
       if (rest.startsWith("/backup-file/")) {                                   // 백업 파일 내려받기
+        if (guest) return fail(res, 403, "백업은 운영 PC에서만 받을 수 있어요");   // 백업에는 모든 학생의 기록 열쇠가 들어 있다
         const name = basename(rest.slice("/backup-file/".length));
         if (!/^app-\d{8}-\d{4}\.db$/.test(name) || !existsSync(join(BACKUP_DIR, name))) return fail(res, 404, "없는 백업이에요");
         res.writeHead(200, { ...SEC, "Content-Type": "application/octet-stream", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": "no-store" });
         return createReadStream(join(BACKUP_DIR, name)).pipe(res);
       }
-      if (rest.startsWith("/api/")) return await handle(ADMINR, req, res, rest, url.searchParams, { limit: 8e6, isAdmin: true });
+      if (rest.startsWith("/api/")) return await handle(ADMINR, req, res, rest, url.searchParams, { limit: 8e6, isAdmin: true, guest });
       return serveStatic(req, res, join(ROOT, "admin"), rest.slice(1));
     }
     if (path.startsWith("/api/")) return await handle(USER, req, res, path, url.searchParams, { limit: 2e5, isAdmin: false });
