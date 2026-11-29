@@ -69,6 +69,57 @@ export async function adoptDevice(id) {
   await pull(); emit("all");
 }
 
+// ───────── 기록 파일 (backup.js) ─────────
+/** 지금 이 기기의 기록 전부 + 기록 열쇠. 기기가 없으면 null */
+export function exportData() {
+  if (!S.device) return null;
+  const { id, nickname, consent } = S.device;
+  return { app: "munje-note", v: 1, saved_at: new Date().toISOString(), key: id, nickname, consent,
+    enroll: S.enroll, progress: S.progress, resume: S.resume, saved: S.saved, last: S.last, exam: S.exam, scopes: S.scopes };
+}
+// 파일에서 읽은 값은 모양을 확인해 필요한 칸만 받는다
+const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+const text = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+const isDate = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const newer = (a, b) => String(a || "") > String(b || "");
+function mergeData(d) {
+  for (const [pid, p] of Object.entries(obj(d.progress))) {
+    const r = obj(p); if (!/^\d+$/.test(pid) || !["correct", "wrong", "resolved"].includes(r.status)) continue;
+    if (S.progress[pid] && !newer(r.updated_at, S.progress[pid].updated_at)) continue;
+    S.progress[pid] = { status: r.status, attempts: +r.attempts || 1, wrong_count: +r.wrong_count || 0, last_answer: text(r.last_answer, 600), updated_at: text(r.updated_at, 40), version: +r.version || 1, cid: +r.cid || 0 };
+  }
+  for (const [pid, v] of Object.entries(obj(d.saved))) if (/^\d+$/.test(pid) && !S.saved[pid]) S.saved[pid] = { cid: +obj(v).cid || null, at: text(obj(v).at, 40) };
+  for (const [k, v] of Object.entries(obj(d.resume))) if (Number.isInteger(+v) && !(k in S.resume)) S.resume[k.slice(0, 200)] = +v;
+  S.enroll = [...new Set([...S.enroll, ...(Array.isArray(d.enroll) ? d.enroll : []).filter(Number.isInteger)])].slice(0, 50);
+  for (const [cid, v] of Object.entries(obj(d.last))) if (/^\d+$/.test(cid) && (!S.last[cid] || newer(obj(v).at, S.last[cid].at))) S.last[cid] = { set: text(obj(v).set, 200), title: text(obj(v).title, 80), at: text(obj(v).at, 40) };
+  for (const [cid, v] of Object.entries(obj(d.exam))) if (/^\d+$/.test(cid) && isDate(v) && !S.exam[cid]) S.exam[cid] = v;
+  for (const [cid, E] of Object.entries(obj(d.scopes))) if (/^\d+$/.test(cid)) for (const exam of ["mid", "final"]) {
+    const v = obj(obj(E)[exam]), mine = (S.scopes[cid] || {})[exam];
+    if (!v.updated_at || (mine && !newer(v.updated_at, mine.updated_at))) continue;
+    (S.scopes[cid] ||= {})[exam] = { chapters: (Array.isArray(v.chapters) ? v.chapters : []).map(x => text(x, 40)).filter(Boolean).slice(0, 80), date: isDate(v.date) ? v.date : null, updated_at: text(v.updated_at, 40) };
+  }
+  ["enroll", "progress", "resume", "last", "saved", "exam", "scopes"].forEach(k => LS.set(k, S[k])); scopeMemo.clear();
+}
+/** 기록 파일로 되살리기: 서버가 그 열쇠를 알면 서버 기록을 받고 파일과 합친다(더 최근 것이 이김). 모르거나 닿지 않으면 파일만으로 */
+export async function importData(d) {
+  if (!d || d.v !== 1 || typeof d.key !== "string" || !/^[A-Za-z0-9_-]{16,64}$/.test(d.key)) throw new Error("기록 파일이 손상됐어요");
+  let server = false;
+  try { await api("POST", "/api/transfer/claim", { key: d.key }); server = true; } catch { }
+  if (server) await adoptDevice(d.key);
+  else {
+    if (!S.device || S.device.id !== d.key) {                // 다른 기기의 파일: 이 브라우저의 기록은 파일의 기록으로 바꾼다
+      S.enroll = []; S.progress = {}; S.resume = {}; S.last = {}; S.saved = {}; S.exam = {}; S.scopes = {};
+      pending.progress = {}; pending.enroll = false; pending.resume = {}; pending.saved = {}; pending.scopes = {}; savePending(); dropInsight();
+    }
+    S.device = { id: d.key, nickname: text(d.nickname, 20), consent: !!d.consent }; LS.set("device", S.device);
+    try { await api("POST", "/api/device", S.device); } catch { }
+  }
+  mergeData(d);
+  if (synced()) uploadAll();
+  emit("all");
+  return { server };
+}
+
 // ───────── 과목 목록 ─────────
 export async function loadCatalog() {
   try { S.catalog = await api("GET", "/api/catalog"); LS.set("catalog", S.catalog); }
