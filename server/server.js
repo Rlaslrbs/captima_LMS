@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
 import { readFileSync, writeFileSync, existsSync, statSync, createReadStream } from "node:fs";
 import { join, extname, normalize, basename } from "node:path";
-import { randomBytes, randomInt, createHash } from "node:crypto";
+import { randomBytes, randomInt, createHash, timingSafeEqual } from "node:crypto";
 import { gzipSync, brotliCompressSync, constants as Z } from "node:zlib";
 import { db, ROOT, DATA, now, J, tx, importPack, checkPack, coursePayload, problemStats, overview, versionStats, activity, backup, listBackups, BACKUP_DIR, aiSave, aiSetUserVerdict, aiStats, carryTags } from "./db.js";
 import * as ai from "./ai.js";
@@ -36,6 +36,8 @@ function getAdminCookie(req) {
   const m = cookie.match(/\bmn_admin_token=([A-Za-z0-9_-]{24,64})\b/);
   return m ? m[1] : null;
 }
+/** 비밀 값 비교: 길이·내용과 상관없이 같은 시간이 걸리게 (해시끼리 견준다) */
+const sameSecret = (a, b) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 function isAdminAuthed(req) {
   if (!ADMIN_PASSWORD) return true;
   const tok = getAdminCookie(req);
@@ -66,10 +68,16 @@ const LIMITS = {                                   // [최대 횟수, 시간(ms)
 };
 
 // 보안 헤더: 다른 사이트에 끼워 넣기 금지, 파일 형식 추측 금지, 스크립트는 우리 서버와 MathJax(jsdelivr)만
+// 스크립트는 'unsafe-inline'을 쓰지 않는다: HTML 안의 인라인 <script>는 그 내용의 해시로만 허락한다 (끼워 넣은 <img onerror=…> 같은 것은 실행되지 않게)
+const cspOf = (hashes = []) => "default-src 'self'; script-src 'self' " + hashes.map(h => `'${h}' `).join("") + "https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
+/** HTML 글 안의 인라인 <script>(src 없는 것)마다 sha256 해시 */
+const inlineHashes = html => [...String(html).matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => "sha256-" + createHash("sha256").update(m[1]).digest("base64"));
 const SEC = {
   "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "same-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+  "Strict-Transport-Security": "max-age=31536000",            // https로 한 번 들어온 브라우저는 1년 동안 http로 오지 않는다 (http인 이 PC 안에서는 브라우저가 무시)
+  "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin",
+  "Content-Security-Policy": cspOf(),
 };
 
 // ───────── 압축 · 캐시 ─────────
@@ -165,8 +173,11 @@ function serveStatic(req, res, base, rel, pub = false) {
   const ext = extname(file), type = TYPES[ext] || "application/octet-stream", st = statSync(file);
   if (TEXT.has(ext)) {                // 파일이 바뀌면(수정 시각·크기) 다시 읽어 압축한다
     let c = fileCache.get(file);
-    if (!c || c.mtime !== st.mtimeMs || c.size !== st.size) { c = { mtime: st.mtimeMs, size: st.size, pk: new Packed(readFileSync(file), type) }; fileCache.set(file, c); }
-    return sendPacked(req, res, c.pk, pub ? PUB_TEXT : "no-cache");
+    if (!c || c.mtime !== st.mtimeMs || c.size !== st.size) {
+      const buf = readFileSync(file);
+      c = { mtime: st.mtimeMs, size: st.size, pk: new Packed(buf, type), csp: ext === ".html" ? cspOf(inlineHashes(buf)) : null }; fileCache.set(file, c);
+    }
+    return sendPacked(req, res, c.pk, pub ? PUB_TEXT : "no-cache", c.csp ? { "Content-Security-Policy": c.csp } : {});
   }
   const etag = '"' + st.size.toString(36) + "-" + Math.floor(st.mtimeMs).toString(36) + '"';
   const h = { ...SEC, "Content-Type": type, ETag: etag, "Cache-Control": pub || ext === ".woff2" ? PUB_BIN : "no-cache" };
@@ -365,14 +376,18 @@ const user = {
   },
   "POST /api/transfer/claim": (req, m, body) => {
     // 기록 열쇠(= 기기 ID, 바뀌지 않음)를 넣으면 그 기기로 바로 이어 쓴다. 주소가 바뀌어 브라우저 저장소를 잃었을 때 되찾는 용도
+    // 6자리 코드는 경우의 수가 백만 개뿐이라, IP를 바꿔 가며 맞혀 보는 것도 막는다: 모든 IP를 합쳐 10분에 틀린 시도 300번이 넘으면 잠깐 멈춘다
+    const h = hits.get("claim-miss|all");
+    if (h && Date.now() <= h.reset && h.n >= 300) return { $status: 429, error: "지금은 기록 가져오기가 잠시 막혀 있어요. 10분 뒤에 다시 해 주세요" };
+    const miss = msg => { limited("claim-miss|all", 300, 6e5); return { $status: 404, error: msg }; };   // 틀렸을 때만 센다
     const key = String(body.key ?? "").trim();
     if (key) {
       const dv = isId(key) && db.prepare("SELECT id FROM device WHERE id = ?").get(key);
-      return dv ? { device_id: dv.id } : { $status: 404, error: "열쇠가 맞지 않아요" };
+      return dv ? { device_id: dv.id } : miss("열쇠가 맞지 않아요");
     }
     const code = str(body.code, 6);
     const row = db.prepare("SELECT * FROM transfer_code WHERE code = ? AND expires_at >= ?").get(code, now());
-    if (!row) return { $status: 404, error: "코드가 없거나 시간이 지났어요" };
+    if (!row) return miss("코드가 없거나 시간이 지났어요");
     db.prepare("DELETE FROM transfer_code WHERE code = ?").run(code);
     return { device_id: row.device_id };   // 새 기기는 이 ID를 저장해 같은 기록을 이어 쓴다
   },
@@ -499,8 +514,10 @@ const server = createServer(async (req, res) => {
       // 비밀번호가 설정된 경우 로그인/인증 처리
       if (ADMIN_PASSWORD) {
         if (rest === "/login" && req.method === "POST") {
+          // 비밀번호 맞히기를 막는다: IP마다 15분에 10번까지, 비교는 걸린 시간으로 짐작할 수 없게
+          if (limited("admin-login|" + clientIp(req), 10, 15 * 6e4)) return fail(res, 429, "로그인 시도가 너무 많아요. 15분 뒤에 다시 해 주세요");
           const b = await readBody(req, 1024);
-          if (b.password === ADMIN_PASSWORD) {
+          if (sameSecret(String(b.password ?? ""), ADMIN_PASSWORD)) {
             const tok = randomBytes(24).toString("base64url");
             adminSessions.set(tok, Date.now() + 12 * 36e5); // 12시간 유효
             res.writeHead(200, { ...SEC, "Set-Cookie": `mn_admin_token=${tok}; Path=/; HttpOnly; SameSite=Strict; Max-Age=43200`, "Content-Type": "application/json" });
@@ -516,7 +533,7 @@ const server = createServer(async (req, res) => {
         if (!isAdminAuthed(req)) {
           if (rest.startsWith("/api/")) return fail(res, 401, "관리자 로그인이 필요해요");
           const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>관리자 로그인 · 문제노트</title><link rel="stylesheet" href="/css/app.css"><style>body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}.c{width:100%;max-width:320px;background:var(--bg-card,#fff);border:1px solid var(--border,#e5e5ea);border-radius:18px;padding:28px 24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}h1{font-size:20px;margin:0 0 8px}p{font-size:13px;color:var(--muted,#86868b);margin:0 0 20px}input{width:100%;box-sizing:border-box;padding:12px;font-size:15px;border-radius:10px;border:1px solid var(--border,#d1d1d6);margin-bottom:14px;outline:none}button{width:100%;padding:12px;font-size:15px;font-weight:600;border:none;border-radius:10px;background:var(--accent,#0071e3);color:#fff;cursor:pointer}.err{color:#ff3b30;font-size:13px;margin-bottom:12px;display:none}</style></head><body><div class="c"><h1>관리자 로그인</h1><p>관리자 비밀번호를 입력하세요.</p><form id="f"><div id="e" class="err"></div><input type="password" id="p" placeholder="비밀번호" required autofocus><button type="submit">로그인</button></form></div><script>document.getElementById("f").onsubmit=async ev=>{ev.preventDefault();const e=document.getElementById("e");e.style.display="none";try{const r=await fetch("${ADMIN}/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:document.getElementById("p").value})});if(!r.ok){const d=await r.json();throw new Error(d.error||"로그인 실패");}location.reload();}catch(ex){e.textContent=ex.message;e.style.display="block";}};</script></body></html>`;
-          res.writeHead(200, { ...SEC, "Content-Type": "text/html; charset=utf-8" });
+          res.writeHead(200, { ...SEC, "Content-Security-Policy": cspOf(inlineHashes(html)), "Content-Type": "text/html; charset=utf-8" });
           return res.end(html);
         }
       }
