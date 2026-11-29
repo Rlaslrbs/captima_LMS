@@ -6,6 +6,7 @@
 
 import { S, api, createDevice, adoptDevice, hasDevice } from "./store.js";
 import { toast, LS, esc } from "./util.js";   // LS는 util.js에 있다 (store.js는 내보내지 않음)
+import { loadBackupFile } from "./backup.js";
 import { mountScene } from "./logo-scene-core.js";   // 탐조등 화면과 같은 CAPTIMA 로고 글자 (로고만, 만질 수 있게)
 
 // ─────────────────────────────────────────────────────────────
@@ -326,6 +327,8 @@ export function showOnboardingShowcase() {
                   <input type="text" id="onbRestoreCode" class="onb-input-text" placeholder="6자리 코드 또는 기록 열쇠" autocomplete="off" autocapitalize="off" spellcheck="false">
                   <button type="button" class="onb-restore-btn" id="onbRestoreBtn">가져오기</button>
                 </div>
+                <button type="button" class="onb-restore-toggle" id="onbFileBtn">저장해 둔 기록 파일로 가져오기</button>
+                <input type="file" id="onbFile" accept=".json,application/json" hidden>
               </div>
             </form>`}
           </div>
@@ -506,6 +509,11 @@ export function showOnboardingShowcase() {
       $("#onbRestoreToggle").addEventListener("click", () => {
         restoreForm.hidden = !restoreForm.hidden;
         if (!restoreForm.hidden) restoreInput.focus();
+      });
+      $("#onbFileBtn").addEventListener("click", () => $("#onbFile").click());
+      $("#onbFile").addEventListener("change", async e => {
+        const file = e.target.files && e.target.files[0]; e.target.value = "";
+        if (await loadBackupFile(file)) finish();
       });
       $("#onbRestoreBtn").addEventListener("click", async () => {
         const v = restoreInput.value.trim();

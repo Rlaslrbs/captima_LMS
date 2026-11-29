@@ -1,5 +1,6 @@
 // 사용자 웹 시작점: 화면 이동(라우터), 위쪽 바, 테마, 첫 접속 안내, 내 강의실(홈), 과목 둘러보기
 import { $, esc, LS, barHTML, pct, ago, toast } from "./util.js";
+import { saveBackupFile, lastBackupAt } from "./backup.js";
 import { S, api, hasDevice, createDevice, adoptDevice, loadCatalog, courseMeta, courseCounts, toggleEnroll, isEnrolled, pull, startSession, onChange, savedCount, dday, ddText, nextExam, examTab, examChapters, EXAMS } from "./store.js";
 import { mountCourse, REVIEW_AFTER } from "./course.js";
 import { mountMe } from "./me.js";
@@ -297,19 +298,19 @@ async function onboarding() {
 }
 window.openShowcaseOnboarding = showOnboardingShowcase;
 
-// ───────── 기록 열쇠 알림 (로그인이 없어서 기록을 잃지 않게, 30문제를 풀면 한 번) ─────────
+// ───────── 기록 파일 알림 (로그인이 없어서 기록을 잃지 않게, 30문제를 풀면 한 번) ─────────
 function keyNudge() {
-  if (LS.get("keyNudge", false) || !S.device || Object.keys(S.progress).length < 30 || document.querySelector(".nudge")) return;
-  LS.set("keyNudge", true);
-  const on = S.device.consent, el = document.createElement("div"); el.className = "nudge"; el.setAttribute("role", "status");
-  el.innerHTML = `<span class="ng-i" aria-hidden="true">🔑</span><div class="ng-t"><b>${on ? "기록 열쇠를 저장해 두세요" : "기록이 이 브라우저에만 있어요"}</b>
-    <small>${on ? "브라우저 기록을 지우거나 주소가 바뀌어도, 열쇠만 있으면 지금까지 푼 기록을 되찾아요." : "브라우저 기록을 지우면 사라져요. 마이페이지에서 기록 저장에 동의하면 열쇠로 되찾을 수 있어요."}</small>
-    <div class="ng-b"><button class="btn pri" data-ng="go">${on ? "열쇠 보러 가기" : "마이페이지로"}</button><button class="btn ghost" data-ng="x">나중에</button></div></div>`;
+  if (LS.get("backupNudge", false) || lastBackupAt() || !S.device || Object.keys(S.progress).length < 30 || document.querySelector(".nudge")) return;
+  LS.set("backupNudge", true);
+  const el = document.createElement("div"); el.className = "nudge"; el.setAttribute("role", "status");
+  el.innerHTML = `<span class="ng-i" aria-hidden="true">🔑</span><div class="ng-t"><b>기록 파일을 저장해 두세요</b>
+    <small>서버가 꺼지거나 주소가 바뀌어도, 파일이 있으면 지금까지 푼 기록을 되살려요.</small>
+    <div class="ng-b"><button class="btn pri" data-ng="go">파일 저장</button><button class="btn ghost" data-ng="x">나중에</button></div></div>`;
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("in"));
   el.addEventListener("click", e => {
     const b = e.target.closest("[data-ng]"); if (!b) return;
     el.classList.remove("in"); setTimeout(() => el.remove(), 350);
-    if (b.dataset.ng === "go") { navigate("/me"); setTimeout(() => document.querySelector(on ? ".keybox" : "#consent")?.scrollIntoView({ behavior: "smooth", block: "center" }), 300); }
+    if (b.dataset.ng === "go") saveBackupFile();
   });
 }
 onChange(w => { if (w === "progress" || w === "all") keyNudge(); });

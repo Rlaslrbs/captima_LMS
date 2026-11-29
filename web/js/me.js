@@ -1,5 +1,6 @@
 // 마이페이지: 프로필(닉네임·동의·테마) / 학습 현황 / 내 강의실 관리 / 내 오류 제보 / 기기 이동
 import { $, esc, barHTML, pct, ago, toast, ask, LS } from "./util.js";
+import { saveBackupFile, loadBackupFile, lastBackupAt } from "./backup.js";
 import { S, api, updateDevice, setEnroll, courseCounts, courseMeta, adoptDevice, onChange, flush } from "./store.js";
 
 const CAT = { answer: "정답 오류", explanation: "해설 오류", typo: "오타·표현", other: "기타" };
@@ -81,6 +82,11 @@ export function mountMe(view, ctx) {
         <p class="muted">사이트 주소가 바뀌거나 브라우저 기록을 지워도, 이 열쇠를 위 칸에 넣으면 기록을 되찾아요. 메모 앱 같은 곳에 저장해 두세요. <b>다른 사람에게 보여 주지 마세요.</b> 이 열쇠만 있으면 내 기록을 쓸 수 있어요.</p>
         ${d.consent ? `<div class="inrow"><input id="myKey" readonly value="${esc(d.id)}" type="${showKey ? "text" : "password"}" spellcheck="false"><button class="btn" type="button" id="toggleKey">${showKey ? "숨기기" : "보기"}</button><button class="btn pri" type="button" id="copyKey">복사</button></div>`
           : `<p class="muted">기록 모으기에 동의해야 열쇠로 되찾을 수 있어요. (기록이 서버에 있어야 해요)</p>`}
+      </div>
+      <div class="keybox"><h3>기록 파일</h3>
+        <p class="muted">내 기록과 열쇠를 파일 하나로 내려받아 두면, 서버가 꺼지거나 주소가 바뀌어도 되살릴 수 있어요. 기록 모으기에 동의하지 않아도 돼요. <b>파일에 열쇠가 들어 있으니 남에게 보내지 마세요.</b></p>
+        <div class="inrow"><button class="btn pri" type="button" id="bkSave">기록 파일 저장</button><button class="btn" type="button" id="bkLoad">파일에서 가져오기</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+        <p class="hint">${lastBackupAt() ? `마지막 저장 ${ago(lastBackupAt())}. 많이 풀었으면 다시 저장해 두세요.` : "아직 저장한 적이 없어요."}</p>
       </div></section>`;
   }
 
@@ -139,6 +145,8 @@ export function mountMe(view, ctx) {
       }
       return;
     }
+    if (b.id === "bkSave") { saveBackupFile(); render(); return; }
+    if (b.id === "bkLoad") { $("#bkFile", view).click(); return; }
     if (b.id === "toggleKey") { showKey = !showKey; render(); return; }
     if (b.id === "copyKey") {
       try { await navigator.clipboard.writeText(S.device.id); toast("기록 열쇠를 복사했어요. 안전한 곳에 저장해 두세요", "ok"); }
@@ -178,6 +186,11 @@ export function mountMe(view, ctx) {
       if (!v && !(await ask({ title: "기록 모으기를 그만할까요?", body: "앞으로의 풀이 기록은 이 브라우저에만 저장되고, 다른 기기로 옮길 수 없어요. 이미 모인 익명 기록은 그대로 남아요.", ok: "그만하기", danger: true }))) { t.checked = true; return; }
       try { await updateDevice({ consent: v }); toast(v ? "고마워요! 이제 기록이 서버에도 저장돼요." : "이제 기록은 이 브라우저에만 저장돼요.", "ok"); render(); }
       catch { t.checked = !v; toast("바꾸지 못했어요. 인터넷 연결을 확인해 주세요", "bad"); }
+    }
+    if (t.id === "bkFile") {
+      const file = t.files && t.files[0]; t.value = "";
+      if (await loadBackupFile(file, () => ask({ title: "이 파일의 기록을 가져올까요?", body: "다른 기기의 파일이면, 이 브라우저의 지금 기록은 파일의 기록으로 바뀌어요.", ok: "가져오기" }))) { reports = null; render(); loadReports(); }
+      return;
     }
     if (t.name === "theme") ctx.setTheme(t.value);
     if (t.id === "glassR") LS.set("glass", +t.value);
