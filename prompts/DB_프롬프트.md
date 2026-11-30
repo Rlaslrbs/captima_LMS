@@ -46,7 +46,7 @@ prompts/DB_프롬프트.md 를 읽고, DB 담당으로 일해 줘.
 ### 3-1. 콘텐츠
 | 테이블 | 주요 컬럼 | 메모 |
 |---|---|---|
-| `semester` | code(`26-2`), name, sort, visible | 코드 형식 `^\d{2}-(1\|2\|S\|W)$` |
+| `semester` | code(`02-2`), name(`2학년 2학기`), sort, visible | 둘러보기와 같은 학년·학기 (`0<학년>-<학기>`, 교양은 `GE`). `tools/semester-grade.mjs` |
 | `course` | semester_id, code, short, name, professor, meta, **info**(JSON: color, lang, math, files, concepts, topics), sort, visible | (semester_id, code) 유일 |
 | `chapter` | course_id, key, title, short, grp, info(JSON: sections), sort | (course_id, key) 유일 |
 | `problem` | course_id, chapter_id, **ext_id**, sort, **current_version**, status(published/hidden) | (course_id, ext_id) 유일. ext_id는 바꾸지 않는다 |
