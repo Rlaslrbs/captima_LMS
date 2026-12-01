@@ -221,7 +221,7 @@ export function showOnboardingShowcase() {
               <h2 class="onb-feature-title">어디까지 알고,<br>어디서 막혔는지</h2>
               <p class="onb-feature-desc">풀이 기록으로 개념마다 아는 깊이를 네 계단으로 보여 줘요. 정의 → 적용 → 구별 → 조건 순서로 깊어져요.</p>
               <ul class="onb-feature-bullets">
-                <li>파란 막대는 맞힌 단계까지, 주황 점은 처음 막힌 단계예요</li>
+                <li>파란 막대는 맞힌 단계까지, 진한 테두리 점은 처음 막힌 단계예요</li>
                 <li>중간 · 기말 범위 단원을 고르면 그 범위만으로 따로 뽑아요</li>
                 <li>같은 착각이 서로 다른 문제 2개 이상에서 나올 때만 착각이라고 해요. 근거가 모자라면 확인 문제를 권해요</li>
               </ul>

@@ -144,11 +144,11 @@ export function mount(main, ctx) {
     return { st, at, pos: i < 0 ? 0 : i * 25 + 12.5, i };
   }
   const trackHTML = (pos, at, cls) => `<span class="${cls}"><i style="width:${pos}%"></i>${pos ? `<b class="${at ? "at" : ""}" style="left:${pos}%"></b>` : ""}</span>`;
-  function ladHTML(p) {   // 목록 줄: 작은 막대 (파랑 = 맞힌 단계까지, 주황 점 = 처음 막힌 단계)
+  function ladHTML(p) {   // 목록 줄: 작은 막대 (파랑 = 맞힌 단계까지, 진한 점 = 처음 막힌 단계)
     const { at, pos } = posOf(p);
     return `<span role="img" aria-label="${esc(ladLabel(p))}">${trackHTML(pos, at, "ins-mt")}</span>`;
   }
-  /** 카드: 정의 → 조건 한 줄 막대 (애플 슬라이더처럼). 파란 채움 = 어디까지 맞혔나, 손잡이 = 지금 위치(주황 테두리면 거기서 막힘) */
+  /** 카드: 정의 → 조건 한 줄 막대 (애플 슬라이더처럼). 파란 채움 = 어디까지 맞혔나, 손잡이 = 지금 위치(진한 테두리면 거기서 막힘) */
   function stepsHTML(p) {
     const { st, at, pos } = posOf(p);
     const lab = ladLabel(p) + (at ? ` · ${LVN[at]}에서 막힘` : "");
@@ -232,7 +232,7 @@ export function mount(main, ctx) {
   function ptListHTML(d, steps) {
     const P = d.points || [], F = d.findings || [], on = P.filter(p => p.state !== "pending"), pd = P.filter(p => p.state === "pending"), r = [];
     if (on.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">단원별 깊이</span><span class="ins-v">${on.length}개 포인트 · 정의 → 적용 → 구별 → 조건</span></summary>${groupHTML(on, F, steps)}
-      <p class="ins-lg">막대: 정의 → 적용 → 구별 → 조건. 파란 부분은 맞힌 단계까지, 주황 점은 처음 막힌 단계예요 &nbsp;·&nbsp; 빈 점 배지는 아직 조심스러운 진단이에요</p></details>`);
+      <p class="ins-lg">막대: 정의 → 적용 → 구별 → 조건. 파란 부분은 맞힌 단계까지, 진한 점은 처음 막힌 단계예요 &nbsp;·&nbsp; 빈 점 배지는 아직 조심스러운 진단이에요</p></details>`);
     if (pd.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">판단 보류</span><span class="ins-v">${pd.length}개 포인트</span></summary><ul class="ins-pl2">${pd.map(p => ptRowHTML(p, F, steps)).join("")}</ul></details>`);
     return r.join("");
   }

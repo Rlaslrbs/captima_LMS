@@ -109,7 +109,7 @@
 .ins .ins-sum { margin-top: 20px; }
 .ins-stack { display: flex; gap: 2px; height: 8px; margin: 14px 0 6px; border-radius: 4px; overflow: hidden; background: var(--fill2); }
 .ins-stack i { display: block; min-width: 3px; background: var(--c); }
-.ins-sum .ok, .ins-sl .ok { --c: var(--action); } .ins-sum .hl, .ins-sl .hl { --c: var(--hl); } .ins-sum .red, .ins-sl .red { --c: var(--red); }
+.ins-sum .ok, .ins-sl .ok { --c: var(--action); } .ins-sum .hl, .ins-sl .hl { --c: color-mix(in srgb, var(--action) 40%, var(--sheet)); }   /* 파랑과 한 계열: 잘 앎 = 진한 파랑, 더 다지기 = 옅은 파랑 */ .ins-sum .red, .ins-sl .red { --c: var(--red); }
 .ins-sum .mute, .ins-sl .mute { --c: color-mix(in srgb, var(--muted) 40%, var(--sheet)); }
 .ins-sl { list-style: none; margin: 8px 0 0; padding: 0; }
 .ins-sl li { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 15px; border-top: 1px solid var(--line); }
@@ -117,7 +117,7 @@
 .ins-sl li i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
 .ins-sl li b { margin-left: auto; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* 깊이 막대 (카드): 애플 슬라이더처럼 한 줄. 네 칸 사이는 가는 틈, 파란 채움 = 맞힌 단계까지, 흰 손잡이 = 지금 위치 (주황 테두리 = 여기서 막힘) */
+/* 깊이 막대 (카드): 애플 슬라이더처럼 한 줄. 네 칸 사이는 가는 틈, 파란 채움 = 맞힌 단계까지, 흰 손잡이 = 지금 위치 (진한 테두리 = 여기서 막힘). 색은 파랑 계열 + 글자색만 */
 .ins-depth { margin-top: 20px; }
 .ins-trk { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--fill); }
 .ins-trk::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -126,10 +126,11 @@
 .ins-trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--action); }
 .ins-trk b { position: absolute; z-index: 1; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff;
   box-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.18); }
-.ins-trk b.at { box-shadow: inset 0 0 0 4px var(--hl), 0 2px 6px rgba(0,0,0,.18); }
+.ins-trk b.at { box-shadow: inset 0 0 0 4px var(--ink), 0 2px 6px rgba(0,0,0,.18); }
 .ins-tl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
 .ins-tl .pass { color: var(--ink); font-weight: 600; }
-.ins-tl .at { color: var(--hl-ink); font-weight: 700; }
+.ins-tl .at { color: var(--ink); font-weight: 700; }
+.ins-tl .at small { color: var(--muted); }
 .ins-tl .none { opacity: .5; }
 .ins-tl small { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; }
 .ins-fact { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
@@ -138,7 +139,7 @@
 .ins-mt { position: relative; display: block; flex: none; width: 56px; height: 5px; border-radius: 3px; background: var(--fill); }
 .ins-mt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--action); }
 .ins-mt b { display: none; }
-.ins-mt b.at { display: block; position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--sheet); }
+.ins-mt b.at { display: block; position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--sheet); }
 .ins .ins-ug { margin: 18px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
 
 /* 뼈대(스켈레톤): 실제 화면 모양대로, 빛이 천천히 지나간다 */
