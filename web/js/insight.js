@@ -143,7 +143,7 @@ export function mount(main, ctx) {
     const st = stOf(p), at = p.state === "solid" ? null : stuckOf(p), i = at ? LVS.indexOf(at) : LVS.map(st).lastIndexOf("ok");
     return { st, at, pos: i < 0 ? 0 : i * 25 + 12.5, i };
   }
-  /** 단계 색: 정의 빨강 → 적용 주황 → 구별 노랑 → 조건 연두 (파스텔). 막대는 이 색이 이어진 그러데이션, 손잡이는 닿은 단계의 색 */
+  /** 단계 색: 정의 산호 → 적용 복숭아 → 구별 옅은 연두 → 조건 연두 (파스텔). 막대는 이 색이 이어진 그러데이션, 손잡이는 닿은 단계의 색 */
   const lvc = i => i >= 0 ? ` lv${i + 1}` : "";
   const trackHTML = (pos, at, cls, i) => `<span class="${cls}${lvc(i)}" style="--w:${pos || 1}"><i style="width:${pos}%"></i>${pos ? `<b class="${at ? "at" : ""}" style="left:${pos}%"></b>` : ""}</span>`;
   function ladHTML(p) {   // 목록 줄: 작은 막대 (깊이 갈수록 빨강 → 연두, 점 = 처음 막힌 단계)

@@ -105,8 +105,8 @@
 /* 소제목: 애플 설정 화면처럼 작은 회색 머리글 */
 .ins-sumt { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -.005em; }
 
-/* 단계 색 (파스텔): 정의 빨강 → 적용 주황 → 구별 노랑 → 조건 연두. 글자용은 대비를 위해 진하게(다크 모드는 파스텔 그대로) */
-.ins { --d1: #ffa3a3; --d2: #ffc58f; --d3: #f3dc78; --d4: #b5e38c; --d1t: #c0413b; --d2t: #ad5f17; --d3t: #8a6f00; --d4t: #4a8721; }
+/* 단계 색 (파스텔): 정의 산호 → 적용 복숭아 → 구별 옅은 연두 → 조건 연두. 노랑은 겨자색처럼 탁해 보여 빼고 연두 쪽으로. 글자용은 대비를 위해 진하게(다크 모드는 파스텔 그대로) */
+.ins { --d1: #ff9fa1; --d2: #ffc29c; --d3: #d8ef9a; --d4: #9fe3a4; --d1t: #cf474b; --d2t: #c0652b; --d3t: #5f9424; --d4t: #2f9a45; }
 :root[data-theme="dark"] .ins { --d1t: var(--d1); --d2t: var(--d2); --d3t: var(--d3); --d4t: var(--d4); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ins { --d1t: var(--d1); --d2t: var(--d2); --d3t: var(--d3); --d4t: var(--d4); } }
 .lv1 { --cur: var(--d1); --curt: var(--d1t); } .lv2 { --cur: var(--d2); --curt: var(--d2t); } .lv3 { --cur: var(--d3); --curt: var(--d3t); } .lv4 { --cur: var(--d4); --curt: var(--d4t); }
@@ -115,7 +115,7 @@
 .ins .ins-sum { margin-top: 20px; }
 .ins-stack { display: flex; gap: 2px; height: 8px; margin: 14px 0 6px; border-radius: 4px; overflow: hidden; background: var(--fill2); }
 .ins-stack i { display: block; min-width: 3px; background: var(--c); }
-.ins-sum .ok, .ins-sl .ok { --c: var(--d4); } .ins-sum .hl, .ins-sl .hl { --c: var(--d3); } .ins-sum .red, .ins-sl .red { --c: var(--d1); }
+.ins-sum .ok, .ins-sl .ok { --c: var(--d4); } .ins-sum .hl, .ins-sl .hl { --c: var(--d2); } .ins-sum .red, .ins-sl .red { --c: var(--d1); }
 .ins-sum .mute, .ins-sl .mute { --c: color-mix(in srgb, var(--muted) 40%, var(--sheet)); }
 .ins-sl { list-style: none; margin: 8px 0 0; padding: 0; }
 .ins-sl li { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 15px; border-top: 1px solid var(--line); }
@@ -131,7 +131,7 @@
   background: linear-gradient(90deg, transparent calc(25% - 1px), var(--ins-gap, var(--sheet)) calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px) calc(50% - 1px),
     var(--ins-gap, var(--sheet)) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(75% - 1px), var(--ins-gap, var(--sheet)) calc(75% - 1px) calc(75% + 1px), transparent calc(75% + 1px)); }
 .ins-trk i, .ins-mt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit;
-  background: linear-gradient(90deg, var(--d1) 0%, var(--d2) 37%, var(--d3) 63%, var(--d4) 100%) left / calc(100% * 100 / var(--w)) 100% no-repeat; }
+  background: linear-gradient(90deg, var(--d1) 0%, var(--d2) 35%, var(--d3) 65%, var(--d4) 100%) left / calc(100% * 100 / var(--w)) 100% no-repeat; }
 .ins-trk b { position: absolute; z-index: 1; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff;
   box-shadow: inset 0 0 0 4px var(--cur, var(--fill)), 0 2px 6px rgba(0,0,0,.16); }
 .ins-tl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
