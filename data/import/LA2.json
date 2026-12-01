@@ -9921,7 +9921,7 @@
    "star": true,
    "q": "\\(C\\)가 \\(6\\times6\\)이고 방정식 \\(C\\mathbf x=\\mathbf v\\)가 \\(\\mathbb R^6\\)의 모든 \\(\\mathbf v\\)에 대해 해를 가진다. 어떤 \\(\\mathbf v\\)에 대해 \\(C\\mathbf x=\\mathbf v\\)가 둘 이상의 해를 가질 수 있는가? 그 이유는?",
    "a": "불가능 (모든 \\(\\mathbf v\\)에 해가 있으면 \\(C\\)가 가역이라 해는 \\(C^{-1}\\mathbf v\\) 하나뿐)",
-   "s": "<ol><li>모든 \\(\\mathbf v\\)에 대해 해가 있으면 \\(C\\)의 모든 행에 피벗(존재 정리).</li><li>\\(C\\)는 정사각이므로 피벗 6개가 대각선 위 → \\(C\\sim I_6\\) → 가역(IMT 5).</li><li>가역이면 해는 \\(\\mathbf x=C^{-1}\\mathbf v\\) 하나뿐(정리 2.2).</li></ol><p>정사각이라는 조건이 핵심입니다. \\(m\\times n\\)(\\(m<n\\))이면 모든 행에 피벗이 있어도 자유변수가 있어 해가 여럿입니다. 2023 O/X 14와 같은 문장입니다.</p>",
+   "s": "<ol><li>모든 \\(\\mathbf v\\)에 대해 해가 있으면 \\(C\\)의 모든 행에 피벗(존재 정리).</li><li>\\(C\\)는 정사각이므로 피벗 6개가 대각선 위 → \\(C\\sim I_6\\) → 가역(IMT 5).</li><li>가역이면 해는 \\(\\mathbf x=C^{-1}\\mathbf v\\) 하나뿐(정리 2.2).</li></ol><p>정사각이라는 조건이 핵심입니다. \\(m\\times n\\)(\\(m\\lt n\\))이면 모든 행에 피벗이 있어도 자유변수가 있어 해가 여럿입니다. 2023 O/X 14와 같은 문장입니다.</p>",
    "math": true,
    "src": [
     [
@@ -14142,8 +14142,8 @@
    "no": "4.3-4 · 5",
    "chapter": "4.3-4",
    "star": true,
-   "q": "\\(\\mathbb R^n\\)의 벡터 \\(k\\)개에 대해 \\(k<n\\)이면 \\(\\mathbb R^n\\)을 생성할 수 없고, \\(k>n\\)이면 반드시 선형종속이다.",
-   "s": "<p>\\(n\\times k\\) 행렬 \\(A=[\\mathbf v_1\\cdots\\mathbf v_k]\\)에서 \\(k<n\\)이면 행이 더 많아 모든 행에 피벗이 있을 수 없으므로 \\(A\\mathbf x=\\mathbf b\\)가 일부 \\(\\mathbf b\\)에서 해가 없습니다(생성 불가). \\(k>n\\)이면 자유변수가 생겨 \\(A\\mathbf x=\\mathbf 0\\)의 비자명해가 있어 종속입니다 (Theorem 4.2).</p>",
+   "q": "\\(\\mathbb R^n\\)의 벡터 \\(k\\)개에 대해 \\(k\\lt n\\)이면 \\(\\mathbb R^n\\)을 생성할 수 없고, \\(k>n\\)이면 반드시 선형종속이다.",
+   "s": "<p>\\(n\\times k\\) 행렬 \\(A=[\\mathbf v_1\\cdots\\mathbf v_k]\\)에서 \\(k\\lt n\\)이면 행이 더 많아 모든 행에 피벗이 있을 수 없으므로 \\(A\\mathbf x=\\mathbf b\\)가 일부 \\(\\mathbf b\\)에서 해가 없습니다(생성 불가). \\(k>n\\)이면 자유변수가 생겨 \\(A\\mathbf x=\\mathbf 0\\)의 비자명해가 있어 종속입니다 (Theorem 4.2).</p>",
    "math": true,
    "src": [
     [
@@ -14160,7 +14160,7 @@
    "a": "O",
    "ox": true,
    "publish": false,
-   "q_sub": "For \\(k\\) vectors in \\(\\mathbb R^n\\): if \\(k<n\\) they cannot span \\(\\mathbb R^n\\), and if \\(k>n\\) they are necessarily linearly dependent.",
+   "q_sub": "For \\(k\\) vectors in \\(\\mathbb R^n\\): if \\(k\\lt n\\) they cannot span \\(\\mathbb R^n\\), and if \\(k>n\\) they are necessarily linearly dependent.",
    "dx": {
     "facet": "indep.count",
     "depth": 1,
@@ -15145,7 +15145,7 @@
    "chapter": "4.3-4",
    "star": false,
    "q": "\\(m\\times n\\) 행렬 \\(A\\)에 대해 \\(A\\mathbf x=\\mathbf b\\)가 해를 가지면서 \\(\\mathrm{rank}\\,A=n\\)이면 해는 유일하다.",
-   "s": "<p>\\(\\mathrm{rank}\\,A=\\mathrm{rank}[A|\\mathbf b]=n\\)이면 자유변수가 없으므로 해가 하나뿐입니다. \\(\\mathrm{rank}<n\\)이면 해가 있을 때 무수히 많습니다(Theorem 4.9).</p>",
+   "s": "<p>\\(\\mathrm{rank}\\,A=\\mathrm{rank}[A|\\mathbf b]=n\\)이면 자유변수가 없으므로 해가 하나뿐입니다. \\(\\mathrm{rank}\\lt n\\)이면 해가 있을 때 무수히 많습니다(Theorem 4.9).</p>",
    "math": true,
    "src": [
     [
@@ -15185,8 +15185,8 @@
    "no": "4.3-4 · 28",
    "chapter": "4.3-4",
    "star": true,
-   "q": "\\(m<n\\)인 \\(m\\times n\\) 행렬 \\(A\\)에 대해 \\(A\\mathbf x=\\mathbf b\\)가 해를 가지면 그 해는 반드시 유일하다.",
-   "s": "<p>\\(m<n\\)이면 \\(\\mathrm{rank}\\,A\\le m<n\\)이므로 자유변수가 적어도 \\(n-m\\)개 있습니다. 해가 존재하면 <b>무수히 많습니다</b>. 해가 유일하려면 \\(\\mathrm{rank}\\,A=n\\)이어야 하는데 \\(m<n\\)에서는 불가능합니다(2025 기말 1-1 유형).</p>",
+   "q": "\\(m\\lt n\\)인 \\(m\\times n\\) 행렬 \\(A\\)에 대해 \\(A\\mathbf x=\\mathbf b\\)가 해를 가지면 그 해는 반드시 유일하다.",
+   "s": "<p>\\(m\\lt n\\)이면 \\(\\mathrm{rank}\\,A\\le m\\lt n\\)이므로 자유변수가 적어도 \\(n-m\\)개 있습니다. 해가 존재하면 <b>무수히 많습니다</b>. 해가 유일하려면 \\(\\mathrm{rank}\\,A=n\\)이어야 하는데 \\(m\\lt n\\)에서는 불가능합니다(2025 기말 1-1 유형).</p>",
    "math": true,
    "src": [
     [
@@ -15206,7 +15206,7 @@
    "exams": [
     "2025-기말-1-1"
    ],
-   "q_sub": "For an \\(m\\times n\\) matrix \\(A\\) with \\(m<n\\), if \\(A\\mathbf x=\\mathbf b\\) has a solution, then that solution is necessarily unique.",
+   "q_sub": "For an \\(m\\times n\\) matrix \\(A\\) with \\(m\\lt n\\), if \\(A\\mathbf x=\\mathbf b\\) has a solution, then that solution is necessarily unique.",
    "dx": {
     "facet": "rank.sol",
     "depth": 1,
@@ -15326,7 +15326,7 @@
    "chapter": "4.3-4",
    "star": false,
    "q": "\\(A\\)가 정사각행렬이 아니면 \\(A\\)의 행벡터들은 반드시 선형종속이다.",
-   "s": "<p>반례: \\(A=\\begin{bmatrix}1&0&0\\\\0&1&0\\end{bmatrix}\\) (\\(2\\times3\\))의 두 행은 독립입니다. \\(m<n\\)이면 행은 독립일 수 있고, 열이 종속입니다. 반대로 행·열이 모두 독립이면 \\(m=n\\)이어야 합니다.</p>",
+   "s": "<p>반례: \\(A=\\begin{bmatrix}1&0&0\\\\0&1&0\\end{bmatrix}\\) (\\(2\\times3\\))의 두 행은 독립입니다. \\(m\\lt n\\)이면 행은 독립일 수 있고, 열이 종속입니다. 반대로 행·열이 모두 독립이면 \\(m=n\\)이어야 합니다.</p>",
    "math": true,
    "src": [
     [
@@ -16995,7 +16995,7 @@
    "chapter": "5.1",
    "star": true,
    "q": "\\(\\{\\mathbf u_1,\\dots,\\mathbf u_p\\}\\)가 \\(W\\)의 <b>정규직교</b>기저이고 \\(U=[\\mathbf u_1\\cdots\\mathbf u_p]\\)이면 \\(\\mathrm{proj}_W\\mathbf y=UU^T\\mathbf y\\)이며 \\(U^TU=I_p\\)이다. \\(UU^T=I\\)는 \\(U\\)가 정사각일 때만 성립한다.",
-   "s": "<p>\\(UU^T\\mathbf y=\\sum(\\mathbf u_j\\cdot\\mathbf y)\\mathbf u_j\\)가 정사영입니다. \\(U^TU=I_p\\)는 열이 정규직교인 모든 \\(U\\)에서 성립하지만 \\(UU^T\\)는 \\(n\\times n\\) 정사영행렬이라 \\(p<n\\)이면 \\(I\\)가 아닙니다. (직교행렬이면 둘 다 \\(I\\).)</p>",
+   "s": "<p>\\(UU^T\\mathbf y=\\sum(\\mathbf u_j\\cdot\\mathbf y)\\mathbf u_j\\)가 정사영입니다. \\(U^TU=I_p\\)는 열이 정규직교인 모든 \\(U\\)에서 성립하지만 \\(UU^T\\)는 \\(n\\times n\\) 정사영행렬이라 \\(p\\lt n\\)이면 \\(I\\)가 아닙니다. (직교행렬이면 둘 다 \\(I\\).)</p>",
    "math": true,
    "src": [
     [
@@ -18499,7 +18499,7 @@
    "chapter": "5.5-6",
    "star": true,
    "q": "열이 정규직교인 \\(m\\times n\\) 행렬 \\(Q\\) (\\(m>n\\))에 대해 \\(QQ^T=I_m\\)이다.",
-   "s": "<p>\\(QQ^T\\)는 \\(\\mathrm{Col}\\,Q\\) 위로의 <b>사영행렬</b>이며 랭크가 \\(n<m\\)이므로 \\(I_m\\)이 될 수 없습니다. \\(Q^TQ=I_n\\)과 혼동하는 것이 흔한 실수입니다.</p>",
+   "s": "<p>\\(QQ^T\\)는 \\(\\mathrm{Col}\\,Q\\) 위로의 <b>사영행렬</b>이며 랭크가 \\(n\\lt m\\)이므로 \\(I_m\\)이 될 수 없습니다. \\(Q^TQ=I_n\\)과 혼동하는 것이 흔한 실수입니다.</p>",
    "math": true,
    "src": [
     [
@@ -21460,7 +21460,7 @@
    "star": false,
    "q": "점 \\(\\mathbf p\\)에서 평면 \\(\\mathbf n\\cdot\\mathbf x=d\\)까지의 거리는 \\(\\dfrac{|\\mathbf n\\cdot\\mathbf p-d|}{\\|\\mathbf n\\|}\\)이다.",
    "a": "O",
-   "s": "<p>2021-1처럼 4차원에서도 그대로 씁니다.</p>",
+   "s": "<p>평면 위의 점 \\(\\mathbf x_0\\)(\\(\\mathbf n\\cdot\\mathbf x_0=d\\))에서 \\(\\mathbf p\\)로 가는 벡터를 법선 \\(\\mathbf n\\) 방향으로 사영한 길이가 거리입니다: \\(\\dfrac{|\\mathbf n\\cdot(\\mathbf p-\\mathbf x_0)|}{\\|\\mathbf n\\|}=\\dfrac{|\\mathbf n\\cdot\\mathbf p-d|}{\\|\\mathbf n\\|}\\). 내적만 쓰므로 4차원 이상에서도 그대로 성립합니다(2021-1).</p>",
    "math": true,
    "src": [
     [
@@ -21555,7 +21555,7 @@
    "star": false,
    "q": "\\(AB\\)의 \\(j\\)번째 열은 \\(A\\)에 \\(B\\)의 \\(j\\)번째 열을 곱한 것이다.",
    "a": "O",
-   "s": "<p>열 관점(2.7절). 2023-3, 2025 O/X 1-4의 근거.</p>",
+   "s": "<p>\\(B=[\\mathbf b_1\\ \\cdots\\ \\mathbf b_p]\\)이면 \\(AB=[A\\mathbf b_1\\ \\cdots\\ A\\mathbf b_p]\\)입니다. 즉 \\(AB\\)의 \\(j\\)번째 열은 \\(A\\mathbf b_j\\)입니다(열 관점, 2.7절). 2023-3, 2025 O/X 1-4가 이 성질을 씁니다.</p>",
    "math": true,
    "src": [
     [
@@ -21726,7 +21726,7 @@
    "star": false,
    "q": "회전과 대칭은 두 벡터 사이의 각을 보존한다.",
    "a": "O",
-   "s": "<p>2024-4가 이 성질로 바로 풀립니다.</p>",
+   "s": "<p>회전·대칭 행렬 \\(Q\\)는 \\(Q^TQ=I\\)라서 \\((Q\\mathbf u)\\cdot(Q\\mathbf v)=\\mathbf u^TQ^TQ\\mathbf v=\\mathbf u\\cdot\\mathbf v\\)이고 길이도 그대로입니다. 따라서 \\(\\cos\\theta=\\dfrac{\\mathbf u\\cdot\\mathbf v}{\\|\\mathbf u\\|\\|\\mathbf v\\|}\\)가 바뀌지 않아 각이 보존됩니다(2024-4).</p>",
    "math": true,
    "src": [
     [
@@ -21859,7 +21859,7 @@
    "star": false,
    "q": "\\(A\\mathbf x=\\mathbf b\\)의 해 \\(\\mathbf x_p\\) 하나를 알면 모든 해는 \\(\\mathbf x_p+\\mathbf x_h\\) (\\(A\\mathbf x_h=\\mathbf 0\\))이다.",
    "a": "O",
-   "s": "<p>complete solution의 구조(2.5절).</p>",
+   "s": "<p>\\(A(\\mathbf x_p+\\mathbf x_h)=\\mathbf b+\\mathbf 0=\\mathbf b\\)이므로 \\(\\mathbf x_p+\\mathbf x_h\\)는 해입니다. 거꾸로 아무 해 \\(\\mathbf x\\)든 \\(A(\\mathbf x-\\mathbf x_p)=\\mathbf 0\\)이라 \\(\\mathbf x-\\mathbf x_p\\)가 \\(\\mathbf x_h\\)입니다. 그래서 모든 해 = 특수해 하나 + 영공간(complete solution, 2.5절).</p>",
    "math": true,
    "src": [
     [
@@ -21878,7 +21878,7 @@
    "star": false,
    "q": "미지수 \\(n\\)개, 피벗 \\(r\\)개인 \\(A\\mathbf x=\\mathbf 0\\)의 특수해는 \\(n-r\\)개다.",
    "a": "O",
-   "s": "<p>자유변수 하나당 특수해 하나.</p>",
+   "s": "<p>피벗이 \\(r\\)개면 자유변수는 \\(n-r\\)개입니다. 자유변수 하나만 1, 나머지 자유변수는 0으로 두고 풀면 특수해가 하나씩 나오므로 모두 \\(n-r\\)개이고, 이들이 \\(\\mathrm{Nul}\\,A\\)의 기저가 됩니다.</p>",
    "math": true,
    "src": [
     [
@@ -21935,7 +21935,7 @@
    "star": false,
    "q": "\\(A\\)가 가역이면 \\((A^T)^{-1}=(A^{-1})^T\\)이다.",
    "a": "O",
-   "s": "<p>2025 O/X 1-7의 올바른 버전.</p>",
+   "s": "<p>\\(A^T(A^{-1})^T=(A^{-1}A)^T=I^T=I\\)이므로 \\(A^T\\)의 역행렬은 \\((A^{-1})^T\\)입니다. 2025 O/X 1-7은 이 식을 틀리게 바꾼 문제였습니다.</p>",
    "math": true,
    "src": [
     [
@@ -22068,7 +22068,7 @@
    "star": false,
    "q": "\\(A,D\\)가 가역이면 \\(\\begin{bmatrix}A&0\\\\0&D\\end{bmatrix}^{-1}=\\begin{bmatrix}A^{-1}&0\\\\0&D^{-1}\\end{bmatrix}\\)이다.",
    "a": "O",
-   "s": "<p>블록 대각(2023-7).</p>",
+   "s": "<p>블록끼리 곱하면 \\(\\begin{bmatrix}A&0\\\\0&D\\end{bmatrix}\\begin{bmatrix}A^{-1}&0\\\\0&D^{-1}\\end{bmatrix}=\\begin{bmatrix}AA^{-1}&0\\\\0&DD^{-1}\\end{bmatrix}=I\\)입니다. 블록 대각행렬은 대각 블록마다 역행렬을 구하면 됩니다(2023-7).</p>",
    "math": true,
    "src": [
     [
@@ -22220,7 +22220,7 @@
    "star": false,
    "q": "두 행을 바꾸면 행렬식의 부호가 바뀐다.",
    "a": "O",
-   "s": "<p>정의의 성질 2.</p>",
+   "s": "<p>행렬식의 성질 2: 두 행을 한 번 바꿀 때마다 부호가 바뀝니다. 예: \\(\\det\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}=-1=-\\det I\\).</p>",
    "math": true,
    "src": [
     [
@@ -22258,7 +22258,7 @@
    "star": false,
    "q": "삼각행렬의 행렬식은 대각성분의 곱이다.",
    "a": "O",
-   "s": "<p>성질 7.</p>",
+   "s": "<p>삼각행렬을 첫 열(위삼각이면 첫 열, 아래삼각이면 첫 행)로 여인수 전개하면 대각성분 하나만 남고, 이를 반복하면 \\(\\det A=a_{11}a_{22}\\cdots a_{nn}\\)입니다(성질 7).</p>",
    "math": true,
    "src": [
     [
@@ -22277,7 +22277,7 @@
    "star": false,
    "q": "\\(\\det A=0\\)이면 \\(A\\)는 가역이 아니다.",
    "a": "O",
-   "s": "<p>정리 3.1.</p>",
+   "s": "<p>정리 3.1: \\(A\\)가 가역 \\(\\Leftrightarrow\\) \\(\\det A\\ne0\\). 가역이면 \\(\\det A\\det A^{-1}=\\det I=1\\)이라 \\(\\det A\\ne0\\)이어야 하므로, \\(\\det A=0\\)이면 가역이 아닙니다.</p>",
    "math": true,
    "src": [
     [
@@ -22410,7 +22410,7 @@
    "star": false,
    "q": "행렬식은 각 행에 대해 따로 선형이다.",
    "a": "O",
-   "s": "<p>2021-7이 이 성질로 풉니다.</p>",
+   "s": "<p>다른 행은 그대로 두고 한 행만 보면 행렬식은 그 행에 대해 선형입니다: 그 행이 \\(a\\mathbf u+b\\mathbf v\\)이면 \\(\\det=a\\det(\\cdots\\mathbf u\\cdots)+b\\det(\\cdots\\mathbf v\\cdots)\\). 행렬 전체에 대해서는 선형이 아닙니다(\\(\\det(A+B)\\ne\\det A+\\det B\\)). 2021-7이 이 성질로 풀립니다.</p>",
    "math": true,
    "src": [
     [
@@ -22429,7 +22429,7 @@
    "star": false,
    "q": "크래머 공식에서 \\(x_i=\\det A_i/\\det A\\)이고, \\(A_i\\)는 \\(A\\)의 \\(i\\)번째 <b>열</b>을 \\(\\mathbf b\\)로 바꾼 행렬이다.",
    "a": "O",
-   "s": "<p>열입니다(행이 아님).</p>",
+   "s": "<p>\\(A\\mathbf x=\\mathbf b\\)에서 \\(x_i\\)는 \\(A\\)의 \\(i\\)번째 <b>열</b>에 곱해지는 값입니다. 그래서 \\(i\\)번째 열을 \\(\\mathbf b\\)로 바꾼 \\(A_i\\)를 쓰면 \\(\\det A_i=x_i\\det A\\)가 되어 \\(x_i=\\det A_i/\\det A\\)입니다. 행을 바꾸는 것이 아닙니다.</p>",
    "math": true,
    "src": [
     [
@@ -22448,7 +22448,7 @@
    "star": false,
    "q": "꼭짓점 \\((x_i,y_i)\\)인 삼각형의 넓이는 \\(\\tfrac12\\left|\\det\\begin{bmatrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{bmatrix}\\right|\\)이다.",
    "a": "O",
-   "s": "<p>2021-8.</p>",
+   "s": "<p>첫 행을 다른 두 행에서 빼면 \\(\\det=(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)\\)이 되는데, 이는 두 변 벡터로 만든 평행사변형의 (부호 있는) 넓이입니다. 삼각형은 그 절반이므로 \\(\\tfrac12|\\det|\\)입니다(2021-8).</p>",
    "math": true,
    "src": [
     [
@@ -30146,7 +30146,7 @@
    "chapter": "5.1",
    "star": true,
    "q": "\\(n\\times p\\) 행렬 \\(U\\)의 열이 정규직교이면 \\(\\mathbb R^n\\)의 모든 \\(\\mathbf x\\)에 대해 \\(UU^T\\mathbf x=\\mathbf x\\)이다.",
-   "s": "<p>\\(UU^T\\mathbf x\\)는 \\(\\mathbf x\\)의 \\(\\mathrm{Col}\\,U\\)로의 정사영이므로 \\(\\mathbf x\\)가 \\(\\mathrm{Col}\\,U\\)에 있을 때만 \\(\\mathbf x\\)와 같습니다. \\(p<n\\)이면 \\(\\mathrm{Col}\\,U\\ne\\mathbb R^n\\)이므로 모든 \\(\\mathbf x\\)에 대해 성립하지 않습니다. \\(U\\)가 정방 직교행렬(\\(p=n\\))이면 \\(UU^T=I\\)입니다.</p>",
+   "s": "<p>\\(UU^T\\mathbf x\\)는 \\(\\mathbf x\\)의 \\(\\mathrm{Col}\\,U\\)로의 정사영이므로 \\(\\mathbf x\\)가 \\(\\mathrm{Col}\\,U\\)에 있을 때만 \\(\\mathbf x\\)와 같습니다. \\(p\\lt n\\)이면 \\(\\mathrm{Col}\\,U\\ne\\mathbb R^n\\)이므로 모든 \\(\\mathbf x\\)에 대해 성립하지 않습니다. \\(U\\)가 정방 직교행렬(\\(p=n\\))이면 \\(UU^T=I\\)입니다.</p>",
    "math": true,
    "src": [
     [
