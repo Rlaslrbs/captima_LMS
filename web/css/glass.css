@@ -48,11 +48,13 @@ body{letter-spacing:-.011em}
 body{padding-top:calc(var(--barh) + 14px)}
 
 /* ── 배경 로고 (CAPTIMA): 다크 = 원본처럼 회색 로고, 라이트 = 반전한 진한 로고. 살짝 흐리게 해서 글자를 방해하지 않게 ── */
-:root{--logo-a:.13;--logo-f:invert(1);--logo-blur:2.5px;--lg-spec:rgba(255,255,255,.16)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--logo-a:.32;--logo-f:sepia(0) saturate(1) hue-rotate(0deg) brightness(1);--lg-spec:rgba(255,255,255,.14)}}
-:root[data-theme="dark"]{--logo-a:.32;--logo-f:sepia(0) saturate(1) hue-rotate(0deg) brightness(1);--lg-spec:rgba(255,255,255,.14)}
+/* 라이트 모드 배경 (시험): CAPTIMA 포스터를 화면 가운데 정사각형으로, 옅게. 다크 모드는 예전 로고 그대로 */
+:root{--logo-a:.2;--logo-f:none;--logo-blur:0px;--lg-spec:rgba(255,255,255,.16);
+  --bg-img:url(/img/light-poster.jpg);--bg-pos:50% 50%;--bg-size:contain}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg-img:url(/img/captima-bg.webp);--bg-pos:50% 56%;--bg-size:min(80vw,780px) auto;--logo-blur:2.5px;--logo-a:.32;--logo-f:sepia(0) saturate(1) hue-rotate(0deg) brightness(1);--lg-spec:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{--bg-img:url(/img/captima-bg.webp);--bg-pos:50% 56%;--bg-size:min(80vw,780px) auto;--logo-blur:2.5px;--logo-a:.32;--logo-f:sepia(0) saturate(1) hue-rotate(0deg) brightness(1);--lg-spec:rgba(255,255,255,.14)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url(/img/captima-bg.webp) 50% 56%/min(80vw,780px) auto no-repeat;
+  background:var(--bg-img) var(--bg-pos)/var(--bg-size) no-repeat;
   opacity:var(--logo-a);filter:var(--logo-f) blur(var(--logo-blur)) drop-shadow(0 0 0 rgba(255,140,60,0));
   transform-origin:50% 56%;transition:opacity 1s var(--ease),filter 1.2s var(--ease),transform 1.6s var(--spring)}
 /* 내 강의실 · 과목(문제 풀이) 화면은 문제에 집중하게 로고 없이 원래 배경색만 */
@@ -273,3 +275,7 @@ html.fx-on body:has(.view.in-set)::after{content:"";position:fixed;inset:0;z-ind
 /* 과목 창(아래에서 올라오는 시트): 뒤 타일 글자가 비쳐 겹쳐 보이지 않게 면을 불투명하게 */
 .sh-card{background:linear-gradient(160deg,var(--lg-spec),transparent 38%),var(--sheet)}
 .sh-card .course{background:var(--sheet);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 라이트 포스터(시험): 내 강의실에서도 옅게 보인다. 다크 모드의 로고 숨김은 그대로 */
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) body:has(> #view.v-home){--logo-a:.2}}
+:root[data-theme="light"] body:has(> #view.v-home){--logo-a:.2}

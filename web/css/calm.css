@@ -22,6 +22,9 @@
 
 /* ── 배경 로고: 탐조등을 켰을 때만 (html.spot 규칙이 다시 켠다) ── */
 body::after{opacity:0}
+/* 라이트 모드 포스터 배경(시험, glass.css --bg-img): 탐조등 없이도 옅게 보인다. 다크 모드 로고는 위 규칙대로 숨김 */
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) body::after{opacity:var(--logo-a)}}
+:root[data-theme="light"] body::after{opacity:var(--logo-a)}
 
 /* ── 깊이 1: 바닥에 놓인 면. 유리 · 그림자 · 테두리 빛을 뺀다 ── */
 .course,.sum,.empty,.card,.hc,.stat,.overall,.ctile,.review,.panel,.next-up,.resume-big,.exam-big,.sline,.kpill{
