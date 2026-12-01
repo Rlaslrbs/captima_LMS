@@ -800,13 +800,6 @@ details.ins-row[open] > summary::after{content:"▴"}
 .ins-b.fill.ol,.ins-b.mute.ol{color:var(--muted)}
 .ins-note{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .ins-path{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
-.ins-lr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--muted)}
-.ins-lad{display:inline-flex;gap:3px;flex:none;vertical-align:middle}
-.ins-lad i{width:14px;height:6px;border-radius:3px;background:var(--fill)}
-.ins-lad i.ok{background:var(--ok)}
-.ins-lad i.miss{background:var(--red)}
-.ins-lad i.mixed{background:linear-gradient(90deg,var(--hl) 50%,var(--fill2) 50%)}
-.ins-lad i.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
 .ins-chain{list-style:none;margin:14px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line)}
 .ins-cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0;font-size:14px;min-width:0}
 .ins-crk{flex:none;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px}

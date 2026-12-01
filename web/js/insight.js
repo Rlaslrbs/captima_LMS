@@ -138,15 +138,23 @@ export function mount(main, ctx) {
   /** 막힌 계단: 처음으로 틀림·일부 틀림이 나온 단계 (없으면 null) */
   const stuckOf = p => { const st = stOf(p); return LVS.find(lv => st(lv) === "miss" || st(lv) === "mixed") || null; };
   const ladLabel = p => { const st = stOf(p); return LVS.map(lv => `${LVN[lv]} ${STN[st(lv)]}`).join(", "); };
-  const swatch = st => `<span class="ins-lad" aria-hidden="true"><i class="${st}"></i></span>`;
-  function ladHTML(p) {   // 목록 줄: 네 칸 (채움 맞힘 · 빗금 반 일부 틀림 · 빨강 틀림 · 빈 칸 아직). 색과 모양을 함께 쓴다
-    const st = stOf(p);
-    return `<span class="ins-lad" role="img" aria-label="${esc(ladLabel(p))}">${LVS.map(lv => `<i class="${st(lv)}"></i>`).join("")}</span>`;
+  /** 깊이 위치(0~100%): 처음 막힌 단계가 있으면 그 칸 가운데, 없으면 맞힌 가장 높은 단계 가운데. 0이면 아직 맞힌 단계가 없음 */
+  function posOf(p) {
+    const st = stOf(p), at = p.state === "solid" ? null : stuckOf(p), i = at ? LVS.indexOf(at) : LVS.map(st).lastIndexOf("ok");
+    return { st, at, pos: i < 0 ? 0 : i * 25 + 12.5, i };
   }
-  function stepsHTML(p) {   // 카드: 네 칸 = 단계 이름 + 결과 글자. 처음 막힌 칸은 진한 테두리와 "여기서 막힘"
-    const st = stOf(p), at = p.state === "solid" ? null : stuckOf(p);
-    return `<div class="ins-steps" role="img" aria-label="${esc(ladLabel(p) + (at ? ` · ${LVN[at]}에서 막힘` : ""))}">${LVS.map(lv =>
-      `<span class="ins-st ${st(lv)}${lv === at ? " here" : ""}"><b>${LVN[lv]}</b><em>${lv === at ? "여기서 막힘" : st(lv) === "none" ? "아직" : STN[st(lv)]}</em></span>`).join("")}</div>`;
+  const trackHTML = (pos, at, cls) => `<span class="${cls}"><i style="width:${pos}%"></i>${pos ? `<b class="${at ? "at" : ""}" style="left:${pos}%"></b>` : ""}</span>`;
+  function ladHTML(p) {   // 목록 줄: 작은 막대 (파랑 = 맞힌 단계까지, 주황 점 = 처음 막힌 단계)
+    const { at, pos } = posOf(p);
+    return `<span role="img" aria-label="${esc(ladLabel(p))}">${trackHTML(pos, at, "ins-mt")}</span>`;
+  }
+  /** 카드: 정의 → 조건 한 줄 막대 (애플 슬라이더처럼). 파란 채움 = 어디까지 맞혔나, 손잡이 = 지금 위치(주황 테두리면 거기서 막힘) */
+  function stepsHTML(p) {
+    const { st, at, pos } = posOf(p);
+    const lab = ladLabel(p) + (at ? ` · ${LVN[at]}에서 막힘` : "");
+    return `<div class="ins-depth" role="img" aria-label="${esc(lab)}">${trackHTML(pos, at, "ins-trk")}
+      <div class="ins-tl">${LVS.map((lv, k) => { const c = lv === at ? "at" : k * 25 + 12.5 <= pos && st(lv) === "ok" ? "pass" : st(lv) === "none" ? "none" : "";
+        return `<span class="${c}">${LVN[lv]}${lv === at ? "<small>여기서 막힘</small>" : ""}</span>`; }).join("")}</div></div>`;
   }
   /** 사다리 사실 한 줄: "정의 문제 2개 맞힘 · 조건 문제 1개 틀림" (얕게 앎/모름 구분이 약해서 사실을 함께 보여 준다) */
   const factOf = p => (p.ladder || []).filter(l => l.st && l.st !== "none")
@@ -224,7 +232,7 @@ export function mount(main, ctx) {
   function ptListHTML(d, steps) {
     const P = d.points || [], F = d.findings || [], on = P.filter(p => p.state !== "pending"), pd = P.filter(p => p.state === "pending"), r = [];
     if (on.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">단원별 깊이</span><span class="ins-v">${on.length}개 포인트 · 정의 → 적용 → 구별 → 조건</span></summary>${groupHTML(on, F, steps)}
-      <p class="ins-lg">${swatch("ok")} 맞힘 &nbsp; ${swatch("mixed")} 일부 틀림 &nbsp; ${swatch("miss")} 틀림 &nbsp; ${swatch("none")} 아직 안 풀어 봄 &nbsp;·&nbsp; 빈 점 배지는 아직 조심스러운 진단이에요</p></details>`);
+      <p class="ins-lg">막대: 정의 → 적용 → 구별 → 조건. 파란 부분은 맞힌 단계까지, 주황 점은 처음 막힌 단계예요 &nbsp;·&nbsp; 빈 점 배지는 아직 조심스러운 진단이에요</p></details>`);
     if (pd.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">판단 보류</span><span class="ins-v">${pd.length}개 포인트</span></summary><ul class="ins-pl2">${pd.map(p => ptRowHTML(p, F, steps)).join("")}</ul></details>`);
     return r.join("");
   }
