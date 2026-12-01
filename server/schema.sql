@@ -288,3 +288,8 @@ CREATE TABLE IF NOT EXISTS admin_invite (
   created_at TEXT NOT NULL, expires_at TEXT NOT NULL,
   revoked_at TEXT, last_used_at TEXT, uses INTEGER NOT NULL DEFAULT 0
 );
+
+-- ───────── 통계에서 빼는 기기 (관리자 본인 PC·폰). 기록은 그대로 두고 숫자에서만 뺀다 ─────────
+CREATE TABLE IF NOT EXISTS stats_skip (
+  device_id TEXT PRIMARY KEY, added_at TEXT NOT NULL
+);

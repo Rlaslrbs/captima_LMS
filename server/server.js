@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, existsSync, statSync, createReadStream } f
 import { join, extname, normalize, basename } from "node:path";
 import { randomBytes, randomInt, createHash, timingSafeEqual } from "node:crypto";
 import { gzipSync, brotliCompressSync, constants as Z } from "node:zlib";
-import { db, ROOT, DATA, now, J, tx, importPack, checkPack, coursePayload, problemStats, overview, versionStats, activity, backup, listBackups, BACKUP_DIR, aiSave, aiSetUserVerdict, aiStats, carryTags } from "./db.js";
+import { db, ROOT, DATA, now, J, tx, importPack, checkPack, coursePayload, problemStats, overview, versionStats, activity, backup, listBackups, BACKUP_DIR, aiSave, aiSetUserVerdict, aiStats, carryTags, statDevices, setStatSkip } from "./db.js";
 import * as ai from "./ai.js";
 import { enterInvite, guestOf, GUEST_ROUTES, scrub } from "./invite.js";
 import { initInsight, getSnap, makeSnap, overview as insightOverview, courseVisible, warmUp, EXAMS } from "./insight/report.js";
@@ -400,6 +400,8 @@ const admin = {
   "GET /api/overview": () => ({ ...overview(), ai: { enabled: ai.enabled(), model: ai.MODEL, ...aiStats() } }),
   "GET /api/activity": (req, m, b, d, q) => ({ days: activity(Math.min(90, Math.max(1, +q.get("days") || 14))) }),
   "GET /api/stats/problems": (req, m, b, d, q) => ({ problems: problemStats({ courseId: +q.get("course") || null, since: q.get("since") || null }) }),
+  "GET /api/stats/devices": () => ({ devices: statDevices() }),
+  "PATCH /api/stats/devices/:id": (req, m, body) => ({ changed: setStatSkip(+m.id, !!body.skip) }),
   "GET /api/reports": (req, m, b, d, q) => {
     const st = q.get("status") || "open";
     return { reports: db.prepare(`SELECT r.*, p.ext_id, p.current_version, c.short course, c.id course_id, d.nickname FROM report r
