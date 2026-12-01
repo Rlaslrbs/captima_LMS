@@ -221,7 +221,7 @@ export function showOnboardingShowcase() {
               <h2 class="onb-feature-title">어디까지 알고,<br>어디서 막혔는지</h2>
               <p class="onb-feature-desc">풀이 기록으로 개념마다 아는 깊이를 네 계단으로 보여 줘요. 정의 → 적용 → 구별 → 조건 순서로 깊어져요.</p>
               <ul class="onb-feature-bullets">
-                <li>✓ 맞힘 · △ 일부 틀림 · ✕ 틀림 · – 아직 안 풀어 봄, 막힌 계단은 테두리로 짚어 줘요</li>
+                <li>단계마다 맞힘 · 일부 틀림 · 틀림 · 아직을 적고, 처음 막힌 단계를 짚어 줘요</li>
                 <li>중간 · 기말 범위 단원을 고르면 그 범위만으로 따로 뽑아요</li>
                 <li>같은 착각이 서로 다른 문제 2개 이상에서 나올 때만 착각이라고 해요. 근거가 모자라면 확인 문제를 권해요</li>
               </ul>
@@ -237,14 +237,14 @@ export function showOnboardingShowcase() {
                 <div class="ins-meta"><span class="ins-b hl ol">다지기</span><span class="ins-n">근거 20문제</span></div>
                 <h3 class="ins-u">행렬식 계산과 행 연산</h3>
                 <p class="ins-path">행렬식 › 행렬식의 정의와 성질</p>
-                <div class="ins-steps" role="img" aria-label="정의 맞힘, 적용 일부 틀림, 구별 안 풀어 봄, 조건 일부 틀림 · 적용에서 막힘"><span class="ins-st ok"><b aria-hidden="true">✓</b>정의</span><span class="ins-st mixed here"><b aria-hidden="true">△</b>적용<small>막힘</small></span><span class="ins-st none"><b aria-hidden="true">–</b>구별</span><span class="ins-st mixed"><b aria-hidden="true">△</b>조건</span></div>
+                <div class="ins-steps" role="img" aria-label="정의 맞힘, 적용 일부 틀림, 구별 안 풀어 봄, 조건 일부 틀림 · 적용에서 막힘"><span class="ins-st ok"><b>정의</b><em>맞힘</em></span><span class="ins-st mixed here"><b>적용</b><em>여기서 막힘</em></span><span class="ins-st none"><b>구별</b><em>아직</em></span><span class="ins-st mixed"><b>조건</b><em>일부 틀림</em></span></div>
                 <p class="ins-fact">정의 문제 3개 맞힘 · 적용 문제 14개 일부 틀림 · 조건 문제 3개 일부 틀림</p>
               </div>
               <div class="ins-card">
                 <div class="ins-meta"><span class="ins-b ok">확실</span><span class="ins-n">근거 6문제</span></div>
                 <h3 class="ins-u">행렬 곱의 비가환성</h3>
                 <p class="ins-path">행렬 연산의 정의와 성질</p>
-                <div class="ins-steps" role="img" aria-label="정의 안 풀어 봄, 적용 맞힘, 구별 맞힘, 조건 안 풀어 봄"><span class="ins-st none"><b aria-hidden="true">–</b>정의</span><span class="ins-st ok"><b aria-hidden="true">✓</b>적용</span><span class="ins-st ok"><b aria-hidden="true">✓</b>구별</span><span class="ins-st none"><b aria-hidden="true">–</b>조건</span></div>
+                <div class="ins-steps" role="img" aria-label="정의 안 풀어 봄, 적용 맞힘, 구별 맞힘, 조건 안 풀어 봄"><span class="ins-st none"><b>정의</b><em>아직</em></span><span class="ins-st ok"><b>적용</b><em>맞힘</em></span><span class="ins-st ok"><b>구별</b><em>맞힘</em></span><span class="ins-st none"><b>조건</b><em>아직</em></span></div>
               </div>
             </div>
           </div>

@@ -30,7 +30,6 @@ const QMAX = 12;                                       // Q: 묶음은 12문제�
 const LVN = { L1: "정의", L2: "적용", L3: "구별", L4: "조건" };   // 사용자가 정한 순서·이름 (DECISIONS 4)
 const LVS = ["L1", "L2", "L3", "L4"];
 const STN = { ok: "맞힘", miss: "틀림", mixed: "일부 틀림", none: "안 풀어 봄" };
-const ICON = { ok: "✓", miss: "✕", mixed: "△", none: "–" };   // 색만으로 뜻을 전하지 않게 계단마다 기호도 붙인다
 const EXN = { mid: "중간", final: "기말" };
 /** 한눈에 보기 묶음: 세부 포인트 state → 이름 · 색 (착각은 확인 중인 것까지 함께 세므로 "착각·확인") */
 const SUM = [["solid", "잘 앎", "ok"], ["weak", "더 다지기", "hl"], ["illusion", "착각·확인", "red"], ["pending", "판단 전", "mute"]];
@@ -135,18 +134,19 @@ export function mount(main, ctx) {
   }
   const ptName = p => (p.path && p.path[p.path.length - 1]) || p.statement || p.code;
   const ptPath = p => (p.path || []).filter(Boolean).join(" › ");
-  const stOf = p => { const L = {}; (p.ladder || []).forEach(l => { L[l.lv] = l.st || "none"; }); return lv => ICON[L[lv]] ? L[lv] : "none"; };
+  const stOf = p => { const L = {}; (p.ladder || []).forEach(l => { L[l.lv] = l.st || "none"; }); return lv => STN[L[lv]] ? L[lv] : "none"; };
   /** 막힌 계단: 처음으로 틀림·일부 틀림이 나온 단계 (없으면 null) */
   const stuckOf = p => { const st = stOf(p); return LVS.find(lv => st(lv) === "miss" || st(lv) === "mixed") || null; };
   const ladLabel = p => { const st = stOf(p); return LVS.map(lv => `${LVN[lv]} ${STN[st(lv)]}`).join(", "); };
-  function ladHTML(p) {   // 목록 줄: 네 칸 작은 계단 (✓ 맞힘 · △ 일부 틀림 · ✕ 틀림 · – 아직)
+  const swatch = st => `<span class="ins-lad" aria-hidden="true"><i class="${st}"></i></span>`;
+  function ladHTML(p) {   // 목록 줄: 네 칸 (채움 맞힘 · 빗금 반 일부 틀림 · 빨강 틀림 · 빈 칸 아직). 색과 모양을 함께 쓴다
     const st = stOf(p);
-    return `<span class="ins-lad" role="img" aria-label="${esc(ladLabel(p))}">${LVS.map(lv => `<i class="${st(lv)}">${ICON[st(lv)]}</i>`).join("")}</span>`;
+    return `<span class="ins-lad" role="img" aria-label="${esc(ladLabel(p))}">${LVS.map(lv => `<i class="${st(lv)}"></i>`).join("")}</span>`;
   }
-  function stepsHTML(p) {   // 카드: 이름 붙은 네 계단. 막힌 계단은 테두리로 짚는다
+  function stepsHTML(p) {   // 카드: 네 칸 = 단계 이름 + 결과 글자. 처음 막힌 칸은 진한 테두리와 "여기서 막힘"
     const st = stOf(p), at = p.state === "solid" ? null : stuckOf(p);
     return `<div class="ins-steps" role="img" aria-label="${esc(ladLabel(p) + (at ? ` · ${LVN[at]}에서 막힘` : ""))}">${LVS.map(lv =>
-      `<span class="ins-st ${st(lv)}${lv === at ? " here" : ""}"><b aria-hidden="true">${ICON[st(lv)]}</b>${LVN[lv]}${lv === at ? `<small>막힘</small>` : ""}</span>`).join("")}</div>`;
+      `<span class="ins-st ${st(lv)}${lv === at ? " here" : ""}"><b>${LVN[lv]}</b><em>${lv === at ? "여기서 막힘" : st(lv) === "none" ? "아직" : STN[st(lv)]}</em></span>`).join("")}</div>`;
   }
   /** 사다리 사실 한 줄: "정의 문제 2개 맞힘 · 조건 문제 1개 틀림" (얕게 앎/모름 구분이 약해서 사실을 함께 보여 준다) */
   const factOf = p => (p.ladder || []).filter(l => l.st && l.st !== "none")
@@ -224,7 +224,7 @@ export function mount(main, ctx) {
   function ptListHTML(d, steps) {
     const P = d.points || [], F = d.findings || [], on = P.filter(p => p.state !== "pending"), pd = P.filter(p => p.state === "pending"), r = [];
     if (on.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">단원별 깊이</span><span class="ins-v">${on.length}개 포인트 · 정의 → 적용 → 구별 → 조건</span></summary>${groupHTML(on, F, steps)}
-      <p class="ins-lg">✓ 맞힘 &nbsp;·&nbsp; △ 일부 틀림 &nbsp;·&nbsp; ✕ 틀림 &nbsp;·&nbsp; – 아직 안 풀어 봄 &nbsp;·&nbsp; 테두리 배지는 아직 조심스러운 진단이에요</p></details>`);
+      <p class="ins-lg">${swatch("ok")} 맞힘 &nbsp; ${swatch("mixed")} 일부 틀림 &nbsp; ${swatch("miss")} 틀림 &nbsp; ${swatch("none")} 아직 안 풀어 봄 &nbsp;·&nbsp; 빈 점 배지는 아직 조심스러운 진단이에요</p></details>`);
     if (pd.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">판단 보류</span><span class="ins-v">${pd.length}개 포인트</span></summary><ul class="ins-pl2">${pd.map(p => ptRowHTML(p, F, steps)).join("")}</ul></details>`);
     return r.join("");
   }
