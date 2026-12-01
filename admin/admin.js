@@ -74,9 +74,15 @@ function barChart(data, key, label) {
     <line class="gl" x1="${pad.l}" x2="${W - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}"/><line class="gl" x1="${pad.l}" x2="${W - pad.r}" y1="${pad.t}" y2="${pad.t}" stroke-dasharray="2 3"/>
     <text class="ax" x="${pad.l - 6}" y="${pad.t + 3}" text-anchor="end">${nice}</text><text class="ax" x="${pad.l - 6}" y="${pad.t + ih + 3}" text-anchor="end">0</text>${bars}</svg>`;
 }
+let devOpen = false;   // 새로 그려도 '내 기기 빼기'는 펼친 채로
+const devBox = devs => `<div class="box"><details data-devs${devOpen ? " open" : ""}><summary><b>내 기기 빼기</b> <span class="muted">${devs.filter(d => d.skip).length}대 제외 중</span></summary>
+  <p class="muted">내 PC·폰을 빼면 사용자 수·풀이 수·문제 통계에 안 세요. 기록은 지워지지 않아요. 별명과 마지막 사용 시각으로 찾아 주세요. (최근 50대)</p>
+  <div class="tw"><table><thead><tr><th>별명</th><th>마지막 사용</th><th>처음 사용</th><th class="n">풀이</th><th></th></tr></thead><tbody>
+  ${devs.map(d => `<tr><td>${esc(d.nickname) || `<span class="muted">별명 없음</span>`}</td><td>${ago(d.last_seen)}</td><td>${ago(d.created_at)}</td><td class="n">${n(d.answers)}</td><td class="n"><button class="btn" data-dev="${d.key}" data-skip="${d.skip ? 0 : 1}">${d.skip ? "다시 세기" : "빼기"}</button></td></tr>`).join("")}</tbody></table></div></details></div>`;
 async function mountDash() {
   main.innerHTML = `<div class="box"><span class="spin"></span>불러오는 중…</div>`;
   const [o, act, st, reps] = await Promise.all([api("GET", "/overview"), api("GET", "/activity?days=14"), api("GET", "/stats/problems"), api("GET", "/reports?status=open")]);
+  const devs = await api("GET", "/stats/devices").then(r => r.devices, () => null);   // 초대 손님은 403: 칸을 숨긴다
   const low = st.problems.filter(p => p.attempts >= MIN_N && p.accuracy !== null).sort((a, b) => a.accuracy - b.accuracy || b.attempts - a.attempts).slice(0, 10);
   main.innerHTML = `<div class="ph"><div><h1>대시보드</h1><p>오늘·이번 주 사용 현황과 먼저 살펴볼 문제예요. (한국 시간 기준)</p></div><button class="btn" data-reload>새로 고침</button></div>
     <div class="kpis">
@@ -103,9 +109,16 @@ async function mountDash() {
     </div>
     <div class="box"><div class="hd"><h2>과목별</h2><a href="#/manage">학기·과목 관리 ›</a></div><div class="tw"><table><thead><tr><th>학기</th><th>과목</th><th class="n">문제</th><th class="n">담은 사람</th><th class="n">풀린 문제</th><th class="n">첫 시도 정답률</th><th class="n">열린 제보</th></tr></thead><tbody>
       ${o.courses.map(c => { const ps = st.problems.filter(p => p.course_id === c.id); const sv = ps.filter(p => p.attempts); const t = sv.reduce((s, p) => s + p.attempts, 0), ok = sv.reduce((s, p) => s + p.attempts * p.accuracy, 0); const rp = ps.reduce((s, p) => s + p.open_reports, 0);
-        return `<tr class="click" data-course="${c.id}"><td>${esc(c.semester)}</td><td><b>${esc(c.short)}</b> <span class="muted">${esc(c.name)}</span></td><td class="n">${n(c.problems)}</td><td class="n">${n(c.enrolled)}</td><td class="n">${n(sv.length)}</td><td class="n">${t ? accCell(ok / t, t) : "–"}</td><td class="n">${rp ? `<span class="bad">${rp}</span>` : "–"}</td></tr>`; }).join("")}</tbody></table></div></div>`;
-  const onClick = e => {
-    const t = e.target.closest("[data-pid],[data-rep],[data-course],[data-reload]"); if (!t) return;
+        return `<tr class="click" data-course="${c.id}"><td>${esc(c.semester)}</td><td><b>${esc(c.short)}</b> <span class="muted">${esc(c.name)}</span></td><td class="n">${n(c.problems)}</td><td class="n">${n(c.enrolled)}</td><td class="n">${n(sv.length)}</td><td class="n">${t ? accCell(ok / t, t) : "–"}</td><td class="n">${rp ? `<span class="bad">${rp}</span>` : "–"}</td></tr>`; }).join("")}</tbody></table></div></div>${devs ? devBox(devs) : ""}`;
+  main.querySelector("[data-devs]")?.addEventListener("toggle", e => { devOpen = e.target.open; });
+  const onClick = async e => {
+    const t = e.target.closest("[data-pid],[data-rep],[data-course],[data-reload],[data-dev]"); if (!t) return;
+    if (t.dataset.dev) {
+      t.disabled = true;
+      try { await api("PATCH", "/stats/devices/" + t.dataset.dev, { skip: t.dataset.skip === "1" }); route(); }
+      catch (err) { t.disabled = false; toast(err.message); }
+      return;
+    }
     if (t.dataset.pid) location.hash = "#/problem/" + t.dataset.pid;
     else if (t.dataset.rep) location.hash = "#/reports?id=" + t.dataset.rep;
     else if (t.dataset.course) location.hash = "#/quality?course=" + t.dataset.course;

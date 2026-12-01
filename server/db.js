@@ -555,6 +555,9 @@ export function coursePayload(id) {
 const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 /** 문제(버전)별: 첫 시도 정답률, 풀이 시간 중앙값, 모르겠어요 비율, 오답 쏠림 */
+/** 통계에 세는 기기만 (관리자 본인 기기 제외) */
+const counted = col => `${col} NOT IN (SELECT device_id FROM stats_skip)`;
+
 export function problemStats({ courseId = null, since = null } = {}) {
   const where = [], args = [];
   if (courseId) { where.push("p.course_id = ?"); args.push(courseId); }
@@ -562,7 +565,7 @@ export function problemStats({ courseId = null, since = null } = {}) {
       FROM problem p JOIN problem_version pv ON pv.problem_id = p.id AND pv.version = p.current_version
       JOIN chapter ch ON ch.id = p.chapter_id JOIN course c ON c.id = p.course_id
       ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY c.sort, p.sort`).all(...args);
-  const evArgs = []; let evWhere = "type IN ('answer_submit','idk','problem_shown')";
+  const evArgs = []; let evWhere = "type IN ('answer_submit','idk','problem_shown') AND " + counted("device_id");
   if (since) { evWhere += " AND server_ts >= ?"; evArgs.push(since); }
   if (courseId) { evWhere += " AND problem_id IN (SELECT id FROM problem WHERE course_id = ?)"; evArgs.push(courseId); }
   const rows = db.prepare(`SELECT device_id, problem_id, version, type, payload FROM event WHERE ${evWhere} ORDER BY client_ts`).all(...evArgs);
@@ -599,21 +602,21 @@ export function overview() {
   const day = new Date(Date.now() - 864e5).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString();
   const one = (sql, ...a) => db.prepare(sql).get(...a);
   return {
-    devices: one("SELECT COUNT(*) n FROM device").n,
-    consented: one("SELECT COUNT(*) n FROM device WHERE consent = 1").n,
-    active_day: one("SELECT COUNT(DISTINCT device_id) n FROM event WHERE server_ts >= ?", day).n,
-    active_week: one("SELECT COUNT(DISTINCT device_id) n FROM event WHERE server_ts >= ?", week).n,
-    answers_day: one("SELECT COUNT(*) n FROM event WHERE type = 'answer_submit' AND server_ts >= ?", day).n,
-    answers_week: one("SELECT COUNT(*) n FROM event WHERE type = 'answer_submit' AND server_ts >= ?", week).n,
+    devices: one(`SELECT COUNT(*) n FROM device WHERE ${counted("id")}`).n,
+    consented: one(`SELECT COUNT(*) n FROM device WHERE consent = 1 AND ${counted("id")}`).n,
+    active_day: one(`SELECT COUNT(DISTINCT device_id) n FROM event WHERE server_ts >= ? AND ${counted("device_id")}`, day).n,
+    active_week: one(`SELECT COUNT(DISTINCT device_id) n FROM event WHERE server_ts >= ? AND ${counted("device_id")}`, week).n,
+    answers_day: one(`SELECT COUNT(*) n FROM event WHERE type = 'answer_submit' AND server_ts >= ? AND ${counted("device_id")}`, day).n,
+    answers_week: one(`SELECT COUNT(*) n FROM event WHERE type = 'answer_submit' AND server_ts >= ? AND ${counted("device_id")}`, week).n,
     open_reports: one("SELECT COUNT(*) n FROM report WHERE status = 'open'").n,
     courses: db.prepare(`SELECT c.id, c.short, c.name, s.code semester, (SELECT COUNT(*) FROM problem WHERE course_id = c.id AND status = 'published') problems,
-        (SELECT COUNT(*) FROM enrollment WHERE course_id = c.id) enrolled FROM course c JOIN semester s ON s.id = c.semester_id ORDER BY s.sort, c.sort`).all(),
+        (SELECT COUNT(*) FROM enrollment WHERE course_id = c.id AND ${counted("device_id")}) enrolled FROM course c JOIN semester s ON s.id = c.semester_id ORDER BY s.sort, c.sort`).all(),
   };
 }
 
 /** 한 문제의 버전별 첫 시도 정답률·풀이 시간 (수정 전후 비교) */
 export function versionStats(problemId) {
-  const rows = db.prepare("SELECT device_id, version, type, payload FROM event WHERE problem_id = ? AND type IN ('answer_submit','idk') ORDER BY client_ts").all(problemId);
+  const rows = db.prepare(`SELECT device_id, version, type, payload FROM event WHERE problem_id = ? AND type IN ('answer_submit','idk') AND ${counted("device_id")} ORDER BY client_ts`).all(problemId);
   const by = new Map();
   for (const r of rows) {
     if (!by.has(r.version)) by.set(r.version, { first: new Map(), times: [] });
@@ -628,11 +631,21 @@ export function versionStats(problemId) {
   }).sort((x, y) => y.version - x.version);
 }
 
+/** 최근에 쓴 기기 목록과 통계 제외 여부. 기록 열쇠(id)는 내보내지 않고 줄 번호로 가리킨다 */
+export const statDevices = () => db.prepare(`SELECT d.rowid key, d.nickname, d.created_at, d.last_seen, s.device_id IS NOT NULL skip,
+    (SELECT COUNT(*) FROM event WHERE device_id = d.id AND type = 'answer_submit') answers
+    FROM device d LEFT JOIN stats_skip s ON s.device_id = d.id ORDER BY skip DESC, d.last_seen DESC LIMIT 50`).all();
+export function setStatSkip(key, on) {
+  const r = on ? db.prepare("INSERT OR IGNORE INTO stats_skip(device_id, added_at) SELECT id, ? FROM device WHERE rowid = ?").run(now(), key)
+    : db.prepare("DELETE FROM stats_skip WHERE device_id = (SELECT id FROM device WHERE rowid = ?)").run(key);
+  return r.changes > 0;
+}
+
 /** 최근 며칠의 날짜별 사용자 수·풀이 수 (한국 시간 기준) */
 export function activity(days = 14) {
   const since = new Date(Date.now() - days * 864e5).toISOString();
   const rows = db.prepare(`SELECT substr(datetime(server_ts, '+9 hours'), 1, 10) d, COUNT(DISTINCT device_id) users,
-      SUM(type = 'answer_submit') answers FROM event WHERE server_ts >= ? GROUP BY d ORDER BY d`).all(since);
+      SUM(type = 'answer_submit') answers FROM event WHERE server_ts >= ? AND ${counted("device_id")} GROUP BY d ORDER BY d`).all(since);
   const map = new Map(rows.map(r => [r.d, r]));
   const out = [];
   for (let i = days - 1; i >= 0; i--) {
