@@ -3,7 +3,7 @@
 import { $, $$, esc, LS, KIND, LETTERS, barHTML, toast, ask } from "./util.js";
 import { S, loadCourse, saveProgress, deleteProgress, setResume, setLast, track, hiddenMs, toggleEnroll, isEnrolled, pullCourse, api, onChange, isSaved, toggleSaved, savedCount, flush, sendEvents, nextPos, sessionSec, setExam, dday, ddText, EXAMS, examTab, setExamTab, examChapters, setScope } from "./store.js";
 import { initFocus } from "./focus.js";
-import { typeset as typesetMath, clearMath } from "./math.js";
+import { typeset as typesetMath, clearMath, safeMath } from "./math.js";
 
 export const REVIEW_AFTER = 864e5;   // 틀린 지 이만큼(하루) 지나면 "복습할 오답"으로 다시 꺼낸다
 const SPECIAL = [
@@ -15,8 +15,8 @@ const SPECIAL = [
   { key: "K:essay", hn: "서술형", title: "서술형 모음", note: "모범 답안 + 채점 포인트", f: p => p.kind === "essay" },
 ];
 
-/** 줄바꿈만 있는 글(공수2 문제 등)은 <br>로 바꿔 보여 준다 */
-const fmt = s => (s && !/<(p|ol|ul|table|div|br|section)\b/i.test(s) ? String(s).replace(/\n/g, "<br>") : s || "");
+/** 줄바꿈만 있는 글(공수2 문제 등)은 <br>로 바꿔 보여 준다. 수식 속 '<'는 태그로 읽히지 않게 (math.js safeMath) */
+const fmt = s => { s = safeMath(s); return s && !/<(p|ol|ul|table|div|br|section)\b/i.test(s) ? String(s).replace(/\n/g, "<br>") : s || ""; };
 
 // 서버가 켜 둔 기능 (AI 채점 도우미 등). 한 번만 묻는다
 let featuresP = null;
@@ -296,7 +296,7 @@ export async function mountCourse(view, route, ctx) {
       const pt = ar && ar.points[i]; const mk = pt && AI_MARK[pt.verdict];
       return `<li class="${pt ? "ai-" + pt.verdict : ""}"><input type="checkbox" id="pt-${p.id}-${i}" ${pt && pt.verdict === "covered" ? "checked" : ""}><label for="pt-${p.id}-${i}">${mk ? `<span class="aim" title="${mk[1]}">${mk[0]}</span>` : ""}${t}${pt && pt.reason ? `<small class="air">${esc(pt.reason)}</small>` : ""}</label></li>`;
     }).join("")}</ul>` : "";
-    return `<div class="sol">${head}${aiHead}${ans}${full}${pts}<div>${p.s || ""}</div>${srcHTML(p)}</div>`;
+    return `<div class="sol">${head}${aiHead}${ans}${full}${pts}<div>${safeMath(p.s) || ""}</div>${srcHTML(p)}</div>`;
   }
   const bmIcon = on => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;   // 나중에 볼 문제 = 책갈피 (★는 "중요" 표시에만 쓴다)
   const saveBtn = p => { const on = isSaved(p.id);
