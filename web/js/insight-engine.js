@@ -1380,7 +1380,9 @@ function depthDoc(DX, ctx, st, e, nf) {
       diag = d.tier === "firm" ? `확실히 알고 있어요. ${lvMax(first, true)} 문제까지 맞혔어요.` : "잘 아는 것 같아요. 한 문제만 더 확인해 볼까요?";
     } else {
       title = "더 다질 부분";
-      diag = d.sub === "shallow" ? `${lvMax(first, true)}까지는 맞히는데 ${lvMax(first, false)}에서 막히는 것 같아요.` : d.sub === "gap" ? "아직 잡히지 않은 것 같아요." : "아직 덜 다져진 것 같아요.";
+      // 맞힌 가장 높은 단계보다 틀린 단계가 낮거나 같으면 "정의까지는 맞히는데 정의에서 막힌다"처럼 엇갈리므로, 틀린 단계만 말한다
+      const hi = lvMax(first, true), lo = lvMax(first, false), ord = n => Object.values(LVN).indexOf(n);
+      diag = d.sub === "shallow" ? (hi && ord(lo) > ord(hi) ? `${hi}까지는 맞히는데 ${lo}에서 막히는 것 같아요.` : `${lo} 문제에서 아직 흔들리는 것 같아요.`) : d.sub === "gap" ? "아직 잡히지 않은 것 같아요." : "아직 덜 다져진 것 같아요.";
     }
     const truth = d.m ? mi.truth || "" : "", hidden = !!truth && ev.length > 0 && ev.every(c => c.hidden);
     const P = byCode.get(x.code); if (P) P.hidden_truth = hidden;

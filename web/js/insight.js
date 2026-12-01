@@ -4,7 +4,7 @@
 // - 지난번에 받은 것(LS "ins:<cid>", 같은 기기 것만)을 먼저 그리고, 밀린 기록을 보낸 뒤 서버 것으로 바꾼다
 // - 진단 종류(type)는 이름표 표로만 그린다 → 서버가 새 종류를 보내도 화면을 고칠 필요가 없다
 // - 개발용 예시: INSIGHT_DEV=1로 켠 서버에서만 ?insightFixture=1 (ready|hyp|thin|locked|none|no_consent|error)
-import { esc, LS, KIND, LETTERS, barHTML } from "./util.js";
+import { esc, LS, KIND, LETTERS, barHTML, insSkeleton } from "./util.js";
 
 const TYPE = { misc: "오개념", confusion: "혼동", gap: "개념 공백", unclear: "원인 확인 중", habit: "풀이 습관", relearn: "고친 문제 확인",
   fluency: "속도", hasty: "서두름", fatigue: "집중력", fb_skip: "해설 건너뜀", format: "문제 형식", relative: "상대적 약점" };
@@ -30,6 +30,10 @@ const QMAX = 12;                                       // Q: 묶음은 12문제�
 const LVN = { L1: "정의", L2: "적용", L3: "구별", L4: "조건" };   // 사용자가 정한 순서·이름 (DECISIONS 4)
 const LVS = ["L1", "L2", "L3", "L4"];
 const STN = { ok: "맞힘", miss: "틀림", mixed: "일부 틀림", none: "안 풀어 봄" };
+const ICON = { ok: "✓", miss: "✕", mixed: "△", none: "–" };   // 색만으로 뜻을 전하지 않게 계단마다 기호도 붙인다
+const EXN = { mid: "중간", final: "기말" };
+/** 한눈에 보기 묶음: 세부 포인트 state → 이름 · 색 (착각은 확인 중인 것까지 함께 세므로 "착각·확인") */
+const SUM = [["solid", "잘 앎", "ok"], ["weak", "더 다지기", "hl"], ["illusion", "착각·확인", "red"], ["pending", "판단 전", "mute"]];
 const REASON = { illusion_or_slip: "착각인지 한 번의 실수인지 가려 줄 문제", depth_unknown: "적용·구별 수준을 확인할 문제", confirm_solid: "확실히 아는지 확인할 문제" };
 const WHY = {
   few_items: n => n ? `아직 ${n}문제만 풀었어요` : "아직 문제가 적어요",
@@ -131,10 +135,18 @@ export function mount(main, ctx) {
   }
   const ptName = p => (p.path && p.path[p.path.length - 1]) || p.statement || p.code;
   const ptPath = p => (p.path || []).filter(Boolean).join(" › ");
-  function ladHTML(p) {   // 네 칸: 채움(맞힘·틀림) · 반(일부) · 빈 고리(안 풀어 봄). 색만으로 뜻을 전하지 않게 모양도 다르다
-    const L = {}; (p.ladder || []).forEach(l => { L[l.lv] = l; });
-    const lab = LVS.map(lv => `${LVN[lv]} ${STN[(L[lv] || {}).st || "none"]}`).join(", ");
-    return `<span class="ins-lad" role="img" aria-label="${esc(lab)}">${LVS.map(lv => `<i class="${esc((L[lv] || {}).st || "none")}"></i>`).join("")}</span>`;
+  const stOf = p => { const L = {}; (p.ladder || []).forEach(l => { L[l.lv] = l.st || "none"; }); return lv => ICON[L[lv]] ? L[lv] : "none"; };
+  /** 막힌 계단: 처음으로 틀림·일부 틀림이 나온 단계 (없으면 null) */
+  const stuckOf = p => { const st = stOf(p); return LVS.find(lv => st(lv) === "miss" || st(lv) === "mixed") || null; };
+  const ladLabel = p => { const st = stOf(p); return LVS.map(lv => `${LVN[lv]} ${STN[st(lv)]}`).join(", "); };
+  function ladHTML(p) {   // 목록 줄: 네 칸 작은 계단 (✓ 맞힘 · △ 일부 틀림 · ✕ 틀림 · – 아직)
+    const st = stOf(p);
+    return `<span class="ins-lad" role="img" aria-label="${esc(ladLabel(p))}">${LVS.map(lv => `<i class="${st(lv)}">${ICON[st(lv)]}</i>`).join("")}</span>`;
+  }
+  function stepsHTML(p) {   // 카드: 이름 붙은 네 계단. 막힌 계단은 테두리로 짚는다
+    const st = stOf(p), at = p.state === "solid" ? null : stuckOf(p);
+    return `<div class="ins-steps" role="img" aria-label="${esc(ladLabel(p) + (at ? ` · ${LVN[at]}에서 막힘` : ""))}">${LVS.map(lv =>
+      `<span class="ins-st ${st(lv)}${lv === at ? " here" : ""}"><b aria-hidden="true">${ICON[st(lv)]}</b>${LVN[lv]}${lv === at ? `<small>막힘</small>` : ""}</span>`).join("")}</div>`;
   }
   /** 사다리 사실 한 줄: "정의 문제 2개 맞힘 · 조건 문제 1개 틀림" (얕게 앎/모름 구분이 약해서 사실을 함께 보여 준다) */
   const factOf = p => (p.ladder || []).filter(l => l.st && l.st !== "none")
@@ -188,7 +200,7 @@ export function mount(main, ctx) {
     const ppBtn = pp.length && (hd.firm || p.state === "weak") ? `<button class="ins-go${p.tier === "hedged" ? " ghost" : ""}" data-ins-q="${esc(qOf(pp))}" data-ins-from="point">${ppLab} · ${pp.length} ›</button>` : "";
     const probe = p.tier === "hedged" || p.state === "pending" ? probeHTML(p) : "";
     return `${t.diag ? `<p class="ins-d">${esc(tex(t.diag))}</p>` : why ? `<p class="ins-d">${esc(why)}</p>` : ""}
-      <div class="ins-lr">${ladHTML(p)}<span>${esc(fact || LVS.map(lv => { const l = (p.ladder || []).find(x => x.lv === lv); return `${LVN[lv]} ${l && l.st !== "none" ? STN[l.st] : "아직"}`; }).join(" · "))}</span></div>
+      ${stepsHTML(p)}${fact ? `<p class="ins-fact">${esc(fact)}</p>` : ""}
       ${chainHTML(f, p)}${ldtHTML(p)}
       ${cue ? `<p class="ins-cue"><b>풀 때</b><span>${esc(tex(cue))}</span></p>` : ""}${tr}
       ${probe || ppBtn ? `<div class="ins-acts">${probe}${ppBtn}</div>` : ""}${st && hd.firm ? stepHTML(st) : st && p.state === "weak" ? stepHTML(st) : ""}`;
@@ -204,10 +216,15 @@ export function mount(main, ctx) {
     return `<li><details class="ins-pr"><summary><span class="ins-prn">${esc(ptName(p))}</span>${ladHTML(p)}<span class="ins-prd">${esc(depthOf(p))}</span><span class="ins-b ${hd.t}${hd.firm ? "" : " ol"}">${esc(hd.b)}</span></summary>
       <div class="ins-prb"><p class="ins-path">${esc(ptPath(p))}</p>${ptBody(p, f, steps)}</div></details></li>`;
   }
+  /** 단원(경로 첫 칸)으로 묶은 목록. 경로가 없으면 한 묶음 */
+  function groupHTML(L, F, steps) {
+    const G = []; L.forEach(p => { const u = (p.path || []).length > 1 ? p.path[0] : ""; let g = G.find(x => x.u === u); if (!g) G.push(g = { u, l: [] }); g.l.push(p); });
+    return G.map(g => `${g.u && G.length > 1 ? `<p class="ins-ug">${esc(g.u)}</p>` : ""}<ul class="ins-pl2">${g.l.map(p => ptRowHTML(p, F, steps)).join("")}</ul>`).join("");
+  }
   function ptListHTML(d, steps) {
     const P = d.points || [], F = d.findings || [], on = P.filter(p => p.state !== "pending"), pd = P.filter(p => p.state === "pending"), r = [];
-    if (on.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">세부 포인트별 깊이</span><span class="ins-v">${on.length}개 · 정의 · 적용 · 구별 · 조건</span></summary><ul class="ins-pl2">${on.map(p => ptRowHTML(p, F, steps)).join("")}</ul>
-      <p class="ins-lg">칸: 정의 · 적용 · 구별 · 조건 &nbsp;·&nbsp; 채움 맞힘/틀림 · 반 일부 틀림 · 빈 고리 아직 안 풀어 봄 &nbsp;·&nbsp; 테두리 배지는 아직 조심스러운 진단이에요</p></details>`);
+    if (on.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">단원별 깊이</span><span class="ins-v">${on.length}개 포인트 · 정의 → 적용 → 구별 → 조건</span></summary>${groupHTML(on, F, steps)}
+      <p class="ins-lg">✓ 맞힘 &nbsp;·&nbsp; △ 일부 틀림 &nbsp;·&nbsp; ✕ 틀림 &nbsp;·&nbsp; – 아직 안 풀어 봄 &nbsp;·&nbsp; 테두리 배지는 아직 조심스러운 진단이에요</p></details>`);
     if (pd.length) r.push(`<details class="ins-row ins-dt"><summary><span class="ins-k">판단 보류</span><span class="ins-v">${pd.length}개 포인트</span></summary><ul class="ins-pl2">${pd.map(p => ptRowHTML(p, F, steps)).join("")}</ul></details>`);
     return r.join("");
   }
@@ -263,6 +280,24 @@ export function mount(main, ctx) {
     return `<div class="ins-snap"><span class="ins-asof">${esc(madeText(d.made_at) || "학습 리포트")}</span>${act}</div>${errP}`;
   }
 
+  /** 한눈에 보기: 세부 포인트를 잘 앎 · 더 다지기 · 착각·확인 · 판단 전으로 센 막대 (숫자는 det.points를 센 것뿐) */
+  function sumHTML(d) {
+    const P = d.points || [], G = SUM.map(([s, l, t]) => ({ l, t, n: P.filter(p => p.state === s).length })), N = P.length;
+    if (!N) return "";
+    return `<div class="ins-card ins-sum"><p class="ins-sumt">한눈에 보기 · 세부 포인트 ${N}개</p>
+      <div class="ins-stack" role="img" aria-label="${esc(G.map(g => `${g.l} ${g.n}개`).join(", "))}">${G.filter(g => g.n).map(g => `<i class="${g.t}" style="flex:${g.n}"></i>`).join("")}</div>
+      <ul class="ins-sl">${G.map(g => `<li class="${g.t}"><i></i><span>${g.l}</span><b>${g.n}</b></li>`).join("")}</ul></div>`;
+  }
+  /** 리포트 범위: 전체 · 중간 · 기말 (과목 메뉴의 탭과 같은 값). 범위를 안 골랐으면 누를 때 단원 고르기로 */
+  function scopeHTML() {
+    if (!ctx.setExam) return "";
+    const t = ctx.exam || "all";
+    const tabs = [["all", "전체"], ["mid", "중간"], ["final", "기말"]].map(([k, l]) => `<button class="ex-t" data-ins-exam="${k}" role="tab" aria-selected="${t === k}">${l}</button>`).join("");
+    const note = ctx.exam ? `<span class="ex-s">${EXN[ctx.exam]}고사 범위 · ${ctx.scopeN(ctx.exam)}개 단원</span><button class="ex-e" data-ins-exam="${ctx.exam}" data-ins-edit="1">범위 바꾸기</button>`
+      : `<span class="ex-s">과목 전체 기록으로 본 리포트예요</span>`;
+    return `<div class="exbar ins-scope"><div class="seg ex-seg" role="tablist" aria-label="리포트 범위">${tabs}</div>${note}</div>`;
+  }
+
   // ───────── 상태별 화면 ─────────
   /** AI 오답 진단 카드 (det.ai.findings, 서버가 검증한 것만). 없거나 pending·실패면 아무것도 그리지 않는다 */
   function aiHTML(d) {
@@ -292,11 +327,12 @@ export function mount(main, ctx) {
     const ai = aiHTML(d);
     const body = ai || PF.length || F1.length ? `<h2 class="ins-h">짚어 볼 것</h2>${ai}${cards}`
       : `<div class="ins-card ins-empty"><p class="ins-d">판단 보류인 개념을 조금 더 풀면 더 정확해져요.</p>${(d.pending || []).length ? pendHTML(d.pending) : ""}</div>`;
+    if (making) return `<section class="ins"><header class="ins-top">${scopeHTML()}${snapHTML(d)}</header></section>${insSkeleton("새 리포트를 만드는 중이에요")}`;
     return `<section class="ins">
-      <header class="ins-top">${snapHTML(d)}${head ? `<p class="ins-hl">${esc(head)}</p>` : ""}
+      <header class="ins-top">${scopeHTML()}${snapHTML(d)}${head ? `<p class="ins-hl">${esc(head)}</p>` : ""}
         ${basis ? `<p class="ins-basis">근거 · ${esc(basis)}</p>` : ""}${!v2(d) && v2off(d) ? `<p class="ins-note">세부 포인트별 진단은 이 과목 문제 분류가 끝나면 열려요.</p>` : ""}${staleHTML()}
         ${tp.length ? `<button class="btn pri lg ins-start" data-ins-q="${esc(qOf(tp))}" data-ins-from="today">오늘의 복습 시작 · ${tp.length}문제 · 약 ${Math.max(1, Math.round(pl.today.minutes || 0))}분</button>` : ""}</header>
-      ${body}${listHTML(d, F)}${habitsHTML(d, steps)}${howHTML(d)}</section>`;
+      ${v2(d) ? sumHTML(d) : ""}${body}${listHTML(d, F)}${habitsHTML(d, steps)}${howHTML(d)}</section>`;
   }
   /** 아직 열리지 않음: 저장한 잠긴 리포트(next 있음) 또는 뽑기 전(none, 서버가 어림한 have/need) */
   function lockedHTML(d) {
@@ -310,7 +346,7 @@ export function mount(main, ctx) {
     const ask = none && !ctx.dev ? (making ? `<p class="ins-run" role="status"><span class="spin"></span>고르는 중이에요…</p>`
       : `<div class="ins-acts"><button class="ins-go ghost" data-ins-make="1">지금 풀면 좋은 문제 고르기 ›</button></div>${makeErr ? `<p class="ins-stale" role="alert">${esc(makeErr)}</p>` : ""}`) : "";
     return `<section class="ins">
-      <header class="ins-top">${top}<p class="ins-hl">${ok ? "이제 리포트를 뽑을 수 있어요" : left ? `첫 리포트까지 ${left}문제` : "다른 단원도 조금 풀면 열려요"}</p>
+      <header class="ins-top">${scopeHTML()}${top}<p class="ins-hl">${ok ? "이제 리포트를 뽑을 수 있어요" : left ? `첫 리포트까지 ${left}문제` : "다른 단원도 조금 풀면 열려요"}</p>
         <p class="ins-basis">집중 모드에서 객관식·O/X를 풀면 가장 빨리 열려요${chLeft ? ` · 문제를 3개 이상 푼 단원이 ${nd.chapters}곳은 되어야 해요` : ""}</p>
         <div class="ins-lk">${barHTML({ c: Math.round(frac * 100), r: 0, w: 0, all: 100 })}<span>${Math.round(frac * 100)}%</span></div>${staleHTML()}${ask}</header>
       ${nx.length ? `<div class="ins-list"><div class="ins-row"><span class="ins-k">지금 풀면 좋은 문제</span><span class="ins-v">리포트가 열리는 데 필요한 만큼, 진단에 도움이 되는 문제로 골랐어요</span><button class="ins-go" data-ins-q="${esc(qOf(nx))}" data-ins-from="next">${nx.length}문제 풀기 ›</button></div></div>` : ""}
@@ -318,9 +354,10 @@ export function mount(main, ctx) {
   }
   /** 뽑기 전 (뽑을 만큼 풀었음): 큰 [리포트 뽑기] 하나 */
   function noneHTML(d) {
-    return `<section class="ins"><header class="ins-top"><p class="ins-asof">학습 리포트</p><p class="ins-hl">지금까지 푼 기록으로 리포트를 뽑을 수 있어요</p>
+    if (making) return `<section class="ins"><header class="ins-top">${scopeHTML()}</header></section>${insSkeleton("리포트를 만드는 중이에요")}`;
+    return `<section class="ins"><header class="ins-top">${scopeHTML()}<p class="ins-asof">학습 리포트</p><p class="ins-hl">지금까지 푼 기록으로 리포트를 뽑을 수 있어요</p>
       <p class="ins-basis">약한 개념, 헷갈리는 것, 풀이 습관을 짚고 오늘 풀 문제를 골라 줘요. 뽑은 리포트는 새로 뽑을 때까지 그대로 남아요.</p>${staleHTML()}
-      ${making ? `<p class="ins-run lg" role="status"><span class="spin"></span>리포트를 만드는 중이에요…</p>` : ctx.dev ? "" : `<button class="btn pri lg ins-start" data-ins-make="1">리포트 뽑기</button>`}
+      ${ctx.dev ? "" : `<button class="btn pri lg ins-start" data-ins-make="1">리포트 뽑기</button>`}
       ${makeErr ? `<p class="ins-stale" role="alert">${esc(makeErr)} · <button class="linkish" data-ins-make="1">다시 시도</button></p>` : ""}</header></section>`;
   }
   const ncHTML = () => `<section class="ins"><header class="ins-top"><p class="ins-asof">학습 리포트</p><p class="ins-hl">기록 저장을 켜면 리포트를 볼 수 있어요</p>
@@ -331,7 +368,7 @@ export function mount(main, ctx) {
   function paint() {
     if (dead) return;
     ctx.clearMath(main);                                // 예전 수식을 MathJax 기억에서 지운 뒤 다시 그린다
-    main.innerHTML = !doc ? (err ? errHTML() : `<div class="loading"><span class="spin"></span>리포트를 불러오는 중…</div>`)
+    main.innerHTML = !doc ? (err ? errHTML() : insSkeleton())
       : doc.state === "no_consent" ? ncHTML() : doc.state === "none" ? (doc.can_make ? noneHTML(doc) : lockedHTML(doc))
       : doc.state === "locked" ? lockedHTML(doc) : readyHTML(doc);
     typeset(main);
@@ -397,6 +434,7 @@ export function mount(main, ctx) {
     const b = e.target.closest("button"); if (!b || !main.contains(b)) return;
     const d = b.dataset;
     if (d.insMake) { make(); return; }
+    if (d.insExam) { if (d.insEdit || d.insExam !== (ctx.exam || "all")) ctx.setExam(d.insExam, !!d.insEdit); return; }
     if (d.insQ) {                                       // 계획의 문제 묶음 → Q: 범위 (집중 모드·채점·이어 풀기 그대로)
       const n = idsOf(d.insQ).length;
       ctx.track("insight_start", d.insFrom === "today" ? { cid, n } : { cid, n, from: d.insFrom });

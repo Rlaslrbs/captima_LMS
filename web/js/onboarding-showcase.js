@@ -218,36 +218,33 @@ export function showOnboardingShowcase() {
           <div class="onb-feature-grid reverse flip">
             <div class="onb-feature-info onb-rv">
               <p class="onb-eyebrow">학습 리포트</p>
-              <h2 class="onb-feature-title">어디서 막혔는지<br>알려 줘요</h2>
-              <p class="onb-feature-desc">풀이 기록으로 개념마다 어느 깊이에서 막혔는지 보여 줘요. 깊이는 정의 · 적용 · 구별 · 조건, 네 단계예요.</p>
+              <h2 class="onb-feature-title">어디까지 알고,<br>어디서 막혔는지</h2>
+              <p class="onb-feature-desc">풀이 기록으로 개념마다 아는 깊이를 네 계단으로 보여 줘요. 정의 → 적용 → 구별 → 조건 순서로 깊어져요.</p>
               <ul class="onb-feature-bullets">
-                <li>같은 착각이 서로 다른 문제 2개 이상에서 나올 때만 알려 줘요</li>
-                <li>근거가 모자라면 판단을 미루고 확인 문제를 권해요</li>
-                <li>개념 정리가 끝난 과목부터 차례로 열려요</li>
+                <li>✓ 맞힘 · △ 일부 틀림 · ✕ 틀림 · – 아직 안 풀어 봄, 막힌 계단은 테두리로 짚어 줘요</li>
+                <li>중간 · 기말 범위 단원을 고르면 그 범위만으로 따로 뽑아요</li>
+                <li>같은 착각이 서로 다른 문제 2개 이상에서 나올 때만 착각이라고 해요. 근거가 모자라면 확인 문제를 권해요</li>
               </ul>
             </div>
-            <div class="onb-tile onb-rv" style="--d:120ms">
-              <p class="onb-tile-cap">실제 리포트 · 공학수학</p>
+            <div class="onb-tile onb-rv ins onb-ins" style="--d:120ms">
+              <p class="onb-tile-cap">예시 리포트 · 공학수학 · 중간 범위</p>
+              <div class="exbar ins-scope" aria-hidden="true"><div class="seg ex-seg"><span class="ex-t">전체</span><span class="ex-t" aria-selected="true">중간</span><span class="ex-t">기말</span></div></div>
+              <div class="ins-card ins-sum"><p class="ins-sumt">한눈에 보기 · 세부 포인트 24개</p>
+                <div class="ins-stack" role="img" aria-label="잘 앎 9개, 더 다지기 6개, 착각·확인 2개, 판단 전 7개"><i class="ok" style="flex:9"></i><i class="hl" style="flex:6"></i><i class="red" style="flex:2"></i><i class="mute" style="flex:7"></i></div>
+                <ul class="ins-sl"><li class="ok"><i></i><span>잘 앎</span><b>9</b></li><li class="hl"><i></i><span>더 다지기</span><b>6</b></li><li class="red"><i></i><span>착각·확인</span><b>2</b></li><li class="mute"><i></i><span>판단 전</span><b>7</b></li></ul>
+              </div>
               <div class="ins-card">
-                <div class="ins-meta"><span class="ins-b hl">더 다질 부분</span><span class="ins-n">근거 20문제</span></div>
+                <div class="ins-meta"><span class="ins-b hl ol">다지기</span><span class="ins-n">근거 20문제</span></div>
                 <h3 class="ins-u">행렬식 계산과 행 연산</h3>
-                <p class="ins-path">행렬식 › 행렬식의 정의와 성질 › 행렬식 계산과 행 연산</p>
-                <p class="ins-d">조건까지는 맞히는데 적용에서 막히는 것 같아요.</p>
-                <div class="ins-lr"><span class="ins-lad" role="img" aria-label="정의 맞힘, 적용 일부 틀림, 구별 안 풀어 봄, 조건 일부 틀림"><i class="ok"></i><i class="mixed"></i><i class="none"></i><i class="mixed"></i></span><span>정의 문제 3개 맞힘 · 적용 문제 14개 일부 틀림 · 조건 문제 3개 일부 틀림</span></div>
+                <p class="ins-path">행렬식 › 행렬식의 정의와 성질</p>
+                <div class="ins-steps" role="img" aria-label="정의 맞힘, 적용 일부 틀림, 구별 안 풀어 봄, 조건 일부 틀림 · 적용에서 막힘"><span class="ins-st ok"><b aria-hidden="true">✓</b>정의</span><span class="ins-st mixed here"><b aria-hidden="true">△</b>적용<small>막힘</small></span><span class="ins-st none"><b aria-hidden="true">–</b>구별</span><span class="ins-st mixed"><b aria-hidden="true">△</b>조건</span></div>
+                <p class="ins-fact">정의 문제 3개 맞힘 · 적용 문제 14개 일부 틀림 · 조건 문제 3개 일부 틀림</p>
               </div>
               <div class="ins-card">
                 <div class="ins-meta"><span class="ins-b ok">확실</span><span class="ins-n">근거 6문제</span></div>
                 <h3 class="ins-u">행렬 곱의 비가환성</h3>
-                <p class="ins-path">O/X 개념 카드 › 행렬 연산의 정의와 성질 › 행렬 곱의 비가환성</p>
-                <p class="ins-d">확실히 알고 있어요. 조건 문제까지 맞혔어요.</p>
-                <div class="ins-lr"><span class="ins-lad" role="img" aria-label="정의 안 풀어 봄, 적용 맞힘, 구별 맞힘, 조건 안 풀어 봄"><i class="none"></i><i class="ok"></i><i class="ok"></i><i class="none"></i></span><span>적용 문제 3개 맞힘 · 구별 문제 3개 맞힘</span></div>
-              </div>
-              <div class="ins-card">
-                <div class="ins-meta"><span class="ins-b hl">다지기</span><span class="ins-n">근거 4문제</span></div>
-                <h3 class="ins-u">코시-슈바르츠 부등식</h3>
-                <p class="ins-path">벡터와 내적 › 벡터의 내적과 성질 › 코시-슈바르츠 부등식</p>
-                <p class="ins-d">아직 덜 다져진 것 같아요.</p>
-                <div class="ins-lr"><span class="ins-lad" role="img" aria-label="정의 맞힘, 적용 틀림, 구별 틀림, 조건 맞힘"><i class="ok"></i><i class="miss"></i><i class="miss"></i><i class="ok"></i></span><span>정의 문제 1개 맞힘 · 적용 문제 1개 틀림 · 구별 문제 1개 틀림 · 조건 문제 1개 맞힘</span></div>
+                <p class="ins-path">행렬 연산의 정의와 성질</p>
+                <div class="ins-steps" role="img" aria-label="정의 안 풀어 봄, 적용 맞힘, 구별 맞힘, 조건 안 풀어 봄"><span class="ins-st none"><b aria-hidden="true">–</b>정의</span><span class="ins-st ok"><b aria-hidden="true">✓</b>적용</span><span class="ins-st ok"><b aria-hidden="true">✓</b>구별</span><span class="ins-st none"><b aria-hidden="true">–</b>조건</span></div>
               </div>
             </div>
           </div>

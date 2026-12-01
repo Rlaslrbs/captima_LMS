@@ -1,6 +1,6 @@
 // 과목 화면: 메뉴(챕터·시험 대비 카드) → 범위 화면(문제 풀기 / 오답노트, 집중 모드)
 // 문제 카드·채점·오답노트는 이번 학기 문제노트 템플릿(quiz_template.html)을 옮겨 온 것이다.
-import { $, $$, esc, LS, KIND, LETTERS, barHTML, toast, ask } from "./util.js";
+import { $, $$, esc, LS, KIND, LETTERS, barHTML, toast, ask, insSkeleton } from "./util.js";
 import { S, loadCourse, saveProgress, deleteProgress, setResume, setLast, track, hiddenMs, toggleEnroll, isEnrolled, pullCourse, api, onChange, isSaved, toggleSaved, savedCount, flush, sendEvents, nextPos, sessionSec, setExam, dday, ddText, EXAMS, examTab, setExamTab, examChapters, setScope } from "./store.js";
 import { initFocus } from "./focus.js";
 import { typeset as typesetMath, clearMath, safeMath } from "./math.js";
@@ -53,6 +53,7 @@ export async function mountCourse(view, route, ctx) {
   const shownLogged = new Set();
   let scopeAsk = false;
   let pick = null;            // 시험 범위 단원 고르기: null | { exam, chs: Set }
+  let pickBack = "";          // 리포트에서 범위 고르기로 왔으면 그때의 탭(all|mid|final). 고른 뒤 리포트로 돌아가고, 취소하면 그 탭으로
   let toolsOpen = false;      // 머리 줄의 "보기" 단추로 펼치는 탭 · 통계 · 필터
   const enOpen = new Set();   // 영어 원문을 펼친 문제
   const prog = id => S.progress[id] || {};
@@ -507,7 +508,7 @@ export async function mountCourse(view, route, ctx) {
       <div class="pick-acts"><button class="btn sm" data-pick="all">모두 고르기</button><button class="btn sm ghost" data-pick="none">모두 빼기</button><span class="muted">고른 단원 <b id="pickN">${pick.chs.size}</b>개</span></div>
       <ul class="pick-l">${L.map(c => { const n = P.filter(p => p.chapter_id === c.id).length;
         return `<li><label><input type="checkbox" data-pch="${esc(c.key)}" ${pick.chs.has(c.key) ? "checked" : ""}><span class="pk-t">${esc(c.title)}</span><span class="pk-n">${n}문제</span></label></li>`; }).join("")}</ul>
-      <div class="pick-go"><button class="btn pri" data-pick="save">이 범위로 정하기</button>${exChs().length ? `<button class="btn ghost" data-pick="cancel">취소</button>` : ""}</div></section>`;
+      <div class="pick-go"><button class="btn pri" data-pick="save">이 범위로 정하기</button>${exChs().length || pickBack ? `<button class="btn ghost" data-pick="cancel">취소</button>` : ""}</div></section>`;
   }
   function renderHub() {
     if (pick) { main.innerHTML = examBar() + pickHTML(); return; }
@@ -611,12 +612,18 @@ export async function mountCourse(view, route, ctx) {
     crumb.innerHTML = `<button class="back" data-go="hub">‹ 메뉴</button><span class="ct">${ex ? EXAMS[ex] + "고사 " : ""}학습 리포트</span>`;
     view.classList.add("in-set"); renderEnroll(); document.title = "학습 리포트 · " + C.short;
     if (ins) { ins.update(); return; }
-    clearMath(main); main.innerHTML = `<div class="loading"><span class="spin"></span>리포트를 여는 중…</div>`;
+    clearMath(main); main.innerHTML = insSkeleton();
     const my = ++insTok;
     import("./insight.js").then(m => { if (my === insTok && !gone && set === "INSIGHT") ins = m.mount(main, insCtx()); })
       .catch(e => { console.error(e); if (my === insTok && set === "INSIGHT") main.innerHTML = `<div class="empty">리포트 화면을 열지 못했어요. 새로 고침해 주세요.</div>`; });
   }
-  const insCtx = () => ({ C, cid, exam: exTab() === "all" || !exChs().length ? null : exTab(), go, show: showOne, setResume, typeset: typesetMath, clearMath, api, flush, sendEvents, track, dev: insDev,
+  /** 리포트 안의 전체 · 중간 · 기말 탭: 범위를 골랐으면 그 리포트로 바로, 아직이면(또는 edit) 메뉴의 단원 고르기를 열고 고른 뒤 돌아온다 */
+  function insExam(t, edit) {
+    const was = exTab(); if (t !== was) setExamTab(cid, t);
+    if (t !== "all" && (edit || !exChs().length)) { pick = { exam: t, chs: new Set(exChs() || []) }; pickBack = was; go(null); return; }
+    if (ins) { ins.destroy(); ins = null; } renderInsight();
+  }
+  const insCtx = () => ({ C, cid, exam: exTab() === "all" || !exChs().length ? null : exTab(), setExam: insExam, scopeN: t => examChapters(cid, t).length, go, show: showOne, setResume, typeset: typesetMath, clearMath, api, flush, sendEvents, track, dev: insDev,
     consent: () => !!(S.device && S.device.consent), did: () => (S.device && S.device.id) || "" });
   /** 리포트의 근거 칩 → 그 문제가 있는 장을 열고 그 카드로 (setResume + go) */
   function showOne(pid) {
@@ -745,15 +752,16 @@ export async function mountCourse(view, route, ctx) {
     const pm = b.closest("details.pmenu"); if (pm) setTimeout(() => { pm.open = false; }, d.copy ? 1200 : 0);
     if (b.id === "examBtn") { const i = $("#examIn", view); try { i.showPicker(); } catch { i.focus(); i.click(); } return; }
     if (b.id === "examX") { putDate(null); toast("시험일을 지웠어요"); return; }
-    if (d.extab) { pick = null; setExamTab(cid, d.extab); if (d.extab !== "all" && !exChs().length) pick = { exam: d.extab, chs: new Set() }; renderExam(); renderHub(); return; }
+    if (d.extab) { pick = null; pickBack = ""; setExamTab(cid, d.extab); if (d.extab !== "all" && !exChs().length) pick = { exam: d.extab, chs: new Set() }; renderExam(); renderHub(); return; }
     if (d.pick) {
       if (d.pick === "open") pick = { exam: exTab(), chs: new Set(exChs()) };
       else if (d.pick === "all") pick.chs = new Set(CHS.filter(c => P.some(p => p.chapter_id === c.id)).map(c => c.key));
       else if (d.pick === "none") pick.chs = new Set();
-      else if (d.pick === "cancel") pick = null;
+      else if (d.pick === "cancel") { pick = null; if (pickBack) { if (!exChs().length) setExamTab(cid, pickBack); pickBack = ""; go("INSIGHT"); return; } }
       else if (d.pick === "save") {
         if (!pick.chs.size) { toast("시험 범위에 넣을 단원을 하나 이상 골라 주세요", "bad"); return; }
         setScope(cid, pick.exam, { chapters: CHS.map(c => c.key).filter(k => pick.chs.has(k)) }); toast(`${EXAMS[pick.exam]}고사 범위를 ${pick.chs.size}개 단원으로 정했어요`, "ok"); pick = null;
+        if (pickBack) { pickBack = ""; go("INSIGHT"); return; }
       }
       renderHub(); return;
     }
