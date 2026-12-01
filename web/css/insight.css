@@ -172,6 +172,9 @@
   --ins-rim: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06); color: var(--ink);
   --d1t: var(--d1); --d2t: var(--d2); --d3t: var(--d3); --d4t: var(--d4); }
 .onb-ins .ins-scope { margin-bottom: 4px; }
+.onb-ins { --accent: #2997ff; --accent-weak: rgba(41,151,255,.16); }
+.onb-ins .ins-go { display: inline-block; cursor: default; }
+.onb-ins .onb-ins-today { display: block; margin-top: 16px; text-align: center; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) { .ins-sk { animation: none; } }
 @media (prefers-reduced-transparency: reduce) {

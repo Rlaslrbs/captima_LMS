@@ -130,6 +130,7 @@ export function showOnboardingShowcase() {
         <button class="onb-nav-dot" data-target="feature-essay" data-label="서술형 채점" aria-label="서술형 채점"></button>
         <button class="onb-nav-dot" data-target="feature-review" data-label="복습" aria-label="복습"></button>
         <button class="onb-nav-dot" data-target="feature-report" data-label="학습 리포트" aria-label="학습 리포트"></button>
+        <button class="onb-nav-dot" data-target="feature-report2" data-label="착각 진단" aria-label="착각 진단"></button>
         <button class="onb-nav-dot" data-target="feature-sync" data-label="이어 풀기" aria-label="이어 풀기"></button>
         <button class="onb-nav-dot" data-target="feature-start" data-label="시작" aria-label="시작"></button>
       </nav>
@@ -219,11 +220,16 @@ export function showOnboardingShowcase() {
             <div class="onb-feature-info onb-rv">
               <p class="onb-eyebrow">학습 리포트</p>
               <h2 class="onb-feature-title">어디까지 알고,<br>어디서 막혔는지</h2>
-              <p class="onb-feature-desc">풀이 기록으로 개념마다 아는 깊이를 네 계단으로 보여 줘요. 정의 → 적용 → 구별 → 조건 순서로 깊어져요.</p>
+              <p class="onb-feature-desc">푼 기록으로 개념마다 어디까지 아는지 네 단계로 보여 줘요. 막대가 깊이 갈수록 빨강에서 연두로 바뀌고, 동그라미가 처음 막힌 단계예요.</p>
+              <ol class="onb-depth">
+                <li style="--c:#ff9fa1"><i></i><b>정의</b><span>뜻과 성질을 알아요 · "두 행을 바꾸면 행렬식 부호가 바뀐다"</span></li>
+                <li style="--c:#ffc29c"><i></i><b>적용</b><span>문제에 써서 풀 수 있어요 · 행 연산으로 행렬식 계산하기</span></li>
+                <li style="--c:#d8ef9a"><i></i><b>구별</b><span>헷갈리는 이웃 개념과 가려내요 · span과 affine 결합</span></li>
+                <li style="--c:#9fe3a4"><i></i><b>조건</b><span>언제 성립하지 않는지 알아요 · 블록 행렬에 2×2 공식을 그대로 쓰면 안 되는 경우</span></li>
+              </ol>
               <ul class="onb-feature-bullets">
-                <li>깊이 갈수록 막대가 빨강에서 연두로 바뀌어요. 점은 처음 막힌 단계예요</li>
+                <li>맨 위에서 잘 앎 · 더 다지기 · 착각 · 판단 전이 몇 개인지 한눈에 보여요</li>
                 <li>중간 · 기말 범위 단원을 고르면 그 범위만으로 따로 뽑아요</li>
-                <li>같은 착각이 서로 다른 문제 2개 이상에서 나올 때만 착각이라고 해요. 근거가 모자라면 확인 문제를 권해요</li>
               </ul>
             </div>
             <div class="onb-tile onb-rv ins onb-ins" style="--d:120ms">
@@ -246,6 +252,51 @@ export function showOnboardingShowcase() {
                 <p class="ins-path">행렬 연산의 정의와 성질</p>
                 <div class="ins-depth lv3" role="img" aria-label="정의 안 풀어 봄, 적용 맞힘, 구별 맞힘, 조건 안 풀어 봄"><span class="ins-trk lv3" style="--w:62.5"><i style="width:62.5%"></i><b class="" style="left:62.5%"></b></span><div class="ins-tl"><span class="none">정의</span><span class="pass">적용</span><span class="pass">구별</span><span class="none">조건</span></div></div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="onb-section" id="feature-report2">
+          <div class="onb-feature-grid flip">
+            <div class="onb-tile onb-rv ins onb-ins">
+              <p class="onb-tile-cap">예시 · 착각 카드와 근거</p>
+              <div class="ins-card ins-pt">
+                <div class="ins-meta"><span class="ins-b red">착각</span><span class="ins-n">근거 3문제</span></div>
+                <h3 class="ins-u">알고 있다고 착각하고 있어요</h3>
+                <p class="ins-path">일차결합 › span과 원점</p>
+                <p class="ins-d">span을 c+d=1인 affine 결합과 섞고 있어요. 서로 다른 2문제에서 같은 생각으로 골랐어요.</p>
+                <div class="ins-depth lv3" role="img" aria-label="정의 맞힘, 적용 안 풀어 봄, 구별 틀림, 조건 안 풀어 봄 · 구별에서 막힘"><span class="ins-trk lv3" style="--w:62.5"><i style="width:62.5%"></i><b class="at" style="left:62.5%"></b></span><div class="ins-tl"><span class="pass">정의</span><span class="none">적용</span><span class="at">구별<small>여기서 막힘</small></span><span class="none">조건</span></div></div>
+                <ol class="ins-chain" aria-label="근거 문제">
+                  <li class="ins-cr ok"><span class="ins-crk">맞힘</span><span class="ins-chip"><b>ox-3</b><small class="ins-cs">정의</small></span><span class="ins-cra">c+d=1이면 원점을 지나지 않는 직선</span></li>
+                  <li class="ins-step"><span aria-hidden="true">↓</span>바뀐 점: affine 결합 → 모든 선형결합</li>
+                  <li class="ins-cr no"><span class="ins-crk">틀림</span><span class="ins-chip hid"><b>ox-1</b><small class="ins-cs">구별</small></span><span class="ins-cra">고른 답 X · 선형결합 전체는 원점을 지나는 평면</span><span class="ins-crw">span도 원점을 지나지 않는다고 생각함</span></li>
+                  <li class="ins-step"><span aria-hidden="true">↓</span>같은 생각으로 또 · 다음 날</li>
+                  <li class="ins-cr no"><span class="ins-crk">틀림</span><span class="ins-chip hid"><b>확인 문제</b><small class="ins-cs">구별</small></span><span class="ins-cra">고른 답 ⓑ</span></li>
+                </ol>
+                <p class="ins-cue"><b>풀 때</b><span>계수에 제한(c+d=1)이 있는지부터 보기</span></p>
+                <p class="ins-lockt">바르게 보면 · 다시 풀어 맞히면 열려요</p>
+                <div class="ins-acts"><span class="ins-go">같은 함정, 다른 문제 · 4 ›</span></div>
+              </div>
+              <div class="ins-card">
+                <div class="ins-meta"><span class="ins-b mute">보류</span><span class="ins-n">근거 1문제</span></div>
+                <h3 class="ins-u">판단 보류</h3>
+                <p class="ins-path">고유값 › 고유벡터의 기하적 의미</p>
+                <p class="ins-d">아직 1문제만 풀었어요. 아래 문제를 풀면 깊이를 알 수 있어요.</p>
+                <div class="ins-acts"><span class="ins-go">적용·구별 수준을 확인할 문제 · 2 ›</span></div>
+              </div>
+              <span class="btn pri lg ins-start onb-ins-today">오늘의 복습 시작 · 8문제 · 약 12분</span>
+            </div>
+            <div class="onb-feature-info onb-rv" style="--d:120ms">
+              <p class="onb-eyebrow">학습 리포트 · 착각 진단</p>
+              <h2 class="onb-feature-title">아는 줄 알았던 것을<br>근거와 함께 짚어요</h2>
+              <p class="onb-feature-desc">익숙한 문제는 맞히는데 살짝 바꾼 문제를 같은 생각으로 또 틀리면, 그 생각을 착각으로 짚어 줘요. 어떤 문제에서 어떻게 골랐는지 근거가 늘 함께 나와요.</p>
+              <ul class="onb-feature-bullets">
+                <li>서로 다른 문제 2개 이상에서 같은 틀린 생각이 나와야 "착각"이라고 해요. 한 번뿐이면 "~일 수 있어요"라고 하고 확인 문제를 골라 줘요</li>
+                <li>근거가 모자란 개념은 판단을 미루고, 판단에 가장 도움이 되는 문제를 권해요</li>
+                <li>너무 빨리 넘긴 답과 연달아 누른 답은 빼고 판단해요</li>
+                <li>정답과 해설은 다시 풀어 맞힌 뒤에 열려요</li>
+                <li>오늘의 복습은 확인 문제를 먼저, 그다음 한 단계 위로 넓히는 문제와 고친 문제 다시 보기로 골라 줘요</li>
+              </ul>
             </div>
           </div>
         </section>
