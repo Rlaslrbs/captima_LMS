@@ -96,7 +96,7 @@ The UI maps `state` + `tier` (+ `kind` / `sub`) to a heading and a badge. The se
 | `illusion` · misc | hedged | **확인해 볼 부분** | outline red | "'{belief}'로 보고 있을 수 있어요 — …" + 확인 문제 |
 | `solid` | firm | **확실히 알고 있어요** | filled ok | "확실히 알고 있어요 — {hard item}까지 맞혔어요." |
 | `solid` | hedged | **잘 아는 것 같아요** | outline ok | "한 문제만 더 확인해 볼까요?" + 확인 문제 |
-| `weak` · shallow | hedged | **더 다져 볼 부분** | outline hl | "{depth명}까지는 맞히는데 {miss lv명}에서 막히는 것 같아요." + 확인 문제 |
+| `weak` · shallow | hedged | **더 다져 볼 부분** | outline hl | "{depth명}까지는 맞히는데 {miss lv명}에서 막히는 것 같아요." (틀린 단계가 맞힌 단계보다 낮거나 같으면 "{miss lv명} 문제에서 아직 흔들리는 것 같아요.") + 확인 문제 |
 | `weak` · gap | hedged | **더 다져 볼 부분** | outline fill | "아직 잡히지 않은 것 같아요." + [먼저 읽기] + 확인 문제 |
 | `weak` · null | hedged | **더 다져 볼 부분** | outline hl | "아직 덜 다져진 것 같아요." + 확인 문제 |
 | `pending` | null | **판단 보류** | mute | the §5.3 reason + 확인 문제 if any |

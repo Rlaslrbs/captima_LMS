@@ -56,6 +56,13 @@ export function barHTML(k, cls = "") {
   return `<span class="bar ${cls}"><span style="width:${pc(k.c)}%;background:var(--ok)"></span><span style="width:${pc(k.r)}%;background:color-mix(in srgb,var(--ok) 55%,var(--accent))"></span><span style="width:${pc(k.w)}%;background:var(--red)"></span></span>`;
 }
 export const pct = k => (k.done ? Math.round((k.c + k.r) / k.done * 100) : null);
+/** 학습 리포트 뼈대(스켈레톤): 불러오는 동안 실제 화면 모양대로 빛이 지나가는 회색 판을 보여 기다림을 짧게 느끼게 한다 (insight.css .ins-sk) */
+export function insSkeleton(label = "리포트를 불러오는 중이에요") {
+  const k = (c = "") => `<div class="ins-sk${c ? " " + c : ""}"></div>`, steps = `<div class="sk-steps">${k().repeat(4)}</div>`;
+  const pt = more => `<div class="ins-card sk-card">${k("sk-l sk-w30")}${k("sk-t")}${steps}${more ? k("sk-l") + k("sk-l sk-w70") : ""}</div>`;
+  return `<section class="ins ins-skel" role="status" aria-label="${esc(label)}">${k("sk-seg")}${k("sk-l sk-w40")}${k("sk-h")}${k("sk-h sk-w70")}
+    <div class="ins-card sk-card">${k("sk-bar")}<div class="sk-lg">${k("sk-l").repeat(4)}</div>${k("sk-btn")}</div>${pt(true)}${pt(false)}</section>`;
+}
 
 /** 확인 창 (브라우저 confirm 대신, 같은 디자인으로) */
 export function ask({ title, body = "", ok = "확인", cancel = "취소", danger = false }) {

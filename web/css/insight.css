@@ -7,16 +7,16 @@
 
 /* ── 맨 위 ── */
 .ins-top { padding: 6px 2px 0; }
-.ins-hl { margin: 10px 0 0; font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.25; }
-.ins-basis { margin-top: 12px; font-size: 14px; }
+.ins-hl { margin: 10px 0 0; font-size: clamp(17px, 2vw, 19px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.55; text-wrap: pretty; }
+.ins-basis { margin-top: 10px; font-size: 13px; }
 .ins-stale { color: var(--muted); }
-.ins-h { margin: 44px 2px 2px; font-size: clamp(21px, 2.6vw, 26px); font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+.ins-h { margin: 34px 2px 2px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
 
 /* ── 카드: 투명 유리 대신 평평한 판 (글이 많은 화면이라 읽기 우선). 큰 모서리, 얇은 테두리 ── */
 .ins .ins-card {
   background: var(--sheet); border-radius: var(--ins-r); box-shadow: 0 0 0 1px var(--line);
   -webkit-backdrop-filter: none; backdrop-filter: none;
-  padding: clamp(22px, 3.2vw, 32px); margin-top: 14px;
+  padding: clamp(18px, 2.6vw, 24px); margin-top: 12px;
 }
 .ins .ins-hab .ins-card { background: var(--fill2); box-shadow: none; border-radius: 16px; padding: 16px 18px; }
 
@@ -29,11 +29,11 @@
 .ins .ins-b.ok { color: var(--ink); }
 
 /* ── 글자 위계: 제목 > 진단 설명 > 보조 ── */
-.ins .ins-u { margin: 12px 0 0; font-size: clamp(20px, 2.7vw, 25px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
+.ins .ins-u { margin: 10px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; }
 .ins .ins-card { word-break: keep-all; }   /* 한글이 낱말 중간에서 줄바꿈되지 않게 (긴 영문·숫자는 overflow-wrap이 알아서 자른다) */
 .ins .ins-u, .ins .ins-d { text-wrap: pretty; }
-.ins .ins-d { margin: 10px 0 0; font-size: clamp(16px, 1.9vw, 18px); line-height: 1.65; color: var(--ink); }
-.ins .ins-path { margin: 6px 0 0; font-size: 13.5px; }
+.ins .ins-d { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.ins .ins-path { margin: 4px 0 0; font-size: 13px; }
 .ins-sg { font-size: 14px; }
 .ins-cue { margin-top: 16px; font-size: 15px; }
 .ins-cue b, .ins-trap > span:first-child { color: var(--muted); }
@@ -41,24 +41,17 @@
 
 /* ── AI 추정: 헷갈리고 있는 생각을 가장 크게. 위의 "…에서 이렇게 헷갈리고 있을 수 있어요"는 작게 줄여 제목 역할만 ── */
 .ins-ai .ins-u { margin-top: 10px; font-size: clamp(15px, 1.8vw, 17px); font-weight: 600; letter-spacing: -0.01em; color: var(--muted); }
-.ins-ai3 { gap: 12px; margin: 14px 0 0; font-size: clamp(16px, 1.9vw, 18px); line-height: 1.6; }
+.ins-ai3 { gap: 12px; margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
 .ins-ai3 b { width: 4.8em; font-size: 13px; font-weight: 600; }
 .ins-ai .ins-u + .ins-ai3 { display: block; margin-top: 12px; }
 .ins-ai .ins-u + .ins-ai3 b { display: block; width: auto; margin: 0 0 6px; }
-.ins-ai .ins-u + .ins-ai3 span { display: block; font-size: clamp(23px, 3.4vw, 32px); font-weight: 700; line-height: 1.4; letter-spacing: -0.035em; text-wrap: pretty; }
+.ins-ai .ins-u + .ins-ai3 span { display: block; font-size: clamp(17px, 2vw, 19px); font-weight: 600; line-height: 1.5; letter-spacing: -0.015em; text-wrap: pretty; }
 
-/* ── 깊이 사다리: 칸이 길어지고, 색은 검정(맞힘)과 빨강(틀림)만 ── */
-.ins-lr { margin-top: 16px; gap: 8px 12px; font-size: 14px; }
-.ins-lad { gap: 4px; }
-.ins-lad i { width: 20px; height: 7px; border-radius: 4px; background: var(--fill); }
-.ins-lad i.ok { background: var(--ink); }
-.ins-lad i.miss { background: var(--red); }
-.ins-lad i.mixed { background: linear-gradient(90deg, var(--ink) 50%, var(--fill) 50%); }
-.ins-lad i.none { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
 
 /* ── 근거 사슬: 맞힘 · 틀림을 색 칸 대신 글자로 ── */
 .ins-chain { margin-top: 18px; padding-left: 16px; }
-.ins-cr { padding: 8px 0; font-size: 15px; }
+.ins-cr { padding: 8px 0; font-size: 14.5px; }
+.ins .ins-cr.no .ins-cra { flex-basis: 100%; padding-left: 2px; }   /* 고른 답 글은 칩 옆 좁은 칸이 아니라 다음 줄 전체에 */
 .ins .ins-cr .ins-crk { background: none; border-radius: 0; padding: 0; font-size: 13px; font-weight: 600; }
 .ins .ins-cr.ok .ins-crk { color: var(--muted); }
 .ins .ins-cr.no .ins-crk { color: var(--red); }
@@ -89,3 +82,91 @@
 .ins-band i { background: color-mix(in srgb, var(--ink) 35%, transparent); }
 .ins-go { padding: 9px 18px; font-size: 14.5px; }
 .ins-go.sm { padding: 6px 14px; font-size: 13px; }
+
+/* ═══════ 유리 판 · 범위 탭 · 한눈에 보기 · 깊이 계단 · 뼈대 (2026-12) ═══════
+   톤: 건강 앱·은행 명세서처럼 차분하게. 색은 상태를 알리는 작은 점·선에만 쓰고, 칸을 색으로 채우지 않는다.
+   유리: 색 번짐 없이 무채색 판 + 흐림 + 위 가장자리 빛만. 카드가 적어(10장 안팎) blur를 걸어도 느려지지 않는다.
+   투명도 줄이기 설정이면 평평한 판으로. */
+.ins { --ins-r: 20px;
+  --ins-glass: color-mix(in srgb, var(--sheet) 78%, transparent);
+  --ins-rim: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.4); }
+:root[data-theme="dark"] .ins { --ins-glass: color-mix(in srgb, var(--sheet) 72%, transparent); --ins-rim: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ins { --ins-glass: color-mix(in srgb, var(--sheet) 72%, transparent); --ins-rim: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06); } }
+.ins .ins-card, .ins .ins-list, .ins-hab {
+  background: var(--ins-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--ins-rim), 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.05); }
+.ins .ins-hab .ins-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--fill2); box-shadow: none; }
+
+/* 범위 탭: 과목 메뉴의 탭과 같은 모양 */
+.ins-scope { margin: 0 0 18px; }
+.ins-scope .ex-s { font-size: 13px; color: var(--muted); }
+
+/* 소제목: 애플 설정 화면처럼 작은 회색 머리글 */
+.ins-sumt { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -.005em; }
+
+/* 한눈에 보기: 가는 막대 하나 + 아래 표 (색은 점에만) */
+.ins .ins-sum { margin-top: 20px; }
+.ins-stack { display: flex; gap: 2px; height: 8px; margin: 14px 0 6px; border-radius: 4px; overflow: hidden; background: var(--fill2); }
+.ins-stack i { display: block; min-width: 3px; background: var(--c); }
+.ins-sum .ok, .ins-sl .ok { --c: var(--action); } .ins-sum .hl, .ins-sl .hl { --c: var(--hl); } .ins-sum .red, .ins-sl .red { --c: var(--red); }
+.ins-sum .mute, .ins-sl .mute { --c: color-mix(in srgb, var(--muted) 40%, var(--sheet)); }
+.ins-sl { list-style: none; margin: 8px 0 0; padding: 0; }
+.ins-sl li { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 15px; border-top: 1px solid var(--line); }
+.ins-sl li:first-child { border-top: 0; }
+.ins-sl li i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.ins-sl li b { margin-left: auto; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 깊이 막대 (카드): 애플 슬라이더처럼 한 줄. 네 칸 사이는 가는 틈, 파란 채움 = 맞힌 단계까지, 흰 손잡이 = 지금 위치 (주황 테두리 = 여기서 막힘) */
+.ins-depth { margin-top: 20px; }
+.ins-trk { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--fill); }
+.ins-trk::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent calc(25% - 1px), var(--ins-gap, var(--sheet)) calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px) calc(50% - 1px),
+    var(--ins-gap, var(--sheet)) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(75% - 1px), var(--ins-gap, var(--sheet)) calc(75% - 1px) calc(75% + 1px), transparent calc(75% + 1px)); }
+.ins-trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--action); }
+.ins-trk b { position: absolute; z-index: 1; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.18); }
+.ins-trk b.at { box-shadow: inset 0 0 0 4px var(--hl), 0 2px 6px rgba(0,0,0,.18); }
+.ins-tl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+.ins-tl .pass { color: var(--ink); font-weight: 600; }
+.ins-tl .at { color: var(--hl-ink); font-weight: 700; }
+.ins-tl .none { opacity: .5; }
+.ins-tl small { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; }
+.ins-fact { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* 깊이 막대 (목록 줄): 작은 막대 */
+.ins-mt { position: relative; display: block; flex: none; width: 56px; height: 5px; border-radius: 3px; background: var(--fill); }
+.ins-mt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--action); }
+.ins-mt b { display: none; }
+.ins-mt b.at { display: block; position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--sheet); }
+.ins .ins-ug { margin: 18px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* 뼈대(스켈레톤): 실제 화면 모양대로, 빛이 천천히 지나간다 */
+.ins-skel { pointer-events: none; }
+.ins-sk { height: 12px; margin-top: 10px; border-radius: 6px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--ink) 6%, transparent) 30%, color-mix(in srgb, var(--ink) 11%, transparent) 50%, color-mix(in srgb, var(--ink) 6%, transparent) 70%);
+  background-size: 300% 100%; animation: ins-shim 1.6s ease-in-out infinite; }
+@keyframes ins-shim { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ins-sk.sk-seg { width: 200px; height: 32px; border-radius: 9px; margin: 0 0 18px; }
+.ins-sk.sk-h { height: 18px; margin-top: 12px; }
+.ins-sk.sk-t { height: 16px; width: 50%; margin-top: 12px; }
+.ins-sk.sk-bar { height: 8px; border-radius: 4px; margin-top: 18px; }
+.ins-sk.sk-btn { height: 44px; border-radius: 12px; margin-top: 16px; }
+.sk-w30 { width: 30%; } .sk-w40 { width: 40%; } .sk-w70 { width: 70%; }
+.sk-lg { display: grid; gap: 4px; margin-top: 8px; }
+.sk-lg .ins-sk { height: 14px; margin-top: 10px; }
+.sk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 20px 0 26px; }
+.sk-steps .ins-sk { height: 6px; margin: 0; border-radius: 3px; }
+.ins + .ins-skel { margin-top: 6px; }
+.ins + .ins-skel .sk-seg { display: none; }
+
+/* 첫 소개 화면의 예시 리포트: 소개 화면은 늘 어두운 바탕이라 어두운 색으로 */
+.onb-ins { overflow: hidden; --sheet: #2c2c2e; --ink: #f5f5f7; --muted: #98989d; --line: rgba(255,255,255,.1); --fill: rgba(118,118,128,.24); --fill2: rgba(118,118,128,.16);
+  --ok: #30d158; --red: #ff453a; --hl: #ffd60a; --hl-ink: #ffd60a; --ins-glass: color-mix(in srgb, #2c2c2e 72%, transparent);
+  --ins-rim: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06); color: var(--ink); }
+.onb-ins .ins-scope { margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .ins-sk { animation: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .ins .ins-card, .ins .ins-list, .ins-hab { background: var(--sheet); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
