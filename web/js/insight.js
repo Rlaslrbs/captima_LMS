@@ -282,7 +282,7 @@ export function mount(main, ctx) {
   /** 뽑기 줄: 뽑은 때 + [새로 뽑기 · 새 기록 n개] / 새 기록이 없어요. 만드는 중이면 조용한 표시만 */
   function snapHTML(d) {
     const errP = makeErr ? `<p class="ins-stale" role="alert">${esc(makeErr)} · <button class="linkish" data-ins-make="1">다시 시도</button></p>` : "";
-    if (making) return `<div class="ins-snap"><span class="ins-asof">${esc(madeText(d.made_at))}</span><span class="ins-run" role="status"><span class="spin"></span>새로 뽑는 중이에요…</span></div>`;
+    if (making) return `<div class="ins-snap"><span class="ins-asof">${esc(madeText(d.made_at))}</span></div>`;   // 뽑는 중: 아래에 뼈대가 나온다
     const n = (d.since && +d.since.answers) || 0;
     const act = ctx.dev ? "" : n > 0 ? `<button class="ins-go sm" data-ins-make="1">새로 뽑기 · 새 기록 ${n}개</button>`
       : d.upgrade ? `<button class="ins-go sm" data-ins-make="1">새로 뽑기 · 더 자세한 리포트가 열렸어요</button>`
@@ -352,9 +352,9 @@ export function mount(main, ctx) {
     const chLeft = !ok && (nd.chapters || 0) > (hv.chapters || 0);
     const frac = ok ? 1 : Math.min(1, ...[[hv.n_eff, nd.n_eff], [hv.events, nd.events]].filter(x => x[1]).map(([a, z]) => (+a || 0) / z));
     const nx = idsOf(qOf((d.next && d.next.pids) || []));
+    if (making) return `<section class="ins"><header class="ins-top">${scopeHTML()}</header></section>${insSkeleton(none ? "풀면 좋은 문제를 고르는 중이에요" : "새 리포트를 만드는 중이에요")}`;
     const top = none ? `<p class="ins-asof">학습 리포트</p>` : snapHTML(d);
-    const ask = none && !ctx.dev ? (making ? `<p class="ins-run" role="status"><span class="spin"></span>고르는 중이에요…</p>`
-      : `<div class="ins-acts"><button class="ins-go ghost" data-ins-make="1">지금 풀면 좋은 문제 고르기 ›</button></div>${makeErr ? `<p class="ins-stale" role="alert">${esc(makeErr)}</p>` : ""}`) : "";
+    const ask = none && !ctx.dev ? `<div class="ins-acts"><button class="ins-go ghost" data-ins-make="1">지금 풀면 좋은 문제 고르기 ›</button></div>${makeErr ? `<p class="ins-stale" role="alert">${esc(makeErr)}</p>` : ""}` : "";
     return `<section class="ins">
       <header class="ins-top">${scopeHTML()}${top}<p class="ins-hl">${ok ? "이제 리포트를 뽑을 수 있어요" : left ? `첫 리포트까지 ${left}문제` : "다른 단원도 조금 풀면 열려요"}</p>
         <p class="ins-basis">집중 모드에서 객관식·O/X를 풀면 가장 빨리 열려요${chLeft ? ` · 문제를 3개 이상 푼 단원이 ${nd.chapters}곳은 되어야 해요` : ""}</p>
