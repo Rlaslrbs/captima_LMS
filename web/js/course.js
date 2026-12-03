@@ -25,7 +25,8 @@ const AI_MARK = { covered: ["✓", "들어감"], partial: ["△", "애매함"], 
 const AI_VERDICT = { correct: "맞음에 가까움", partial: "일부 부족", wrong: "많이 부족" };
 
 export async function mountCourse(view, route, ctx) {
-  view.innerHTML = `<div class="wrap"><div class="loading"><span class="spin"></span>과목을 불러오는 중…</div></div>`;
+  // 학습 리포트로 바로 들어오면 과목을 받는 동안에도 리포트 뼈대를 보여 준다 (과목 자료가 커서 이 기다림이 가장 길다)
+  view.innerHTML = route.set === "INSIGHT" ? `<div class="wrap">${insSkeleton()}</div>` : `<div class="wrap"><div class="loading"><span class="spin"></span>과목을 불러오는 중…</div></div>`;
   const [C, feat] = await Promise.all([loadCourse(route.cid), features()]);
   const aiOn = !!feat.ai_grade;
   // 학습 리포트: 서버가 켠 경우만. 개발용 ?insightFixture=1(ready|hyp|thin|locked|none|no_consent|error)이면 서버 없이 예시로 본다 (이 탭에서 계속, =0으로 끔)
