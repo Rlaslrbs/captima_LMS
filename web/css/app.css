@@ -883,13 +883,8 @@ a.ins-me:hover{background:var(--fill2)}
 .ng-b{display:flex;gap:6px;margin-top:12px}
 
 
-/* 원문·번역 접기 (course.js subBtn): 기본은 접고, 과목에서 한 번 펼치면 계속 펼친다 */
-.view:not(.sub-on) .q .en,.view:not(.sub-on) .opts.mc .opt small.ko{display:none}
-.subt{appearance:none;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;margin:-6px 0 12px;padding:4px 10px 4px 8px;border-radius:980px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.subt::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease)}
-.subt[aria-pressed="true"]::before{transform:rotate(45deg)}
-.subt:hover{background:var(--fill2);color:var(--ink)}
-.fx-on .card.fx-cur .subt{margin:-14px 0 18px}
+/* 번역 접기 (course.js sub): 문제마다 "한국어 번역 보기"를 누르면 문제·보기 번역이 함께 펼쳐진다 */
+.card:not(.tr-open) .q .en,.card:not(.tr-open) .opts.mc .opt small.ko{display:none}
 
 /* ── 시험 범위 (과목 메뉴 맨 위): 전체 · 중간 · 기말 탭과 단원 고르기 ── */
 .exbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:4px 0 14px}
