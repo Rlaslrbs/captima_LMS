@@ -56,8 +56,12 @@ export async function mountCourse(view, route, ctx) {
   let pick = null;            // 시험 범위 단원 고르기: null | { exam, chs: Set }
   let pickBack = "";          // 리포트에서 범위 고르기로 왔으면 그때의 탭(all|mid|final). 고른 뒤 리포트로 돌아가고, 취소하면 그 탭으로
   let toolsOpen = false;      // 머리 줄의 "보기" 단추로 펼치는 탭 · 통계 · 필터
-  const enOpen = new Set();   // 영어 원문을 펼친 문제
-  const prog = id => S.progress[id] || {};
+  const enOpen = new Set();   // 번역(또는 영어 원문)을 펼친 문제
+  // 나중에 볼 문제에서 "정답 가리기"를 누른 문제: 그 화면에서만 안 푼 것처럼 보인다 (기록·오답노트는 그대로, 다시 풀면 풀린다)
+  const veil = new Set(LS.get("veil", []));
+  const saveVeil = () => LS.set("veil", [...veil]);
+  const veiled = id => set === "SAVED" && veil.has(id);
+  const prog = id => veiled(id) ? {} : S.progress[id] || {};
   // 풀이 행동 기록 (Contract 5)
   const firstKey = {};        // 서답형·서술형: 처음 글자를 친 때 → rd (읽고 계획한 시간)
   const vis = {};             // 목록 모드: 카드가 60% 넘게 보인 시간 problem_id → { ms, at, on } → vis
@@ -175,7 +179,7 @@ export async function mountCourse(view, route, ctx) {
   }
   const lastGrade = {};
   function grade(pid, ok, answer, extra = {}) {
-    const p = BYID[pid]; const prev = prog(pid); const t = new Date().toISOString();
+    const p = BYID[pid]; const prev = prog(pid), real = S.progress[pid] || {}; const t = new Date().toISOString();
     const ansStr = String(answer ?? "").slice(0, 600);
     // 이미 맞혔거나 해결된 문제면 채점하지 않음
     if (prev.status && prev.status !== "wrong") return;
@@ -185,8 +189,8 @@ export async function mountCourse(view, route, ctx) {
     const nowMs = Date.now();
     if (lastGrade[pid] && nowMs - lastGrade[pid] < 300) return;
     lastGrade[pid] = nowMs;
-    const rec = { status: ok ? (prev.wrong_count > 0 ? "resolved" : "correct") : "wrong", attempts: (prev.attempts || 0) + 1,
-      wrong_count: (prev.wrong_count || 0) + (ok ? 0 : 1), last_answer: ansStr, updated_at: t, version: p.v, cid };
+    const rec = { status: ok ? (real.wrong_count > 0 ? "resolved" : "correct") : "wrong", attempts: (real.attempts || 0) + 1,
+      wrong_count: (real.wrong_count || 0) + (ok ? 0 : 1), last_answer: ansStr, updated_at: t, version: p.v, cid };
     const ms = spent(pid);
     const seen = !!open[pid] && prev.status === "wrong";   // 오답 뒤 해설이 펼쳐진 상태에서 다시 고름
     dwellEnd();
@@ -195,6 +199,7 @@ export async function mountCourse(view, route, ctx) {
     shownAt[pid] = { t: Date.now(), h: hiddenMs(), a: away };   // 다시 풀면 그때부터 다시 잰다
     delete firstKey[pid]; dwell = { pid, v: p.v, ok, t: Date.now(), h: hiddenMs() };
     open[pid] = true; graded.add(pid); keep.clear(); keep.add(pid);
+    if (veil.delete(pid)) saveVeil();
     saveProgress(pid, rec);                            // → onChange("progress") → 카드만 다시 그림
     $("#c-" + pid, main)?.classList.add("just");       // 채점 순간: 고른 보기와 정답 보기만 살짝 움직인다 (화면 전체는 번쩍이지 않는다)
   }
@@ -203,10 +208,11 @@ export async function mountCourse(view, route, ctx) {
     ids.forEach(id => { open[id] = false; drafts[id] = ""; });
     keep.clear(); scopeAsk = false; dwellEnd();
     track("retry", { scope: scopeLog(), n: ids.length });
+    if (ids.some(id => veil.delete(id))) saveVeil();
     deleteProgress(ids); render();
   }
   function resetOne(id) {
-    open[id] = false; drafts[id] = ""; dwellEnd(); track("retry", { problem_id: id, version: BYID[id].v });
+    open[id] = false; drafts[id] = ""; dwellEnd(); if (veil.delete(id)) saveVeil(); track("retry", { problem_id: id, version: BYID[id].v });
     deleteProgress([id]); render();
   }
 
@@ -269,18 +275,21 @@ export async function mountCourse(view, route, ctx) {
     // 접혀 있을 때 유형 필터가 걸려 있으면 알약 하나로 보여 주고, 누르면 풀린다. 리포트가 고른 문제(Q:)는 보기 줄 없음
     const kindOn = !ui.more && !isQ() && kinds.length > 1 && ui.kind !== "all" && kinds.includes(ui.kind)
       ? `<button class="chip on-x" data-g="kind" data-v="all" aria-label="${KIND[ui.kind]}만 보기 해제">${KIND[ui.kind]}만 <span aria-hidden="true">✕</span></button>` : "";
-    const showRow = isQ() || set === "REVIEW" ? "" : `<div class="chips">${ui.more ? `<span class="lab">보기</span>` : ""}${chip("show", "all", "전체")}${chip("show", "todo", "안 푼 문제")}${chip("show", "wrong", "틀린 문제")}${starBtn}${kindOn}</div>`;
+    const nVeil = set === "SAVED" ? list.filter(p => S.progress[p.id] && !veil.has(p.id)).length : 0;
+    const veilBtn = nVeil ? `<button class="chip" data-veil="1" title="예전 답과 정답을 가리고 새로 풀어요. 기록과 오답노트는 그대로예요">정답 가리고 다시 풀기<span class="n">${nVeil}</span></button>` : "";
+    const showRow = isQ() || set === "REVIEW" ? "" : `<div class="chips">${ui.more ? `<span class="lab">보기</span>` : ""}${chip("show", "all", "전체")}${chip("show", "todo", "안 푼 문제")}${chip("show", "wrong", "틀린 문제")}${starBtn}${kindOn}${veilBtn}</div>`;
     tb.innerHTML = ui.more ? kindRow + resetRow + showRow : showRow;
   }
 
   // ───────── 문제 카드 ─────────
   const srcText = s => (files[s[0]] || s[0]) + (s[1] ? " · " + (/^\d/.test(s[1]) ? "p." : "") + s[1] : "");
   const srcHTML = p => p.src && p.src.length ? `<div class="src"><span class="lab">출처</span>${p.src.map(s => `<span>${esc(srcText(s))}</span>`).join("")}</div>` : "";
-  // 한국어 문제에 딸린 영어 원문은 접어 둔다 (같은 식이 두 번 보이지 않게). 영어 문제의 한국어 번역은 그대로 보여 준다
+  // 영어 문제의 한국어 번역(한국어 문제면 영어 원문)은 접어 두고, 문제 아래 단추로 문제·보기 번역을 함께 펼친다
   const KO = /[가-힣]/;
-  const sub = (p) => { const s = p.q_sub; if (!s) return ""; if (!KO.test(p.q) || KO.test(s)) return `<span class="en">${fmt(s)}</span>`;
+  const trLab = (p, on) => !KO.test(p.q) ? (on ? "번역 접기" : "한국어 번역 보기") : (on ? "원문 접기" : "영어 원문 보기");
+  const sub = (p) => { const s = p.q_sub; if (!s && !(p.opts_sub || []).some(Boolean)) return "";
     const on = enOpen.has(p.id);
-    return `<span class="en-w ${on ? "open" : ""}"><button class="linkish" data-en="${p.id}" aria-expanded="${on}">${on ? "영어 원문 접기" : "영어 원문 보기"}</button><span class="en">${fmt(s)}</span></span>`; };
+    return `<button class="linkish trb" data-en="${p.id}" aria-expanded="${on}">${trLab(p, on)}</button>${s ? `<span class="en">${fmt(s)}</span>` : ""}`; };
   function solHTML(p, st) {
     const pr = prog(p.id);
     let head = "";
@@ -339,7 +348,7 @@ export async function mountCourse(view, route, ctx) {
       <button class="pm-b rep" data-report="${p.id}">오류 제보</button>
       ${st ? `<button class="pm-b" data-reset="${p.id}">기록 지우고 다시 풀기</button>` : ""}</div></details>`;
     const exams = Array.isArray(p.exams) && p.exams.length ? `<span class="exb">기출 ${esc(p.exams.join(", "))}</span>` : "";
-    return `<article class="card ${st ? "st-" + st : ""}" id="c-${p.id}">
+    return `<article class="card ${st ? "st-" + st : ""}${enOpen.has(p.id) ? " tr-open" : ""}" id="c-${p.id}">
       <div class="meta"><span class="no">${esc(p.no || p.ext_id)}</span><span class="kindtag">${KIND[p.kind]}</span>${p.star ? '<span class="star">★ 중요</span>' : ""}${exams}<span class="stt ${st}">${stLabel}</span>${saveBtn(p)}${menu}</div>
       <div class="q">${fmt(p.q)}${sub(p)}</div>
       ${body}${shown ? solHTML(p, st) : ""}${next}</article>`;
@@ -440,7 +449,7 @@ export async function mountCourse(view, route, ctx) {
     if (isQ() || set === "REVIEW") return sc;          // 리포트가 고른 문제·복습할 오답은 필터 없이 전부 (유형·보기 줄도 숨김)
     const kind = kinds.size > 1 && kinds.has(ui.kind) ? ui.kind : "all";
     return sc.filter(p => (kind === "all" || p.kind === kind) && (!ui.star || p.star || set === "STAR")
-      && (ui.show === "all" || (ui.show === "todo" && (!S.progress[p.id] || keep.has(p.id))) || (ui.show === "wrong" && (prog(p.id).status === "wrong" || keep.has(p.id)))));
+      && (ui.show === "all" || (ui.show === "todo" && (!prog(p.id).status || keep.has(p.id))) || (ui.show === "wrong" && (prog(p.id).status === "wrong" || keep.has(p.id)))));
   }
   function withHeads(list) {
     let html = "", last = null; const multi = new Set(list.map(p => p.chapter_id)).size > 1;
@@ -788,7 +797,7 @@ export async function mountCourse(view, route, ctx) {
       return;
     }
     if (b.id === "toolsBtn") { toolsOpen = !toolsOpen; view.classList.toggle("tools-open", toolsOpen); b.setAttribute("aria-expanded", toolsOpen); return; }
-    if (d.en) { const id = +d.en, on = !enOpen.has(id); on ? enOpen.add(id) : enOpen.delete(id); b.parentElement.classList.toggle("open", on); b.setAttribute("aria-expanded", on); b.textContent = on ? "영어 원문 접기" : "영어 원문 보기"; return; }
+    if (d.en) { const id = +d.en, on = !enOpen.has(id); on ? enOpen.add(id) : enOpen.delete(id); b.closest(".card")?.classList.toggle("tr-open", on); b.setAttribute("aria-expanded", on); b.textContent = trLab(BYID[id], on); return; }
     if (b.id === "moreBtn") { ui.more = !ui.more; persist(); renderStats(); renderToolbar(); return; }
     if (b.id === "tab-solve") { go(set, "solve"); return; }
     if (b.id === "tab-note") { go(set, "note"); return; }
@@ -809,6 +818,12 @@ export async function mountCourse(view, route, ctx) {
       const ans = LETTERS[i];
       if (pr.status === "wrong" && pr.last_answer === ans) return;
       grade(id, i === p.ans, ans); return;
+    }
+    if (d.veil) {
+      const ids = scoped().filter(p => S.progress[p.id] && !veil.has(p.id)).map(p => p.id);
+      ids.forEach(id => { veil.add(id); open[id] = false; drafts[id] = ""; graded.delete(id); delete aiRes[id]; });
+      saveVeil(); keep.clear(); dwellEnd(); render();
+      toast(`${ids.length}문제의 정답을 가렸어요. 기록과 오답노트는 그대로예요`); return;
     }
     if (d.rs) { if (d.rs === "ask") { scopeAsk = true; renderToolbar(); } else if (d.rs === "no") { scopeAsk = false; renderToolbar(); } else resetScope(); return; }
     if (d.check) { checkShort(+d.check); return; }
