@@ -60,7 +60,8 @@ export async function mountCourse(view, route, ctx) {
   // 나중에 볼 문제에서 "정답 가리기"를 누른 문제: 그 화면에서만 안 푼 것처럼 보인다 (기록·오답노트는 그대로, 다시 풀면 풀린다)
   const veil = new Set(LS.get("veil", []));
   const saveVeil = () => LS.set("veil", [...veil]);
-  const veiled = id => set === "SAVED" && veil.has(id);
+  const isSv = () => /^SAVED(:|$)/.test(set || "");   // 나중에 볼 문제 (SAVED:mid·SAVED:final = 그 시험 범위만)
+  const veiled = id => isSv() && veil.has(id);
   const prog = id => veiled(id) ? {} : S.progress[id] || {};
   // 풀이 행동 기록 (Contract 5)
   const firstKey = {};        // 서답형·서술형: 처음 글자를 친 때 → rd (읽고 계획한 시간)
@@ -117,6 +118,8 @@ export async function mountCourse(view, route, ctx) {
     if (key === "NOTE") return { key, title: "전체 오답노트", f: () => true };
     if (key === "REVIEW") { revIds ||= new Set(P.filter(due).map(p => p.id)); return { key, title: "복습할 오답", f: p => revIds.has(p.id) }; }
     if (key === "SAVED") return { key, title: "나중에 볼 문제", f: p => isSaved(p.id) || unsaved.has(p.id) };   // 이 화면에서 뺀 문제는 나갈 때까지 남겨 둔다
+    if (/^SAVED:(mid|final)$/.test(key)) { const t = key.slice(6), chs = examChapters(cid, t);
+      return { key, title: `${EXAMS[t]} 범위 · 나중에 볼 문제`, f: p => (isSaved(p.id) || unsaved.has(p.id)) && chs.includes(chOf(p).key) }; }
     if (/^Q:/.test(key || "")) {                       // 학습 리포트가 고른 문제 묶음: 적힌 순서대로
       const ids = key.slice(2).split(".").map(Number).filter(id => BYID[id]).slice(0, 12), order = new Map(ids.map((id, i) => [id, i]));
       return { key, title: qTitle(key, ids), f: p => order.has(p.id), order };
@@ -275,7 +278,7 @@ export async function mountCourse(view, route, ctx) {
     // 접혀 있을 때 유형 필터가 걸려 있으면 알약 하나로 보여 주고, 누르면 풀린다. 리포트가 고른 문제(Q:)는 보기 줄 없음
     const kindOn = !ui.more && !isQ() && kinds.length > 1 && ui.kind !== "all" && kinds.includes(ui.kind)
       ? `<button class="chip on-x" data-g="kind" data-v="all" aria-label="${KIND[ui.kind]}만 보기 해제">${KIND[ui.kind]}만 <span aria-hidden="true">✕</span></button>` : "";
-    const nVeil = set === "SAVED" ? list.filter(p => S.progress[p.id] && !veil.has(p.id)).length : 0;
+    const nVeil = isSv() ? list.filter(p => S.progress[p.id] && !veil.has(p.id)).length : 0;
     const veilBtn = nVeil ? `<button class="chip" data-veil="1" title="예전 답과 정답을 가리고 새로 풀어요. 기록과 오답노트는 그대로예요">정답 가리고 다시 풀기<span class="n">${nVeil}</span></button>` : "";
     const showRow = isQ() || set === "REVIEW" ? "" : `<div class="chips">${ui.more ? `<span class="lab">보기</span>` : ""}${chip("show", "all", "전체")}${chip("show", "todo", "안 푼 문제")}${chip("show", "wrong", "틀린 문제")}${starBtn}${kindOn}${veilBtn}</div>`;
     tb.innerHTML = ui.more ? kindRow + resetRow + showRow : showRow;
@@ -459,7 +462,7 @@ export async function mountCourse(view, route, ctx) {
   function renderSolve() {
     const list = filtered();
     const none = set === "REVIEW" && !scoped().length ? `<div class="empty">지금 복습할 오답이 없어요. 틀린 문제는 하루가 지나면 여기에 다시 나와요.</div>`
-      : set === "SAVED" && !scoped().length
+      : isSv() && !scoped().length
       ? `<div class="empty">아직 담은 문제가 없어요. 문제 카드 오른쪽 위 <b>책갈피</b>를 누르면 여기에 모여요.</div>`
       : `<div class="empty">조건에 맞는 문제가 없어요. 오른쪽 위 단추를 눌러 유형이나 보기를 바꿔 보세요.</div>`;
     main.innerHTML = list.length ? withHeads(list) : none;
@@ -541,7 +544,7 @@ export async function mountCourse(view, route, ctx) {
     const big = SPECIAL.filter(sp => !sp.key.startsWith("K:") && P.some(sp.f));
     const kinds = SPECIAL.filter(sp => sp.key.startsWith("K:") && P.some(sp.f));
     h += `<div class="hubh">시험 대비</div><div class="hubgrid">${big.map(sp => hubCard(sp.key, sp.hn, sp.title, P.filter(sp.f), true, sp.note)).join("")}
-      ${hubCard("SAVED", "나중에", "나중에 볼 문제", P.filter(p => isSaved(p.id)), true, "카드의 책갈피로 담기")}
+      ${savedCards(P)}
       <button class="hc sp" data-open="NOTE"><span class="hc-top"><span class="hn">오답노트</span></span><span class="ht">전체 오답노트</span><span class="hm"><span class="${openW ? "w" : ""}">못 고친 오답 <b>${openW}</b></span><span>모든 범위 모아보기</span></span></button>
       ${insOn ? `<button class="hc sp" data-open="INSIGHT"><span class="hc-top"><span class="hn">리포트</span></span><span class="ht">학습 리포트</span><span class="hm" id="insMeta">${insMeta()}</span></button>` : ""}</div>`;
     if (kinds.length > 1) h += `<div class="kindrow"><span class="lab">유형별로 풀기</span>${kinds.map(sp => {
@@ -550,6 +553,16 @@ export async function mountCourse(view, route, ctx) {
     }).join("")}</div>`;
     main.innerHTML = h;
     loadOv();
+  }
+  /** 나중에 볼 문제 카드: 전체 탭에서 중간·기말 범위를 정해 두었으면 범위별로 나눠 보여 준다 (범위 밖에 담은 문제가 있으면 전체 카드도) */
+  function savedCards(P) {
+    const sv = P.filter(p => isSaved(p.id)), t = exTab(), note = "카드의 책갈피로 담기";
+    const ex = t === "all" ? ["mid", "final"].filter(k => examChapters(cid, k).length) : [];
+    if (!ex.length) return hubCard("SAVED", "나중에", t === "all" ? "나중에 볼 문제" : `${EXAMS[t]} 범위 · 나중에 볼 문제`, sv, true, note);
+    const inEx = k => p => examChapters(cid, k).includes(chOf(p).key);
+    const rest = sv.filter(p => !ex.some(k => inEx(k)(p)));
+    return ex.map(k => hubCard("SAVED:" + k, "나중에 · " + EXAMS[k], `${EXAMS[k]} 범위 다시 볼 문제`, sv.filter(inEx(k)), true, note)).join("")
+      + (rest.length ? hubCard("SAVED", "나중에", "나중에 볼 문제 전체", sv, true, `범위 밖 ${rest.length}문제 포함`) : "");
   }
   function insMeta() {   // 학습 리포트 카드 한 줄: 개요(서버)가 오면 그것으로, 그 전엔 이 기기에 받아 둔 리포트·이 기기 풀이 수로
     if (!insDev && !(S.device && S.device.consent)) return "<span>기록 저장을 켜면 열려요</span>";
@@ -787,7 +800,7 @@ export async function mountCourse(view, route, ctx) {
     if (d.save) {
       const id = +d.save, on = toggleSaved(id, cid);
       b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
-      if (!on && set === "SAVED") unsaved.add(id);
+      if (!on && isSv()) unsaved.add(id);
       track("bookmark", { problem_id: id, version: BYID[id].v, on });
       toast(on ? "나중에 볼 문제에 담았어요" : "나중에 볼 문제에서 뺐어요");
       return;
