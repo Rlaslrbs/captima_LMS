@@ -9109,7 +9109,7 @@
    "q_sub": "1500개 중 117개가 성공인 표본으로 \\(p\\)의 신뢰구간을 만들 때 표준오차를 소수 넷째 자리까지 구하시오.",
    "a": "0.0069",
    "num": 0.0069,
-   "tol": 0.00006,
+   "tol": 6e-05,
    "ph": "숫자만 입력",
    "strict": true,
    "s": "<p>신뢰구간의 표준오차는 p̂ = 0.078로 √(0.078×0.922/1500) ≈ 0.006924 → 0.0069.</p><p>함정: 검정에서 쓰던 p₀=0.10의 값 0.0077을 그대로 쓰지 않는다.</p>",
@@ -26316,6 +26316,670 @@
    },
    "publish": false,
    "q_sub": "\\(\\mathrm{MSE} = 25\\)이고 \\(\\mathrm{s.e.}(\\hat{\\beta}_2) = 1.5\\)이다. \\((X'X)^{-1}\\)에서 \\(\\hat{\\beta}_2\\)에 해당하는 대각원소를 소수 둘째 자리까지 구하시오."
+  },
+  {
+   "ext_id": "N11-111",
+   "no": "N11-111",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Four factor levels have sample sizes \\(12, 8, 13, 11\\) (total \\(N=44\\)). For the total sum of squares \\(\\mathrm{SST}=485.53\\) and error sum of squares \\(\\mathrm{SSE}=323.34\\), find \\(\\mathrm{SSTr}\\) (2 decimal places).",
+   "q_sub": "네 수준의 표본 크기는 \\(12, 8, 13, 11\\)(총 \\(N=44\\))이다. \\(\\mathrm{SST}=485.53\\), \\(\\mathrm{SSE}=323.34\\)일 때 \\(\\mathrm{SSTr}\\)을 구하시오. (소수 둘째 자리)",
+   "a": "162.19",
+   "num": 162.19,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\mathrm{SSTr}=\\mathrm{SST}-\\mathrm{SSE}=485.53-323.34=162.19\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.5"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-112",
+   "no": "N11-112",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "In the ANOVA of the four-level experiment above (\\(\\mathrm{df}_{\\mathrm{Error}} = ?\\)), what is the error degrees of freedom?",
+   "q_sub": "위 네 수준 실험(\\(n=44\\), \\(k=4\\))의 오차 자유도는?",
+   "opts": [
+    "43",
+    "3",
+    "40",
+    "44"
+   ],
+   "ans": 2,
+   "s": "<p>\\(\\mathrm{df}_{\\mathrm{Error}}=N-k=44-4=40\\), \\(\\mathrm{df}_{\\mathrm{Tr}}=k-1=3\\), \\(\\mathrm{df}_{\\mathrm{Total}}=43\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.5"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-113",
+   "no": "N11-113",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "The four-level experiment gives \\(\\mathrm{MSTr}=54.06\\) and \\(\\mathrm{MSE}=8.08\\), so \\(F=6.69\\). With \\(F_{0.05,3,40}=2.84\\), what is the conclusion at \\(\\alpha=0.05\\)?",
+   "q_sub": "네 수준 실험에서 \\(\\mathrm{MSTr}=54.06\\), \\(\\mathrm{MSE}=8.08\\)이라 \\(F=6.69\\)이다. \\(F_{0.05,3,40}=2.84\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
+   "opts": [
+    "Do not reject \\(H_0\\): \\(6.69<2.84\\)",
+    "Reject \\(H_0\\): \\(6.69>2.84\\), so the four means are not all equal",
+    "Do not reject \\(H_0\\): the test statistic is less than 1",
+    "Reject \\(H_0\\): \\(2.84<3\\)"
+   ],
+   "ans": 1,
+   "s": "<p>\\(F = 54.06/8.08 = 6.69 > F_{0.05,3,40} = 2.84\\) → \\(H_0\\) 기각. 네 수준의 평균이 모두 같지는 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.5"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-114",
+   "no": "N11-114",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Three production lines (30 sheets each) give \\(F=0.24\\). With \\(F_{0.05,2,87}\\approx 3.10\\), what is the conclusion at \\(\\alpha=0.05\\)?",
+   "q_sub": "세 생산라인(각 30장)에서 \\(F=0.24\\)이다. \\(F_{0.05,2,87}\\approx 3.10\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
+   "opts": [
+    "Reject \\(H_0\\): \\(0.24>0.05\\)",
+    "Reject \\(H_0\\): the sample means \\(3.015\\) and \\(3.018\\) differ",
+    "Reject \\(H_0\\): \\(0.24<3.10\\) shows the lines differ",
+    "Do not reject \\(H_0\\): \\(0.24<3.10\\), so there is not sufficient evidence of a difference"
+   ],
+   "ans": 3,
+   "s": "<p>\\(F = 0.24 < F_{0.05,2,87} \\approx 3.10\\) → \\(H_0\\) 기각하지 못함. 세 라인의 두께에 유의한 차이가 없다. (\\(F_{0.05,2,87}\\)은 표준표의 df 60과 120 사이 보간값)</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.13"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-115",
+   "no": "N11-115",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Three days (Mon, Wed, Fri) with \\(n=20, 15, 18\\) and means \\(20.44, 16.33, 15.34\\). A 95% confidence interval for \\(\\mu_1-\\mu_2\\) is \\((3.06, 5.16)\\). What does it show?",
+   "q_sub": "월·수·금의 표본 크기는 \\(20, 15, 18\\), 평균은 \\(20.44, 16.33, 15.34\\)이다. \\(\\mu_1-\\mu_2\\)의 95% 신뢰구간이 \\((3.06, 5.16)\\)일 때 옳은 해석은?",
+   "opts": [
+    "Monday's mean is significantly larger than Wednesday's mean",
+    "Monday and Wednesday have the same mean since the interval is positive",
+    "Wednesday is significantly slower than Monday",
+    "The interval contains zero, so no difference"
+   ],
+   "ans": 0,
+   "s": "<p>구간이 0을 포함하지 않고 양수이므로 \\(\\mu_1>\\mu_2\\)이다. 월요일 처리시간이 수요일보다 유의하게 길다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.14"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-116",
+   "no": "N11-116",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Using \\(s_1=1.338, s_2=1.267, s_3=1.209\\) with sizes \\(20, 15, 18\\), find \\(\\mathrm{SSE}\\) (1 decimal place).",
+   "q_sub": "표준편차 \\(s_1=1.338, s_2=1.267, s_3=1.209\\), 표본 크기 \\(20, 15, 18\\)일 때 \\(\\mathrm{SSE}\\)를 구하시오. (소수 첫째 자리)",
+   "a": "81.3",
+   "num": 81.3,
+   "tol": 0.05,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\mathrm{SSE}=\\sum (n_i-1)s_i^2=19(1.338)^2+14(1.267)^2+17(1.209)^2\\approx 81.3\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.14"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-117",
+   "no": "N11-117",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Catalysts A, B, C have sizes \\(8, 11, 10\\) and sample standard deviations \\(5.33, 4.01, 5.10\\). Find \\(\\mathrm{SSE}\\) (2 decimal places).",
+   "q_sub": "촉매 A, B, C의 표본 크기는 \\(8, 11, 10\\), 표준편차는 \\(5.33, 4.01, 5.10\\)이다. \\(\\mathrm{SSE}\\)를 구하시오. (소수 둘째 자리)",
+   "a": "593.75",
+   "num": 593.75,
+   "tol": 0.05,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\mathrm{SSE}=7(5.33)^2+10(4.01)^2+9(5.10)^2=593.75\\)이다. 자유도는 \\(29-3=26\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.19"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-118",
+   "no": "N11-118",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "For the three catalysts, \\(F=0.131\\). With \\(F_{0.05,2,26}=3.37\\), what is the conclusion at \\(\\alpha=0.05\\)?",
+   "q_sub": "세 촉매에서 \\(F=0.131\\)이다. \\(F_{0.05,2,26}=3.37\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
+   "opts": [
+    "Do not reject \\(H_0\\): \\(0.131<3.37\\), so there is not sufficient evidence that the catalysts differ",
+    "Reject \\(H_0\\): \\(\\mathrm{SSTr}>\\mathrm{SSE}\\)",
+    "Reject \\(H_0\\): catalyst B has the largest mean",
+    "Reject \\(H_0\\): \\(0.131\\) is smaller than 1"
+   ],
+   "ans": 0,
+   "s": "<p>\\(F = 0.131 < F_{0.05,2,26} = 3.37\\) → \\(H_0\\) 기각하지 못함. 촉매 간 강도 차이의 증거가 없다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.19"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-119",
+   "no": "N11-119",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Five treatments have sizes \\(10,9,9,7,10\\), means \\(46.09, 42.21, 55.32, 54.62, 38.79\\), and \\(\\hat\\sigma=4.33\\). Which pair's 95% pairwise confidence interval contains 0?",
+   "q_sub": "다섯 처리의 크기는 \\(10,9,9,7,10\\), 평균은 \\(46.09, 42.21, 55.32, 54.62, 38.79\\), \\(\\hat\\sigma=4.33\\)이다. 95% 쌍별 신뢰구간이 0을 포함하는 쌍은?",
+   "opts": [
+    "\\(\\mu_1\\) and \\(\\mu_5\\)",
+    "\\(\\mu_1\\) and \\(\\mu_4\\)",
+    "\\(\\mu_3\\) and \\(\\mu_5\\)",
+    "\\(\\mu_1\\) and \\(\\mu_2\\)"
+   ],
+   "ans": 3,
+   "s": "<p>\\(|46.09-42.21|=3.88\\)이고, 반폭은 \\(q_{0.05,5,43}\\hat\\sigma/\\sqrt2\\cdot\\sqrt{1/10+1/9}\\approx 5.7\\)로 0을 포함한다. 나머지 쌍은 차이가 반폭보다 커서 0을 포함하지 않는다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.21"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-120",
+   "no": "N11-120",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Four alloys have sizes \\(8, 8, 9, 6\\) and means \\(10.50, 9.22, 6.32, 11.39\\), with \\(\\mathrm{SSTr}=116.79\\). Find \\(\\mathrm{MSTr}\\) (2 decimal places).",
+   "q_sub": "네 합금의 표본 크기는 \\(8, 8, 9, 6\\), 평균은 \\(10.50, 9.22, 6.32, 11.39\\), \\(\\mathrm{SSTr}=116.79\\)이다. \\(\\mathrm{MSTr}\\)을 구하시오. (소수 둘째 자리)",
+   "a": "38.93",
+   "num": 38.93,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\mathrm{MSTr}=\\mathrm{SSTr}/(k-1)=116.79/3=38.93\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.22"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N11-121",
+   "no": "N11-121",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Among the four alloys, which has the largest sample mean strength?",
+   "q_sub": "네 합금 중 표본평균 강도가 가장 큰 것은?",
+   "opts": [
+    "Type D (mean 11.39)",
+    "Type A (mean 10.50)",
+    "Type B (mean 9.22)",
+    "Type C (mean 6.32)"
+   ],
+   "ans": 0,
+   "s": "<p>표본평균은 D가 11.39로 가장 크고 C가 6.32로 가장 작다. 다만 A와 D의 차이는 쌍별 비교로 구분되지 않을 수 있다.</p>",
+   "src": [
+    [
+     "EX11",
+     "11.1.22"
+    ]
+   ],
+   "topic": "c11_model",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-111",
+   "no": "N12-111",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "The model is \\(y=5+0.9x\\) with \\(\\sigma=1.4\\). What is the expected value of \\(y\\) when \\(x=20\\)?",
+   "q_sub": "모형 \\(y=5+0.9x\\), \\(\\sigma=1.4\\)에서 \\(x=20\\)일 때 \\(y\\)의 기댓값은?",
+   "a": "23.0",
+   "num": 23.0,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(E(y)=5+0.9\\times 20=23.0\\)이다. 오차 \\(\\sigma\\)는 기댓값에 영향이 없다.</p>",
+   "src": [
+    [
+     "EX12",
+     "12.1.3"
+    ]
+   ],
+   "topic": "c12_model",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-112",
+   "no": "N12-112",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "A regression \\(y=675.30-5.87x\\) with \\(\\sigma=7.32\\). At \\(x=80\\), \\(P(y<220)=P(Z<z)\\). Find \\(z=(220-E(y))/\\sigma\\) (2 decimal places). The table gives \\(\\Phi(1.95)=0.974\\).",
+   "q_sub": "회귀식 \\(y=675.30-5.87x\\), \\(\\sigma=7.32\\)에서 \\(x=80\\)일 때 \\(P(y<220)=P(Z<z)\\)이다. \\(z=(220-E(y))/\\sigma\\)를 구하시오. (소수 둘째 자리, 표준정규표 \\(\\Phi(1.95)=0.974\\))",
+   "a": "1.95",
+   "num": 1.95,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(E(y)=675.30-5.87\\times80=205.7\\)이므로 \\(z=(220-205.7)/7.32\\approx1.95\\)이다. 그러면 \\(P(y<220)=\\Phi(1.95)\\approx0.974\\)이다.</p>",
+   "src": [
+    [
+     "EX12",
+     "12.1.5"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-113",
+   "no": "N12-113",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Why does the fitted simple regression line depend on which variable is chosen as \\(y\\)?",
+   "q_sub": "단순선형회귀에서 어떤 변수를 \\(y\\)로 두느냐에 따라 적합선이 달라지는 이유는?",
+   "opts": [
+    "The correlation is symmetric, so the fitted line is always the same",
+    "Least squares minimizes vertical residuals in \\(y\\), so swapping \\(x\\) and \\(y\\) minimizes different squared distances",
+    "The variable with the larger variance must be \\(y\\)",
+    "The two lines coincide only when \\(\\mathrm{SSE}=0\\)"
+   ],
+   "ans": 1,
+   "s": "<p>최소제곱법은 \\(y\\) 방향의 수직 잔차 제곱합을 최소화한다. 변수를 바꾸면 최소화하는 대상이 달라서 일반적으로 다른 직선이 된다. 상관계수 자체는 대칭이지만 회귀선은 대칭이 아니다.</p>",
+   "src": [
+    [
+     "EX12",
+     "12.1.4"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-114",
+   "no": "N12-114",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "A simple regression has \\(\\mathrm{SSR}=40.53\\) and \\(\\mathrm{SST}=617.04\\). Find \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순회귀에서 \\(\\mathrm{SSR}=40.53\\), \\(\\mathrm{SST}=617.04\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
+   "a": "0.07",
+   "num": 0.07,
+   "tol": 0.005,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(R^2=\\mathrm{SSR}/\\mathrm{SST}\\approx40.53/617.04\\approx0.07\\)이다.</p>",
+   "src": [
+    [
+     "EX12",
+     "12.6.1"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-115",
+   "no": "N12-115",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "The regression ANOVA gives \\(F=2.32\\). With \\(F_{0.05,1,33}\\approx 4.14\\), what is the conclusion at \\(\\alpha=0.05\\)?",
+   "q_sub": "회귀 분산분석에서 \\(F=2.32\\)이다. \\(F_{0.05,1,33}\\approx 4.14\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
+   "opts": [
+    "Reject \\(H_0\\): \\(R^2>0\\)",
+    "Reject \\(H_0\\): \\(2.32>1\\)",
+    "Do not reject \\(H_0: \\beta_1=0\\): \\(2.32<4.14\\)",
+    "Do not reject \\(H_0\\): \\(2.32>4.14\\)"
+   ],
+   "ans": 2,
+   "s": "<p>\\(F = 2.32 < F_{0.05,1,33} \\approx 4.14\\) → \\(H_0: \\beta_1=0\\) 기각하지 못함. \\(R^2\\)가 0보다 크다는 사실만으로는 유의성을 말할 수 없다. (\\(F_{0.05,1,33}\\)은 df 30과 40 사이 보간값)</p>",
+   "src": [
+    [
+     "EX12",
+     "12.6.1"
+    ]
+   ],
+   "topic": "c12_anova",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-116",
+   "no": "N12-116",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "A simple regression has \\(\\mathrm{SSR}=120.61\\) and \\(\\mathrm{SST}=474.80\\). Find \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순회귀에서 \\(\\mathrm{SSR}=120.61\\), \\(\\mathrm{SST}=474.80\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
+   "a": "0.25",
+   "num": 0.25,
+   "tol": 0.005,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(R^2=120.61/474.80\\approx0.25\\)이다.</p>",
+   "src": [
+    [
+     "EX12",
+     "12.6.2"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N12-117",
+   "no": "N12-117",
+   "chapter": "N12",
+   "kind": "ox",
+   "star": false,
+   "q": "In the regression with \\(F=6.47\\), the slope is significantly different from 0 at \\(\\alpha=0.05\\), since \\(F_{0.05,1,19}\\approx 4.38\\) is less than \\(6.47\\).",
+   "q_sub": "\\(F=6.47\\)인 회귀에서 \\(F_{0.05,1,19}\\approx 4.38\\)이 6.47보다 작으므로 기울기는 \\(\\alpha=0.05\\)에서 0과 유의하게 다르다.",
+   "ox": true,
+   "s": "<p>\\(F = 6.47 > F_{0.05,1,19} \\approx 4.38\\) → \\(H_0: \\beta_1=0\\) 기각. (\\(F_{0.05,1,19}\\)은 df 18과 20 사이 보간값)</p>",
+   "src": [
+    [
+     "EX12",
+     "12.6.2"
+    ]
+   ],
+   "topic": "c12_anova",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-111",
+   "no": "N13-111",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "A multiple regression with \\(n=30\\), \\(\\mathrm{SST}=108.9\\), \\(\\mathrm{SSE}=12.4\\). Find \\(R^2\\) (2 decimal places).",
+   "q_sub": "다중회귀에서 \\(n=30\\), \\(\\mathrm{SST}=108.9\\), \\(\\mathrm{SSE}=12.4\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
+   "a": "0.89",
+   "num": 0.89,
+   "tol": 0.005,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(R^2=1-\\mathrm{SSE}/\\mathrm{SST}=1-12.4/108.9\\approx0.886\\approx0.89\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.1"
+    ]
+   ],
+   "topic": "c13_r2",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-112",
+   "no": "N13-112",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "The same model (\\(n=30\\), \\(\\mathrm{SSE}=12.4\\), three input variables). Find \\(\\hat\\sigma^2\\) (3 decimal places).",
+   "q_sub": "같은 모형(\\(n=30\\), \\(\\mathrm{SSE}=12.4\\), 입력변수 3개)에서 \\(\\hat\\sigma^2\\)을 구하시오. (소수 셋째 자리)",
+   "a": "0.477",
+   "num": 0.477,
+   "tol": 0.001,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\hat\\sigma^2=\\mathrm{SSE}/(n-k-1)=12.4/26\\approx0.477\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.1"
+    ]
+   ],
+   "topic": "c13_anova",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-113",
+   "no": "N13-113",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "A multiple regression with \\(n=45\\), \\(\\mathrm{SST}=11.62\\), \\(\\mathrm{SSE}=8.95\\). Find \\(R^2\\) (2 decimal places).",
+   "q_sub": "다중회귀에서 \\(n=45\\), \\(\\mathrm{SST}=11.62\\), \\(\\mathrm{SSE}=8.95\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
+   "a": "0.23",
+   "num": 0.23,
+   "tol": 0.005,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(R^2=1-8.95/11.62\\approx0.23\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.2"
+    ]
+   ],
+   "topic": "c13_r2",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-114",
+   "no": "N13-114",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "A multiple regression with \\(n=12\\) has \\(\\hat\\beta_2=132.4\\), \\(\\mathrm{s.e.}(\\hat\\beta_2)=27.6\\). Find the lower limit of the two-sided 95% confidence interval for \\(\\beta_2\\) (1 decimal place). Use \\(t_{0.025,7}=2.365\\).",
+   "q_sub": "다중회귀에서 \\(n=12\\), \\(\\hat\\beta_2=132.4\\), \\(\\mathrm{s.e.}(\\hat\\beta_2)=27.6\\)이다. \\(\\beta_2\\)의 양측 95% 신뢰구간 하한을 구하시오. (소수 첫째 자리, \\(t_{0.025,7}=2.365\\))",
+   "a": "67.1",
+   "num": 67.1,
+   "tol": 0.1,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>자유도는 \\(n-k-1=12-4-1=7\\)이다. 하한 \\(=132.4-2.365\\times27.6=67.1\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.3"
+    ]
+   ],
+   "topic": "c13_ttest",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-115",
+   "no": "N13-115",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "The fitted model \\(\\hat y=104.9+12.76x_1+409.6x_2\\). Find \\(\\hat y\\) at \\(x_1=10\\), \\(x_2=0.3\\) (2 decimal places).",
+   "q_sub": "적합식 \\(\\hat y=104.9+12.76x_1+409.6x_2\\)에서 \\(x_1=10\\), \\(x_2=0.3\\)일 때 \\(\\hat y\\)를 구하시오. (소수 둘째 자리)",
+   "a": "355.38",
+   "num": 355.38,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\hat y=104.9+127.6+122.88=355.38\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.9"
+    ]
+   ],
+   "topic": "c13_fit",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-116",
+   "no": "N13-116",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "The fitted model \\(\\hat y=65.98+23.65x_1+82.04x_2+17.04x_3\\). Find \\(\\hat y\\) at \\(x_1=1.5\\), \\(x_2=1.5\\), \\(x_3=2.0\\) (1 decimal place).",
+   "q_sub": "적합식 \\(\\hat y=65.98+23.65x_1+82.04x_2+17.04x_3\\)에서 \\(x_1=1.5\\), \\(x_2=1.5\\), \\(x_3=2.0\\)일 때 \\(\\hat y\\)를 구하시오. (소수 첫째 자리)",
+   "a": "258.6",
+   "num": 258.6,
+   "tol": 0.05,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\hat y=65.98+35.475+123.06+34.08=258.595\\approx258.6\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.10"
+    ]
+   ],
+   "topic": "c13_fit",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-117",
+   "no": "N13-117",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "A multiple regression with \\(n=22\\), \\(\\mathrm{SST}=45.76\\), \\(\\mathrm{SSE}=23.98\\). Find \\(R^2\\) (2 decimal places).",
+   "q_sub": "다중회귀에서 \\(n=22\\), \\(\\mathrm{SST}=45.76\\), \\(\\mathrm{SSE}=23.98\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
+   "a": "0.48",
+   "num": 0.48,
+   "tol": 0.005,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(R^2=1-\\mathrm{SSE}/\\mathrm{SST}=1-23.98/45.76\\approx1-0.52=0.48\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.12"
+    ]
+   ],
+   "topic": "c13_r2",
+   "tags": [
+    "연습문제"
+   ]
+  },
+  {
+   "ext_id": "N13-118",
+   "no": "N13-118",
+   "chapter": "N13",
+   "kind": "short",
+   "star": false,
+   "q": "The same model (\\(n=22\\), \\(k=4\\) input variables, \\(\\mathrm{SSE}=23.98\\)). Find \\(\\hat\\sigma^2\\) (2 decimal places).",
+   "q_sub": "같은 모형(\\(n=22\\), 입력변수 4개, \\(\\mathrm{SSE}=23.98\\))에서 \\(\\hat\\sigma^2\\)을 구하시오. (소수 둘째 자리)",
+   "a": "1.41",
+   "num": 1.41,
+   "tol": 0.005,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "s": "<p>\\(\\hat\\sigma^2=23.98/(22-4-1)=23.98/17\\approx1.41\\)이다.</p>",
+   "src": [
+    [
+     "EX13",
+     "13.1.12"
+    ]
+   ],
+   "topic": "c13_anova",
+   "tags": [
+    "연습문제"
+   ]
   }
  ]
 }
