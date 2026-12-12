@@ -108,7 +108,7 @@
 .spot-btn:active{transform:scale(1.12)}
 
 /* ── 나타나기: 메뉴는 ⋯ 단추에서 부풀어 나오고, 창 · 알림은 말랑하게 튀며 자리 잡는다 ── */
-.pm{transform-origin:calc(100% - 16px) -8px;animation:lq-menu .5s var(--lq-bounce) both}
+.pm{z-index:55;transform-origin:calc(100% - 16px) -8px;animation:lq-menu .5s var(--lq-bounce) both}   /* 아래 이동 바(50)와 아래 가장자리 띠(49)보다 위, 위쪽 바(60)보다 아래 */
 @keyframes lq-menu{from{opacity:0;transform:scale(.5)}40%{opacity:1}to{opacity:1;transform:none}}
 .dialog{transform:scale(.9);transition:transform .55s var(--lq-bounce),opacity .2s var(--ease)}
 .in .dialog{transform:none}
