@@ -1,0 +1,159 @@
+/* iOS 27 리퀴드 글라스 — 떠 있는 층(위쪽 바 · 아래 이동 바 · ⋯ 메뉴 · 창 · 시트 · 알림 · 탐조등 버튼)만 진짜 유리로 만든다.
+   app.css · glass.css · calm.css 위에 덮어쓴다(맨 뒤에 와야 한다). index.html에서 이 줄과 liquid.js 줄을 빼면 예전 유리로 돌아간다.
+   글이 놓이는 면(문제 카드 · 과목 타일)은 calm.css 그대로 둔다. 애플도 유리는 조작하는 층에만 쓴다.
+   iOS 27에서 달라진 점을 따랐다
+   - 맑게 ↔ 진하게 막대 하나로 유리 전체의 세기를 고른다 (마이페이지 막대 --lg-v 0~100): 색 농도와 흐림이 함께 바뀐다
+   - 뒤의 복잡한 글을 더 잘 흩어서 유리 위 글자가 잘 읽힌다. 글 위에 뜨는 메뉴 · 창 · 시트는 더 진하고 더 흐리게
+   - 가장자리에 어두운 테두리를 둘러 바닥과 떨어져 보이고, 정반사 빛(위 가장자리 빛)은 더 밝다
+   - 글이 바 밑으로 지나가면 화면 가장자리 띠가 고르게 흐려진다 (.lq-edge, liquid.js가 만든다)
+   - 투명도 줄이기 · 대비 높이기 설정을 따른다
+   가장자리에서 뒤가 휘는 렌즈(굴절)는 liquid.js가 Chrome 계열 + 마우스 화면에서만 SVG로 더한다 (--lq-lens). 나머지는 흐림 + 빛 테두리 */
+
+:root{
+  --lq-t:calc(var(--lg-v,0) / 100);              /* 0 = 가장 맑게, 1 = 가장 진하게 */
+  --lq-tint:255,255,255;                          /* 유리 색 */
+  --lq-a:calc(.42 + .46 * var(--lq-t));           /* 바 · 단추 유리의 색 농도 */
+  --lq-a-read:calc(.74 + .22 * var(--lq-t));      /* 글 위에 뜨는 메뉴 · 창 · 시트 */
+  --lq-blur:calc(14px + 10px * var(--lq-t));
+  --lq-blur-read:calc(30px + 10px * var(--lq-t));
+  --lq-sat:185%; --lq-bri:1.05;
+  --lq-hi:rgba(255,255,255,.95);                  /* 위 가장자리 정반사 선 */
+  --lq-lo:rgba(255,255,255,.5);                   /* 아래 가장자리 되비침 */
+  --lq-ring:rgba(255,255,255,.4);                 /* 안쪽 가는 테두리 */
+  --lq-glow:rgba(255,255,255,.55);                /* 두께감: 가장자리 안쪽이 살짝 밝다 */
+  --lq-edge:rgba(20,25,45,.16); --lq-edge-w:.5px; /* 바깥 어두운 테두리 */
+  --lq-drop:0 10px 30px rgba(30,35,70,.12),0 2px 6px rgba(30,35,70,.06);
+  --lq-spec:#fff; --lq-spec-2:rgba(255,255,255,.4);   /* 빛 테두리: 가장 밝은 곳 · 중간 */
+  --lq-light:rgba(255,255,255,.5);                /* 마우스 · 손가락이 닿은 자리의 빛 */
+  --lq-pill:var(--fill); --lq-pill-up:rgba(255,255,255,.6);   /* 위쪽 바에서 고른 칸 렌즈 · 움직이는 동안 */
+  --lq-seg-hi:rgba(255,255,255,.9);
+  --lq-spring:cubic-bezier(.32,.72,0,1);
+  --lq-bounce:cubic-bezier(.34,1.4,.64,1);
+}
+/* 감쇠 스프링: --lq-spring은 4% 넘쳤다 자리 잡고(렌즈 이동 · 창), --lq-bounce는 12% 넘쳐 말랑하게 튄다(누름 · 메뉴 · 알림) */
+@supports (transition-timing-function:linear(0,1)){:root{
+  --lq-spring:linear(0,.008 1.5%,.03 3%,.062 4.5%,.112 6.3%,.214 9.3%,.464 15.8%,.573 18.8%,.68 22%,.766 25%,.832 27.8%,.892 30.8%,.939 33.8%,.977 37%,1.004 40.3%,1.022 43.5%,1.034 47.3%,1.038 51.2%,1.035 57.8%,1.006 81.3%,1);
+  --lq-bounce:linear(0,.009 1.3%,.035 2.5%,.074 3.8%,.134 5.3%,.194 6.5%,.26 7.8%,.556 13%,.677 15.3%,.785 17.5%,.879 19.8%,.956 22%,1.017 24.3%,1.062 26.5%,1.096 29%,1.11 30.8%,1.117 32.5%,1.12 34.5%,1.115 36.8%,1.097 40.5%,1.041 49%,1.018 53.3%,.999 58%,.989 62.7%,.986 70.3%,.999 89.8%,1);
+}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --lq-tint:44,44,50; --lq-a:calc(.4 + .46 * var(--lq-t)); --lq-a-read:calc(.72 + .24 * var(--lq-t)); --lq-sat:170%; --lq-bri:1;
+  --lq-hi:rgba(255,255,255,.24); --lq-lo:rgba(255,255,255,.08); --lq-ring:rgba(255,255,255,.07); --lq-glow:rgba(255,255,255,.06);
+  --lq-edge:rgba(0,0,0,.6); --lq-drop:0 12px 32px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);
+  --lq-spec:rgba(255,255,255,.6); --lq-spec-2:rgba(255,255,255,.12); --lq-light:rgba(255,255,255,.12);
+  --lq-pill-up:rgba(255,255,255,.2); --lq-seg-hi:rgba(255,255,255,.12);
+}}
+:root[data-theme="dark"]{
+  --lq-tint:44,44,50; --lq-a:calc(.4 + .46 * var(--lq-t)); --lq-a-read:calc(.72 + .24 * var(--lq-t)); --lq-sat:170%; --lq-bri:1;
+  --lq-hi:rgba(255,255,255,.24); --lq-lo:rgba(255,255,255,.08); --lq-ring:rgba(255,255,255,.07); --lq-glow:rgba(255,255,255,.06);
+  --lq-edge:rgba(0,0,0,.6); --lq-drop:0 12px 32px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);
+  --lq-spec:rgba(255,255,255,.6); --lq-spec-2:rgba(255,255,255,.12); --lq-light:rgba(255,255,255,.12);
+  --lq-pill-up:rgba(255,255,255,.2); --lq-seg-hi:rgba(255,255,255,.12);
+}
+
+/* ── 유리 재료: 색 한 겹 + 뒤 흐림 + 가장자리 빛(위는 밝게 · 아래는 되비침 · 안쪽 두께감) + 바깥 어두운 테두리 + 그림자 ── */
+.top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.sh-card{isolation:isolate;border:0;
+  background:rgba(var(--lq-tint),var(--lq-a));
+  -webkit-backdrop-filter:blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri));
+  backdrop-filter:var(--lq-lens,) blur(calc(var(--lq-blur) * var(--lq-lens-k,1))) saturate(var(--lq-sat)) brightness(var(--lq-bri));
+  box-shadow:inset 0 1px 0 var(--lq-hi),inset 0 -1px 0 var(--lq-lo),inset 0 0 0 .5px var(--lq-ring),inset 0 0 14px -4px var(--lq-glow),
+    0 0 0 var(--lq-edge-w) var(--lq-edge),var(--lq-drop)}
+/* 글 위에 뜨는 것: 더 진하고 더 흐리게 (뒤 글자가 비쳐 겹쳐 보이지 않게) */
+.pm,.dialog,.bsheet,.sh-card{background:rgba(var(--lq-tint),var(--lq-a-read));
+  -webkit-backdrop-filter:blur(var(--lq-blur-read)) saturate(var(--lq-sat)) brightness(var(--lq-bri));
+  backdrop-filter:blur(var(--lq-blur-read)) saturate(var(--lq-sat)) brightness(var(--lq-bri))}
+/* 알림: 글자색이 반대인 짙은 유리 (다크 모드에서는 밝은 유리) */
+.toast{border-radius:var(--r);background:color-mix(in srgb,var(--ink) 70%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 .5px rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.22)}
+
+/* 빛 테두리: 위 가장자리가 가장 밝고 아래로 옅어졌다가 아래 가장자리에서 다시 살짝. 마우스 · 손가락이 있는 쪽이 더 밝다 (--mx · --my는 liquid.js).
+   .sh-card는 안이 스크롤돼서 테두리가 같이 밀려 올라가므로 빼고 그림자 빛만 쓴다 */
+.top::after,.fx-bar::after,.toast::after,.nudge::after,.spot-btn::after,.pm::after,.dialog::after,.bsheet::after{
+  content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(140px circle at var(--mx,30%) var(--my,0%),var(--lq-spec),transparent 70%),
+    linear-gradient(170deg,var(--lq-spec),var(--lq-spec-2) 18%,transparent 42% 70%,var(--lq-spec-2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* 닿은 자리의 빛: 마우스를 올리거나 누르는 동안만 유리 안쪽이 그 자리에서 밝아진다 */
+.top::before,.fx-bar::before,.nudge::before,.spot-btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
+  background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),var(--lq-light),transparent 70%)}
+@media (hover:hover){.top:hover::before,.fx-bar:hover::before,.nudge:hover::before,.spot-btn:hover::before{opacity:1}}
+.top:active::before,.fx-bar:active::before,.spot-btn:active::before{opacity:1;transition-duration:.08s}
+
+/* ── 위쪽 바: 고른 칸은 떠 있는 렌즈 한 알. 다른 칸을 고르면 들려서 맑아진 채 미끄러지고, 내려앉으며 말랑하게 튄다 (--lq-x · --lq-w는 liquid.js).
+   렌즈가 부풀 자리를 위해 칸 둘레에 4px 여백을 두고, 같은 만큼 바깥 여백을 빼서 자리는 그대로 ── */
+.nav{position:relative;isolation:isolate;padding:4px;margin:-4px}
+.nav.lq-on::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--lq-w);translate:var(--lq-x) 0;border-radius:999px;
+  background:var(--lq-pill);box-shadow:inset 0 1px 0 var(--lq-seg-hi),inset 0 0 0 .5px var(--lq-ring)}
+.nav.lq-none::before{opacity:0;scale:.6}
+.nav.lq-anim::before{transition:translate .6s var(--lq-spring),width .6s var(--lq-spring),scale .5s var(--lq-bounce),opacity .25s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.nav.lq-moving::before{scale:1.1 1.18;background:var(--lq-pill-up);box-shadow:inset 0 1px 0 var(--lq-hi),inset 0 0 0 .5px var(--lq-ring),0 0 0 .5px var(--lq-edge),0 6px 16px rgba(0,0,0,.12)}
+.nav.lq-on a[aria-current="page"],.nav.lq-on a[aria-current="page"]:hover{background:transparent}
+/* 화면 테마 단추: 누르면 유리 방울처럼 부풀었다 돌아온다 */
+.top .icon{transition:background-color .2s var(--ease),opacity .2s var(--ease),transform .5s var(--lq-bounce)}
+.top .icon:active{transform:scale(1.14);background:var(--fill)}
+
+/* ── 아래 이동 바: 떠 있는 알약. 안의 단추는 바와 중심이 같은 알약 (바 반지름 30 − 안쪽 여백 8 = 22) ── */
+.fx-bar{border-radius:30px;padding:8px}
+.fx-open .fx-bar{border-radius:26px}
+.fx-bar .fx-btn,.fx-bar button.fx-pos{border-radius:22px;transition:background-color .2s var(--ease),color .2s var(--ease),box-shadow .25s var(--ease),transform .5s var(--lq-bounce)}
+.fx-bar .fx-btn:active:not(:disabled),.fx-bar button.fx-pos:active{transform:scale(1.06);background:var(--fill)}
+/* 주요 단추(다음 문제): 색 유리 — 위는 밝고 아래로 진해지며 위 가장자리에 빛 */
+.fx-bar .fx-btn.pri,.fx-bar .fx-btn.pri:hover:not(:disabled),.fx-bar .fx-btn.pri:active:not(:disabled){
+  background:linear-gradient(180deg,color-mix(in srgb,var(--action) 80%,#fff),var(--action) 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.08),inset 0 0 0 .5px rgba(255,255,255,.2),0 4px 14px color-mix(in srgb,var(--action) 35%,transparent)}
+
+/* ── 탐조등 버튼(다크 모드): 둥근 유리. 누르면 부푼다 ── */
+.spot-btn{transition:color .4s var(--ease),box-shadow .5s var(--ease),transform .5s var(--lq-bounce)}
+.spot-btn:active{transform:scale(1.12)}
+
+/* ── 나타나기: 메뉴는 ⋯ 단추에서 부풀어 나오고, 창 · 알림은 말랑하게 튀며 자리 잡는다 ── */
+.pm{transform-origin:calc(100% - 16px) -8px;animation:lq-menu .5s var(--lq-bounce) both}
+@keyframes lq-menu{from{opacity:0;transform:scale(.5)}40%{opacity:1}to{opacity:1;transform:none}}
+.dialog{transform:scale(.9);transition:transform .55s var(--lq-bounce),opacity .2s var(--ease)}
+.in .dialog{transform:none}
+.toast{transform:translate(-50%,18px) scale(.9);transition:transform .55s var(--lq-bounce),opacity .22s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ── 아래에서 올라오는 시트: 폰에서는 화면 가장자리에서 8px 떠 있는 유리 판 (iOS처럼 네 모서리 모두 둥글게) ── */
+@media (max-width:639px){
+  .sheet-wrap{padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .bsheet{border-radius:var(--r);padding-bottom:20px;transform:translateY(calc(100% + 40px))}
+  .in .bsheet{transform:none}
+}
+@media (max-width:699px){
+  .sheet{padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .sh-card{border-radius:var(--r);padding-bottom:26px;max-height:calc(86vh - 8px)}
+}
+
+/* ── 분할 단추(탭 · 화면 테마): 홈은 살짝 파이고, 고른 칸은 볼록한 유리 렌즈. 고르는 순간 말랑하게 튄다 ── */
+.tabs,.seg{box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.tab[aria-selected="true"],.seg input:checked + span{box-shadow:inset 0 1px 0 var(--lq-seg-hi),inset 0 0 0 .5px var(--lq-ring),0 0 0 .5px var(--lq-edge),0 2px 8px rgba(0,0,0,.1);animation:lq-pop .5s var(--lq-bounce)}
+@keyframes lq-pop{from{transform:scale(.92)}}
+
+/* ── iOS 27 스크롤 가장자리: 글이 위쪽 바 밑으로 지나가면 화면 위 띠가 고르게 흐려진다. 문제 화면에서는 아래 이동 바 뒤도 ── */
+.lq-edge{position:fixed;left:0;right:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s;
+  -webkit-backdrop-filter:blur(6px) saturate(150%);backdrop-filter:blur(6px) saturate(150%)}
+.lq-edge.t{top:0;height:calc(var(--barh) + 34px);z-index:59;background:linear-gradient(color-mix(in srgb,var(--paper) 78%,transparent),transparent);
+  -webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+.lq-edge.b{bottom:0;height:calc(104px + env(safe-area-inset-bottom,0px));z-index:49;background:linear-gradient(to top,color-mix(in srgb,var(--paper) 78%,transparent),transparent);
+  -webkit-mask-image:linear-gradient(to top,#000 45%,transparent);mask-image:linear-gradient(to top,#000 45%,transparent)}
+html.lq-scrolled .lq-edge.t,html.fx-has-bar .lq-edge.b{opacity:1;visibility:visible;transition-delay:0s}
+html.spot .lq-edge{opacity:0;visibility:hidden}
+
+/* 화면 · 문제를 넘기는 동안은 굴절을 끄고 보통 유리로 (glass.css의 같은 규칙이 흐림을 3px로 낮추던 것도 되돌린다) */
+html.fx-moving :is(.top,.fx-bar,.nudge){--lq-lens:initial!important;
+  -webkit-backdrop-filter:blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri));backdrop-filter:blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri))}
+
+/* ── 접근성 · 대체 ── */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--lq-a:.95;--lq-a-read:.98}}
+@media (prefers-contrast:more){
+  :root{--lq-a:calc(.86 + .14 * var(--lq-t));--lq-a-read:.97;--lq-edge:rgba(0,0,0,.6);--lq-edge-w:1px}
+  :root[data-theme="dark"]{--lq-edge:rgba(255,255,255,.55)}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lq-edge:rgba(255,255,255,.55)}}
+@media (prefers-reduced-transparency:reduce){
+  :root{--lq-a:1;--lq-a-read:1}
+  .top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.sh-card,.lq-edge{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .toast{background:var(--ink)}
+}

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/css/insight.css"><!-- 학습 리포트 정리: 색을 줄이고 글자 위계를 키움. glass.css 뒤에 와야 한다 -->
 <link rel="stylesheet" href="/css/onboarding-showcase.css"><!-- 첫 방문 소개 화면 -->
 <link rel="stylesheet" href="/css/ascii-bg.css"><!-- 뒷배경 ASCII 결. 빼면 민무늬 배경 -->
+<link rel="stylesheet" href="/css/liquid.css"><!-- iOS 27 리퀴드 글라스: 떠 있는 바 · 메뉴 · 창 · 알림만 진짜 유리로. 맨 뒤에 와야 한다. 빼면 예전 유리 (liquid.js와 함께) -->
 <script>try{var t=JSON.parse(localStorage.getItem("mn:theme")||'"auto"');if(t!=="auto")document.documentElement.dataset.theme=t;var g=localStorage.getItem("mn:glass");if(g!=null)document.documentElement.style.setProperty("--lg-v",+JSON.parse(g))}catch(e){}</script>
 </head>
 <body>
@@ -49,5 +50,6 @@
 <script type="module" src="/js/app.js"></script>
 <script type="module" src="/js/spotlight.js"></script><!-- 로고 비추기 (glass.css와 함께) -->
 <script type="module" src="/js/logo-scene.js"></script><!-- 캡티마로고 기능: 로고·탐조등·계절 연출(지금은 단풍잎)을 글자 블록으로 (spotlight.js 뒤에 와야 한다) -->
+<script type="module" src="/js/liquid.js"></script><!-- 리퀴드 글라스의 움직임: 바 렌즈 · 스크롤 가장자리 · 빛 · 굴절 (liquid.css와 함께, spotlight.js 뒤에 와야 한다) -->
 </body>
 </html>

@@ -6,7 +6,7 @@ import { S, api, updateDevice, setEnroll, courseCounts, courseMeta, adoptDevice,
 const CAT = { answer: "정답 오류", explanation: "해설 오류", typo: "오타·표현", other: "기타" };
 const RST = { open: ["접수됨", ""], fixed: ["수정됨", "correct"], rejected: ["반려", "wrong"] };
 
-// Liquid Glass 테마(glass.css)가 켜져 있을 때만 불투명도 막대를 보인다
+// Liquid Glass 테마(glass.css)가 켜져 있을 때만 유리 효과 막대를 보인다 (iOS 27처럼 맑게 ↔ 진하게: liquid.css가 색 농도와 흐림을 함께 바꾼다)
 const glassOn = () => !!getComputedStyle(document.documentElement).getPropertyValue("--lg-k").trim();
 
 export function mountMe(view, ctx) {
@@ -26,7 +26,7 @@ export function mountMe(view, ctx) {
       <div class="kv"><span>화면</span><div class="seg sm" role="radiogroup" aria-label="화면 테마">${[["auto", "자동"], ["light", "라이트"], ["dark", "다크"]].map(([v, l]) =>
         `<label><input type="radio" name="theme" value="${v}" ${th === v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div></div>
       <div class="kv"><span>소개 화면</span><button type="button" class="btn sm" id="btnReplayOnboarding">다시 보기</button></div>
-      ${glassOn() ? `<div class="kv"><span>유리 불투명도</span><label class="glass-r">맑게<input type="range" id="glassR" min="0" max="100" step="1" value="${LS.get("glass", 0)}" aria-label="유리 불투명도">불투명</label></div>` : ""}
+      ${glassOn() ? `<div class="kv"><span>유리 효과</span><label class="glass-r">맑게<input type="range" id="glassR" min="0" max="100" step="1" value="${LS.get("glass", 0)}" aria-label="유리 효과: 맑게에서 진하게">진하게</label></div>` : ""}
     </section>`;
   }
 
