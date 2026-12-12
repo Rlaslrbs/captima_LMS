@@ -1,4 +1,4 @@
-/* iOS 27 리퀴드 글라스 — 떠 있는 층(위쪽 바 · 아래 이동 바 · ⋯ 메뉴 · 창 · 시트 · 알림 · 탐조등 버튼)만 유리로 만든다. 첫 방문 소개 화면의 위쪽 바 · 타일도.
+/* iOS 27 리퀴드 글라스 — 떠 있는 층(위쪽 바 · 아래 이동 바 · ⋯ 메뉴 · 창 · 시트 · 알림 · 탐조등 버튼)만 유리로 만든다.
    app.css · glass.css · calm.css 위에 덮어쓴다(맨 뒤에 와야 한다). index.html에서 이 줄과 liquid.js 줄을 빼면 예전 유리로 돌아간다.
    글이 놓이는 면(문제 카드 · 과목 타일)은 calm.css 그대로 둔다. 애플도 유리는 조작하는 층에만 쓴다.
    기본(마이페이지 막대 "맑게")은 바로 위에서 내려다본 맑은 유리판이다
@@ -11,18 +11,12 @@
 
 :root{
   --lq-t:calc(var(--lg-v,0) / 100);              /* 0 = 가장 맑게(맑은 유리판), 1 = 가장 진하게 */
-  --lq-blur:calc(24px * var(--lq-t));             /* 바 · 단추: 맑게에서는 흐림도 없다 */
-  --lq-sat:calc(100% + 85% * var(--lq-t));
-  --lq-blur-read:calc(22px + 12px * var(--lq-t));
-  --lq-spring:cubic-bezier(.32,.72,0,1);
-  --lq-bounce:cubic-bezier(.34,1.4,.64,1);
-}
-/* 밝은 유리의 색 · 빛. 첫 방문 소개 화면은 다크 모드여도 흰 바탕이라 늘 이 값을 쓴다 */
-:root,.onb-showcase{
   --lq-tint:255,255,255;                          /* 유리 색 */
   --lq-a:calc(.88 * var(--lq-t));                 /* 바 · 단추: 맑게에서는 색이 전혀 없다 */
-  --lq-bri:calc(1 + .05 * var(--lq-t));
+  --lq-blur:calc(24px * var(--lq-t));             /* 바 · 단추: 맑게에서는 흐림도 없다 */
+  --lq-sat:calc(100% + 85% * var(--lq-t)); --lq-bri:calc(1 + .05 * var(--lq-t));
   --lq-a-read:calc(.32 + .62 * var(--lq-t));      /* 글 위에 뜨는 메뉴 · 창 · 시트: 맑게에서도 뒤 글자가 얼룩으로 비치지 않을 만큼만 */
+  --lq-blur-read:calc(22px + 12px * var(--lq-t));
   --lq-hi:rgba(255,255,255,.9);                   /* 위 가장자리 정반사 선 */
   --lq-lo:rgba(255,255,255,.45);                  /* 아래 가장자리 되비침 */
   --lq-ring:rgba(255,255,255,.35);                /* 가장자리 가는 테두리 */
@@ -34,6 +28,8 @@
   --lq-halo:0 0 2px var(--paper),0 0 8px var(--paper);   /* 맑은 유리 위 글자 둘레 번짐 */
   --lq-pill:var(--fill); --lq-pill-up:rgba(255,255,255,.6);   /* 위쪽 바에서 고른 칸 렌즈 · 움직이는 동안 */
   --lq-seg-hi:rgba(255,255,255,.9);
+  --lq-spring:cubic-bezier(.32,.72,0,1);
+  --lq-bounce:cubic-bezier(.34,1.4,.64,1);
 }
 /* 감쇠 스프링: --lq-spring은 4% 넘쳤다 자리 잡고(렌즈 이동 · 창), --lq-bounce는 12% 넘쳐 말랑하게 튄다(누름 · 메뉴 · 알림) */
 @supports (transition-timing-function:linear(0,1)){:root{
@@ -56,14 +52,14 @@
 }
 
 /* ── 유리 재료: (막대만큼의) 색 한 겹 + 뒤 흐림 + 가장자리 두께(위 빛 · 아래 되비침 · 안쪽 밝음 · 아래 그늘) + 바깥 어두운 테두리 + 옅은 그림자 ── */
-.top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.sh-card,.onb-header,.onb-tile,.onb-nav-dot::before{isolation:isolate;border:0;
+.top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.sh-card{isolation:isolate;border:0;
   background:rgba(var(--lq-tint),var(--lq-a));
   -webkit-backdrop-filter:blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri));
   backdrop-filter:var(--lq-lens,) blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri));
   box-shadow:inset 0 1px 0 var(--lq-hi),inset 0 -1px 0 var(--lq-lo),inset 0 0 0 1px var(--lq-ring),inset 0 0 12px -2px var(--lq-glow),inset 0 -3px 5px -3px var(--lq-shade),
     0 0 0 var(--lq-edge-w) var(--lq-edge),var(--lq-drop)}
-/* 글 위에 뜨는 것: 살짝 흐리게 (뒤 글자가 비쳐 겹쳐 보이지 않게). 소개 화면의 타일 · 목차 이름표도 */
-.pm,.dialog,.bsheet,.sh-card,.nudge,.onb-tile,.onb-nav-dot::before{background:rgba(var(--lq-tint),var(--lq-a-read));
+/* 글 위에 뜨는 것: 살짝 흐리게 (뒤 글자가 비쳐 겹쳐 보이지 않게) */
+.pm,.dialog,.bsheet,.sh-card,.nudge{background:rgba(var(--lq-tint),var(--lq-a-read));
   -webkit-backdrop-filter:blur(var(--lq-blur-read)) saturate(170%);backdrop-filter:blur(var(--lq-blur-read)) saturate(170%)}
 /* 알림: 글자색이 반대인 짙은 유리 (다크 모드에서는 밝은 유리) */
 .toast{border-radius:var(--r);background:color-mix(in srgb,var(--ink) 58%,transparent);
@@ -72,14 +68,14 @@
 
 /* 빛 테두리: 위 가장자리가 가장 밝고 아래로 옅어졌다가 아래 가장자리에서 다시 살짝. 마우스 · 손가락이 있는 쪽이 더 밝다 (--mx · --my는 liquid.js).
    .sh-card는 안이 스크롤돼서 테두리가 같이 밀려 올라가므로 빼고 그림자 빛만 쓴다 */
-.top::after,.fx-bar::after,.toast::after,.nudge::after,.spot-btn::after,.pm::after,.dialog::after,.bsheet::after,.onb-header::after,.onb-tile::after{
+.top::after,.fx-bar::after,.toast::after,.nudge::after,.spot-btn::after,.pm::after,.dialog::after,.bsheet::after{
   content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1px;pointer-events:none;
   background:radial-gradient(140px circle at var(--mx,30%) var(--my,0%),var(--lq-spec),transparent 70%),
     linear-gradient(170deg,var(--lq-spec),var(--lq-spec-2) 18%,transparent 42% 70%,var(--lq-spec-2));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 
 /* 맑은 유리 위 글자 · 아이콘: 뒤가 그대로 비치므로 둘레에 바탕색 번짐을 둘러 읽히게 */
-.top .brand,.top .nav a,.fx-bar .fx-pos,.fx-bar .fx-btn:not(.pri),.fx-bar .fx-mode,.onb-header .onb-logo-text,.onb-header .onb-skip-btn{text-shadow:var(--lq-halo)}
+.top .brand,.top .nav a,.fx-bar .fx-pos,.fx-bar .fx-btn:not(.pri),.fx-bar .fx-mode{text-shadow:var(--lq-halo)}
 .top .icon svg,.spot-btn svg{filter:drop-shadow(0 0 3px var(--paper))}
 
 /* ── 위쪽 바: 고른 칸은 떠 있는 렌즈 한 알. 다른 칸을 고르면 들려서 맑아진 채 미끄러지고, 내려앉으며 말랑하게 튄다 (--lq-x · --lq-w는 liquid.js).
@@ -128,9 +124,6 @@
   .sh-card{border-radius:var(--r);padding-bottom:26px;max-height:calc(86vh - 8px)}
 }
 
-/* ── 첫 방문 소개 화면(onboarding-showcase.css, 흰 바탕): 위쪽 바는 앱 위쪽 바와 같은 맑은 유리판(굴절 렌즈는 liquid.js), 타일은 살짝 흐린 유리 ── */
-.onb-tile{position:relative}
-
 /* ── 분할 단추(탭 · 화면 테마): 홈은 살짝 파이고, 고른 칸은 볼록한 유리 렌즈. 고르는 순간 말랑하게 튄다 ── */
 .tabs,.seg{box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
 .tab[aria-selected="true"],.seg input:checked + span{box-shadow:inset 0 1px 0 var(--lq-seg-hi),inset 0 0 0 .5px var(--lq-ring),0 0 0 .5px var(--lq-edge),0 2px 8px rgba(0,0,0,.1);animation:lq-pop .5s var(--lq-bounce)}
@@ -153,14 +146,14 @@ html.fx-moving :is(.top,.fx-bar){
 html.fx-moving .nudge{-webkit-backdrop-filter:blur(var(--lq-blur-read)) saturate(170%);backdrop-filter:blur(var(--lq-blur-read)) saturate(170%)}
 
 /* ── 접근성 · 대체 ── */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root,.onb-showcase{--lq-a-read:.97}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--lq-a-read:.97}}
 @media (prefers-contrast:more){
-  :root,.onb-showcase{--lq-a:calc(.86 + .14 * var(--lq-t));--lq-a-read:.97;--lq-edge:rgba(0,0,0,.6);--lq-edge-w:1px}
+  :root{--lq-a:calc(.86 + .14 * var(--lq-t));--lq-a-read:.97;--lq-edge:rgba(0,0,0,.6);--lq-edge-w:1px}
   :root[data-theme="dark"]{--lq-edge:rgba(255,255,255,.55)}
 }
 @media (prefers-contrast:more) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lq-edge:rgba(255,255,255,.55)}}
 @media (prefers-reduced-transparency:reduce){
-  :root,.onb-showcase{--lq-a:1;--lq-a-read:1;--lq-halo:none}
-  .top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.sh-card,.lq-edge,.onb-header,.onb-tile,.onb-nav-dot::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+  :root{--lq-a:1;--lq-a-read:1;--lq-halo:none}
+  .top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.sh-card,.lq-edge{-webkit-backdrop-filter:none;backdrop-filter:none}
   .toast{background:var(--ink)}
 }
