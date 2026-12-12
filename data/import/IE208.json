@@ -28,7 +28,8 @@
    "C13": "Ch13 PPT (응용통계학_08_Multiple LInear Regression and Nonlinear Regression (Chapters 13).pdf)",
    "EX11": "교재 11장 연습문제 (11.pdf)",
    "EX12": "교재 12장 연습문제 (12.pdf)",
-   "EX13": "교재 13장 연습문제 (13.pdf)"
+   "EX13": "교재 13장 연습문제 (13.pdf)",
+   "XL13": "Ch13 강의 예시 엑셀 (IE208_AppliedStatistics_Chap13 Examples.xlsx)"
   },
   "topics": {
    "c10_prop1": {
@@ -14256,6 +14257,435 @@
      "surface",
      "다른 자료로 같은 질문"
     ]
+   }
+  },
+  {
+   "ext_id": "N13-301",
+   "no": "N13-301",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>How is \\(\\hat\\beta_1\\) interpreted?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>\\(\\hat\\beta_1\\)의 해석으로 옳은 것은?</p>",
+   "opts": [
+    "One more unit of production raises usage by 0.349 regardless of whether CDD changes",
+    "Holding CDD fixed, one more unit of production raises expected usage by about 0.349",
+    "Production explains 34.9% of the variation in usage",
+    "Usage rises by 0.349 when production and CDD each increase by one unit",
+    "Holding production fixed, one more CDD raises expected usage by about 0.349"
+   ],
+   "ans": 1,
+   "why": [
+    "다른 변수를 고정한다는 조건을 빠뜨림",
+    "",
+    "기울기를 결정계수처럼 읽음",
+    "두 변수의 효과를 합친 것으로 착각",
+    "\\(\\beta_1\\)과 \\(\\beta_2\\)의 역할을 바꿈"
+   ],
+   "s": "<p>다중회귀의 계수는 다른 설명변수를 고정했을 때의 효과다. \\(x_2\\)를 고정하면 \\(x_1\\)이 1 늘 때 \\(E(y)\\)는 약 0.349 늘어난다.</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_model",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_model.coef",
+    "depth": 1
+   }
+  },
+  {
+   "ext_id": "N13-302",
+   "no": "N13-302",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>Predict usage for a month with production 5 and CDD 100.</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>생산량 5, CDD 100인 달의 전력 사용량 예측값은?</p>",
+   "opts": [
+    "2.74",
+    "2.75",
+    "1.87",
+    "2.86",
+    "35.93"
+   ],
+   "ans": 3,
+   "why": [
+    "\\(x_2\\) 항을 빠뜨림",
+    "CDD를 10으로 잘못 넣음",
+    "절편을 빠뜨림",
+    "",
+    "\\(x_1\\), \\(x_2\\) 값을 바꿔 넣음"
+   ],
+   "s": "<p>\\(\\hat y=0.9924+0.3494(5)+0.001187(100)\\approx 2.86\\)</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_fit",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_fit.ls",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-303",
+   "no": "N13-303",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>What is the residual for August (round to 2 decimals)?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>8월의 잔차는? (소수 둘째 자리)</p>",
+   "opts": [
+    "0.04",
+    "-0.04",
+    "3.42",
+    "0.43",
+    "0.00"
+   ],
+   "ans": 0,
+   "why": [
+    "",
+    "잔차를 \\(\\hat y-y\\)로 계산",
+    "잔차 대신 적합값을 답함",
+    "\\(x_2\\) 항을 빼고 적합값을 계산",
+    "최소제곱이면 모든 잔차가 0이라고 착각"
+   ],
+   "s": "<p>\\(\\hat y_8=0.9924+0.3494(5.83)+0.001187(330)\\approx3.421\\), \\(e_8=3.46-3.421\\approx0.04\\)</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_fit",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_fit.resid",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-304",
+   "no": "N13-304",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><p>SSE = 0.1142. What are the error degrees of freedom and \\(\\hat\\sigma^2\\)?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><p>SSE = 0.1142이다. 오차 자유도와 \\(\\hat\\sigma^2\\)는?</p>",
+   "opts": [
+    "df = 11, \\(\\hat\\sigma^2\\approx0.0104\\)",
+    "df = 10, \\(\\hat\\sigma^2\\approx0.0114\\)",
+    "df = 9, \\(\\hat\\sigma^2\\approx0.0127\\)",
+    "df = 12, \\(\\hat\\sigma^2\\approx0.0095\\)",
+    "df = 9, \\(\\hat\\sigma^2\\approx0.1126\\)"
+   ],
+   "ans": 2,
+   "why": [
+    "\\(n-1\\)로 나눔",
+    "단순회귀의 \\(n-2\\)를 씀",
+    "",
+    "\\(n\\)으로 나눔",
+    "\\(\\hat\\sigma\\)와 \\(\\hat\\sigma^2\\)를 혼동"
+   ],
+   "s": "<p>오차 자유도 \\(n-k-1=12-2-1=9\\), \\(\\hat\\sigma^2=SSE/9\\approx0.0127\\)</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_fit",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_fit.s2",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-305",
+   "no": "N13-305",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\ne0\\) at \\(\\alpha=0.05\\). Use \\(t_{0.025,9}=2.262\\).</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>\\(\\alpha=0.05\\)에서 \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\ne0\\)를 검정하라. \\(t_{0.025,9}=2.262\\).</p>",
+   "opts": [
+    "t ≈ 5.43 > 2.262, do not reject \\(H_0\\)",
+    "t ≈ 0.18 < 2.262, do not reject \\(H_0\\)",
+    "t ≈ 0.35 < 2.262, do not reject \\(H_0\\)",
+    "t ≈ 29.51 > 2.262, reject \\(H_0\\)",
+    "t ≈ 5.43 > 2.262, reject \\(H_0\\)"
+   ],
+   "ans": 4,
+   "why": [
+    "기각역 방향을 거꾸로 판단",
+    "표준오차를 계수로 나눔",
+    "표준오차로 나누지 않음",
+    "t를 제곱해 F처럼 씀",
+    ""
+   ],
+   "s": "<p>\\(t=\\hat\\beta_1/s.e.(\\hat\\beta_1)=0.3494/0.0643\\approx5.43\\). \\(|t|>2.262\\)이므로 \\(H_0\\)를 기각한다.</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_ttest",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_ttest.stat",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-306",
+   "no": "N13-306",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>For \\(\\beta_2\\) (CDD), \\(t\\approx3.82\\) with \\(t_{0.025,9}=2.262\\). What is the correct conclusion?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>\\(\\beta_2\\)(CDD)의 \\(t\\approx3.82\\), \\(t_{0.025,9}=2.262\\)이다. 옳은 결론은?</p>",
+   "opts": [
+    "CDD is not useful because its coefficient is close to 0",
+    "CDD is useful given production is in the model",
+    "CDD alone explains most of the variation in usage",
+    "Production should be removed because CDD is significant",
+    "CDD is significant only if production is removed first"
+   ],
+   "ans": 1,
+   "why": [
+    "계수 크기와 유의성을 혼동(단위 차이)",
+    "",
+    "유의성을 설명력 크기로 착각",
+    "한 변수의 유의성이 다른 변수 제거를 뜻한다고 착각",
+    "개별 t검정이 다른 변수가 모형에 있을 때의 검정임을 놓침"
+   ],
+   "s": "<p>\\(|t|=3.82>2.262\\)이므로, 생산량이 모형에 있을 때 CDD는 추가로 유용하다. 계수가 작아 보이는 것은 CDD의 단위가 크기 때문이다.</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_ttest",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_ttest.meaning",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-307",
+   "no": "N13-307",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th>Source</th><th>df</th><th>SS</th></tr><tr><td>Regression</td><td>2</td><td>1.3973</td></tr><tr><td>Residual</td><td>9</td><td>0.1142</td></tr><tr><td>Total</td><td>11</td><td>1.5115</td></tr></table><p>Compute the overall F statistic and decide at \\(\\alpha=0.05\\) (\\(F_{0.05,2,9}=4.26\\)).</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th>Source</th><th>df</th><th>SS</th></tr><tr><td>Regression</td><td>2</td><td>1.3973</td></tr><tr><td>Residual</td><td>9</td><td>0.1142</td></tr><tr><td>Total</td><td>11</td><td>1.5115</td></tr></table><p>전체 F 통계량을 구하고 \\(\\alpha=0.05\\)에서 판단하라 (\\(F_{0.05,2,9}=4.26\\)).</p>",
+   "opts": [
+    "F ≈ 12.2, at least one \\(\\beta_j\\ne0\\)",
+    "F ≈ 55.1, all \\(\\beta_j\\ne0\\)",
+    "F ≈ 5.1, at least one \\(\\beta_j\\ne0\\)",
+    "F ≈ 55.1, at least one \\(\\beta_j\\ne0\\)",
+    "F ≈ 55.1, do not reject \\(H_0\\)"
+   ],
+   "ans": 3,
+   "why": [
+    "SS를 자유도로 나누지 않음",
+    "기각이 모든 계수가 0이 아님을 뜻한다고 착각",
+    "분모에 SST/11을 씀",
+    "",
+    "기각역 방향을 거꾸로 판단"
+   ],
+   "s": "<p>\\(MSR=1.3973/2=0.6987\\), \\(MSE=0.1142/9=0.0127\\), \\(F\\approx55.1>4.26\\). 적어도 하나의 \\(\\beta_j\\)가 0이 아니다.</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_anova",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_anova.f",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-308",
+   "no": "N13-308",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th>Source</th><th>df</th><th>SS</th></tr><tr><td>Regression</td><td>2</td><td>1.3973</td></tr><tr><td>Residual</td><td>9</td><td>0.1142</td></tr><tr><td>Total</td><td>11</td><td>1.5115</td></tr></table><p>What are \\(R^2\\) and adjusted \\(R^2\\)?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th>Source</th><th>df</th><th>SS</th></tr><tr><td>Regression</td><td>2</td><td>1.3973</td></tr><tr><td>Residual</td><td>9</td><td>0.1142</td></tr><tr><td>Total</td><td>11</td><td>1.5115</td></tr></table><p>\\(R^2\\)와 수정 \\(R^2\\)는?</p>",
+   "opts": [
+    "0.924, 0.908",
+    "0.908, 0.924",
+    "0.924, 0.917",
+    "0.076, 0.908",
+    "12.238, 0.908"
+   ],
+   "ans": 0,
+   "why": [
+    "",
+    "두 값을 바꿈(수정 \\(R^2\\)는 더 작음)",
+    "단순회귀 자유도(n-2)로 보정",
+    "\\(SSE/SST\\)를 \\(R^2\\)로 씀",
+    "분모를 SSE로 씀"
+   ],
+   "s": "<p>\\(R^2=SSR/SST=0.924\\), 수정 \\(R^2=1-\\dfrac{SSE/9}{SST/11}=0.908\\)</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_r2",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_r2.r2",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-309",
+   "no": "N13-309",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><p>With design matrix \\(X=[\\mathbf 1, x_1, x_2]\\), what are the (1,1) and (1,2) entries of \\(X^\\top X\\)?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><p>설계행렬 \\(X=[\\mathbf 1, x_1, x_2]\\)일 때 \\(X^\\top X\\)의 (1,1), (1,2) 원소는?</p>",
+   "opts": [
+    "1 and 12",
+    "12 and 291.231",
+    "12 and 58.62",
+    "58.62 and 1484",
+    "12 and 34.15"
+   ],
+   "ans": 2,
+   "why": [
+    "1과 n을 혼동",
+    "\\(\\sum x_1^2\\)를 (1,2) 원소로 착각",
+    "",
+    "첫 행을 \\(x_1\\)에서 시작함",
+    "\\(X^\\top y\\)의 원소와 혼동"
+   ],
+   "s": "<p>\\(X^\\top X\\)의 (1,1)은 \\(n=12\\), (1,2)는 \\(\\sum x_{1i}=58.62\\)이다.</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_matrix",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_matrix.form",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-310",
+   "no": "N13-310",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><p>\\(\\hat\\sigma\\approx0.1126\\) and the diagonal entry of \\((X^\\top X)^{-1}\\) for \\(\\beta_1\\) is \\(c_{11}\\approx0.3261\\). What is \\(s.e.(\\hat\\beta_1)\\)?</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><p>\\(\\hat\\sigma\\approx0.1126\\), \\((X^\\top X)^{-1}\\)의 \\(\\beta_1\\) 대각원소는 \\(c_{11}\\approx0.3261\\)이다. \\(s.e.(\\hat\\beta_1)\\)는?</p>",
+   "opts": [
+    "0.0367",
+    "0.0041",
+    "0.1973",
+    "0.2942",
+    "0.0643"
+   ],
+   "ans": 4,
+   "why": [
+    "제곱근을 씌우지 않음",
+    "\\(\\hat\\sigma^2 c_{11}\\)(분산)을 답함",
+    "\\(c_{11}\\)로 나눔",
+    "절편의 대각원소 \\(c_{00}\\)을 씀",
+    ""
+   ],
+   "s": "<p>\\(s.e.(\\hat\\beta_1)=\\hat\\sigma\\sqrt{c_{11}}=0.1126\\times\\sqrt{0.3261}\\approx0.0643\\)</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_matrix",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_matrix.se",
+    "depth": 2
+   }
+  },
+  {
+   "ext_id": "N13-311",
+   "no": "N13-311",
+   "chapter": "N13",
+   "kind": "mc",
+   "star": false,
+   "q": "<p>A plant models monthly electricity usage \\(y\\) with production \\(x_1\\) and cooling degree days \\(x_2\\): \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>Month</th><th>Usage \\(y\\)</th><th>Production \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>Find a 95% confidence interval for \\(\\beta_1\\) (\\(t_{0.025,9}=2.262\\)).</p>",
+   "q_sub": "<p>한 공장이 월별 전력 사용량 \\(y\\)를 생산량 \\(x_1\\)과 냉방도일(CDD) \\(x_2\\)로 설명한다: \\(y=\\beta_0+\\beta_1x_1+\\beta_2x_2+\\varepsilon\\) (n = 12).</p><table><tr><th>월</th><th>전력 사용량 \\(y\\)</th><th>생산량 \\(x_1\\)</th><th>CDD \\(x_2\\)</th></tr><tr><td>Jan</td><td>2.48</td><td>4.51</td><td>0</td></tr><tr><td>Feb</td><td>2.26</td><td>3.58</td><td>0</td></tr><tr><td>Mar</td><td>2.47</td><td>4.31</td><td>13</td></tr><tr><td>Apr</td><td>2.77</td><td>5.06</td><td>56</td></tr><tr><td>May</td><td>2.99</td><td>5.64</td><td>117</td></tr><tr><td>Jun</td><td>3.05</td><td>4.99</td><td>306</td></tr><tr><td>Jul</td><td>3.18</td><td>5.29</td><td>358</td></tr><tr><td>Aug</td><td>3.46</td><td>5.83</td><td>330</td></tr><tr><td>Sep</td><td>3.03</td><td>4.7</td><td>187</td></tr><tr><td>Oct</td><td>3.26</td><td>5.61</td><td>94</td></tr><tr><td>Nov</td><td>2.67</td><td>4.9</td><td>23</td></tr><tr><td>Dec</td><td>2.53</td><td>4.2</td><td>0</td></tr></table><table><tr><th></th><th>Coefficient</th><th>Std. error</th></tr><tr><td>Intercept</td><td>0.9924</td><td>0.2942</td></tr><tr><td>\\(x_1\\)</td><td>0.3494</td><td>0.0643</td></tr><tr><td>\\(x_2\\)</td><td>0.001187</td><td>0.000311</td></tr></table><p>\\(\\beta_1\\)의 95% 신뢰구간은? (\\(t_{0.025,9}=2.262\\))</p>",
+   "opts": [
+    "(0.223, 0.475)",
+    "(0.204, 0.495)",
+    "(0.265, 0.433)",
+    "(0.208, 0.491)",
+    "(0.231, 0.467)"
+   ],
+   "ans": 1,
+   "why": [
+    "t 대신 z=1.96을 씀",
+    "",
+    "표준오차를 \\(\\sqrt{k+1}\\)로 또 나눔",
+    "자유도를 n-1=11로 씀",
+    "단측 임계값 \\(t_{0.05,9}\\)를 씀"
+   ],
+   "s": "<p>\\(0.3494\\pm2.262\\times0.0643=(0.204, 0.495)\\)</p>",
+   "src": [
+    [
+     "XL13",
+     "전력 사용량 예제"
+    ]
+   ],
+   "topic": "c13_ttest",
+   "tags": [
+    "강의 예시"
+   ],
+   "dx": {
+    "facet": "c13_ttest.stat",
+    "depth": 2
    }
   }
  ]
