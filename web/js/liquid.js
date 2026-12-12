@@ -2,7 +2,7 @@
    - 위쪽 바: 고른 칸 렌즈를 칸 사이로 미끄러뜨린다 (--lq-x · --lq-w)
    - 스크롤 가장자리: 글이 바 밑으로 지나가면 html.lq-scrolled → 화면 위 띠가 흐려진다
    - 빛: 마우스 · 손가락이 닿은 자리(--mx · --my)에서 유리 테두리가 더 밝게 빛난다
-   - 굴절: Chrome 계열 + 마우스 화면에서만, 유리 크기에 맞춘 렌즈 지도(SVG)로 가장자리에서 뒤가 휘게 한다 (--lq-lens) */
+   - 굴절: Chrome 계열에서, 유리 크기에 맞춘 렌즈 지도(SVG)로 빛이 들어가는 가장자리 띠에서만 뒤가 휘게 한다 (--lq-lens). 가운데는 그대로 비친다 */
 const root = document.documentElement;
 const GLASS = ".top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet";
 
@@ -52,24 +52,27 @@ const track = e => {
 };
 document.addEventListener("pointermove", track, { passive: true });
 document.addEventListener("pointerdown", track, { passive: true });
-document.addEventListener("touchstart", () => { }, { passive: true });   // iOS Safari가 누르는 동안(:active) 빛을 켜게
+document.addEventListener("touchstart", () => { }, { passive: true });   // iOS Safari가 누르는 동안(:active) 단추를 부풀리게
 
-/* ---- 굴절 렌즈: backdrop-filter에 SVG 필터를 거는 것은 Chrome 계열만 된다. 뒤가 움직일 때마다 다시 계산해서, 손가락 화면에서는 끈다 ---- */
+/* ---- 굴절 렌즈: backdrop-filter에 SVG 필터를 거는 것은 Chrome 계열만 된다.
+   뒤가 움직일 때마다 다시 계산하지만 바 두세 개의 가장자리 띠뿐이라 가벼워서 폰에서도 켠다 (화면을 넘기는 동안은 liquid.css가 끈다) ---- */
 const chromium = !!navigator.userAgentData?.brands?.some(b => b.brand === "Chromium");
 if (chromium) {
   const NS = "http://www.w3.org/2000/svg";
-  const fine = matchMedia("(hover:hover) and (pointer:fine)"), clear = matchMedia("(prefers-reduced-transparency: reduce)");
+  const clear = matchMedia("(prefers-reduced-transparency: reduce)");
   const defs = document.createElementNS(NS, "svg");
   defs.setAttribute("class", "lg-defs"); defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.setAttribute("aria-hidden", "true");
   document.body.append(defs);
   const lenses = new Map();   // 유리 → { id, f(필터), img(렌즈 지도), map(지도 → 휘는 정도), key(크기) }
   let n = 0;
 
-  // 렌즈 지도: 둥근 사각형의 가장자리 띠(b)에서 안쪽을 끌어와 보여 준다(가장자리로 갈수록 세게). 빨강 = 가로, 초록 = 세로로 얼마나 끌어올지
+  // 렌즈 지도: 위에서 내려다본 유리판. 가운데(평평한 곳)는 그대로 두고, 둥근 가장자리 띠(b)에서만 안쪽을 끌어와 보여 준다
+  // (빛이 비스듬한 가장자리로 들어가며 안쪽으로 꺾이니까, 가장자리로 갈수록 세게). 빨강 = 가로, 초록 = 세로로 얼마나 끌어올지
+  const bevel = r => Math.max(6, Math.min(r, 12));
   const lensMap = (w, h, r) => {
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const g = c.getContext("2d"), im = g.createImageData(w, h), D = im.data;
-    const b = Math.max(6, Math.min(r, 22)), hw = w / 2, hh = h / 2;
+    const b = bevel(r), hw = w / 2, hh = h / 2;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const qx0 = x + .5 - hw, qy0 = y + .5 - hh;
       const qx = Math.abs(qx0) - (hw - r), qy = Math.abs(qy0) - (hh - r);
@@ -91,14 +94,14 @@ if (chromium) {
   const update = el => {
     const L = lenses.get(el); if (!L) return;
     const w = el.offsetWidth, h = el.offsetHeight;
-    if (!fine.matches || clear.matches || !w || !h) { el.style.removeProperty("--lq-lens"); el.style.removeProperty("--lq-lens-k"); return; }
+    if (clear.matches || !w || !h) { el.style.removeProperty("--lq-lens"); return; }
     const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2), key = `${w}x${h}r${r}`;
     if (L.key !== key) {
       L.key = key;
       L.img.setAttribute("href", lensMap(w, h, r)); L.img.setAttribute("width", w); L.img.setAttribute("height", h);
-      L.map.setAttribute("scale", Math.round(Math.min(h, 60) * .55));
+      L.map.setAttribute("scale", Math.round(bevel(r) * 1.5));   // 가장 바깥 줄이 띠 폭의 3/4만큼 안쪽을 비춘다
     }
-    el.style.setProperty("--lq-lens", `url(#${L.id})`); el.style.setProperty("--lq-lens-k", ".6");   // 굴절이 보이게 흐림은 조금 덜
+    el.style.setProperty("--lq-lens", `url(#${L.id})`);
   };
   const ro = new ResizeObserver(es => es.forEach(e => update(e.target)));
   const watch = el => {
@@ -119,6 +122,5 @@ if (chromium) {
     m.addedNodes.forEach(el => el.nodeType === 1 && el.matches(".fx-bar,.spot-btn") && watch(el));
     m.removedNodes.forEach(el => el.nodeType === 1 && unwatch(el));
   })).observe(document.body, { childList: true });
-  const all = () => lenses.forEach((L, el) => update(el));
-  fine.addEventListener("change", all); clear.addEventListener("change", all);
+  clear.addEventListener("change", () => lenses.forEach((L, el) => update(el)));
 }
