@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/css/onboarding-showcase.css"><!-- 첫 방문 소개 화면 -->
 <link rel="stylesheet" href="/css/ascii-bg.css"><!-- 뒷배경 ASCII 결. 빼면 민무늬 배경 -->
 <link rel="stylesheet" href="/css/liquid.css"><!-- iOS 27 리퀴드 글라스: 떠 있는 바 · 메뉴 · 창 · 알림만 진짜 유리로. 맨 뒤에 와야 한다. 빼면 예전 유리 (liquid.js와 함께) -->
-<script>try{var t=JSON.parse(localStorage.getItem("mn:theme")||'"auto"');if(t!=="auto")document.documentElement.dataset.theme=t;var g=localStorage.getItem("mn:glass");if(g!=null)document.documentElement.style.setProperty("--lg-v",+JSON.parse(g))}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem("mn:theme")||'"auto"');if(t!=="auto")document.documentElement.dataset.theme=t;var g=localStorage.getItem("mn:glass2");if(g!=null)document.documentElement.style.setProperty("--lg-v",+JSON.parse(g));localStorage.removeItem("mn:glass")}catch(e){}</script><!-- 유리 효과(마이페이지 막대): 기본 가장 맑게. 예전 키 mn:glass는 뜻이 달라 지운다 -->
 </head>
 <body>
 <!-- 유리 굴절: 뒤 배경을 휘게 하고, 빨강·초록·파랑을 조금씩 다르게 휘어 가장자리에 무지개 번짐(분산)을 낸다 (Chrome 계열만 backdrop-filter:url()을 지원, 나머지는 보통 유리) -->

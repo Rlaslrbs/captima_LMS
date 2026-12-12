@@ -10,10 +10,10 @@ import { loadBackupFile } from "./backup.js";
 import { mountScene } from "./logo-scene-core.js";   // 탐조등 화면과 같은 CAPTIMA 로고 글자 (로고만, 만질 수 있게)
 
 // ─────────────────────────────────────────────────────────────
-// 1. 배경 글자 격자 (움직이지 않는다. 화면 크기가 바뀔 때만 다시 그린다)
+// 1. 배경 글자 격자 (움직이지 않는다. 화면 크기가 바뀔 때만 다시 그린다). 흰 바탕에 아주 옅은 회색 글자
 // ─────────────────────────────────────────────────────────────
-const BG = "#000";
-const BASE_TEXT = "rgba(150, 150, 160, 0.17)";
+const BG = "#fff";
+const BASE_TEXT = "rgba(60, 60, 67, 0.09)";
 const SCRAMBLE_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+-=[]{}|;:,.<>?/~`λπ∑∫√∞≠≤≥";
 const TOKENS = [
   "det A", "rank", "H0", "p-value", "t(n-1)", "SWOT", "MIS", "TPS", "EOQ", "SS", "σ²", "μ", "n-1",
@@ -392,8 +392,8 @@ export function showOnboardingShowcase() {
 
     // ───────── 배경 격자 (움직이지 않는다) ─────────
     const grid = new GlyphGrid($("#onbCanvas"));
-    // CAPTIMA 로고만 글자로, 원래 로고 색으로 (빛기둥·낙엽 없음). 휘저으면 흩어졌다 돌아오고, 누르면 터진다. 소개 글이 읽히게 조금 어둡게
-    const logo = mountScene(wrap, { before: wrap.querySelector(".onb-header"), logo: true, color: "image", dim: .6, burst: true, auto: true });
+    // CAPTIMA 로고만 흰 바탕 위 검은 글자로 (빛기둥·낙엽 없음). 휘저으면 흩어졌다 돌아오고, 누르면 터진다. 소개 글이 읽히게 조금 옅게
+    const logo = mountScene(wrap, { before: wrap.querySelector(".onb-header"), logo: true, color: "ink", dim: .7, burst: true, auto: true });
 
     // ───────── 스크롤: 목차 점 + 떠오르며 나타나기 ─────────
     const sections = wrap.querySelectorAll(".onb-section");
