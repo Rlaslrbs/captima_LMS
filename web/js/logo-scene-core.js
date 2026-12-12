@@ -396,7 +396,7 @@ function pick() {
 /** host 안에 글자 장면 캔버스를 붙이고 { start, stop, destroy }를 돌려준다.
  *  opts: before(이 요소 앞에 붙인다), burst(누르면 바람), ready(로고 그림을 읽었을 때 부른다),
  *        logo(로고 글자만: 빛기둥·별·계절 연출 없음, 만지기는 된다. 움직이는 글자가 없으면 다시 그리지 않는다),
- *        color("image"면 금색 대신 로고 그림의 원래 색), dim(로고 밝기 0~1), auto(그림을 읽자마자 시작),
+ *        color("image"면 금색 대신 로고 그림의 원래 색, "ink"면 흰 바탕에 쓰는 검은 글자), dim(로고 진하기 0~1), auto(그림을 읽자마자 시작),
  *        onScene(오늘 장면을 고른 뒤 부른다: 안내 문구 바꾸기 등) */
 export function mountScene(host, opts = {}) {
   loadWords();
@@ -443,7 +443,9 @@ export function mountScene(host, opts = {}) {
       const k = val(i) / top;
       if (k < .1) continue;
       // 원래 색: 그 자리 그림 색을 가장 밝은 곳이 제 밝기가 되게 펴서 쓴다 (글자마다 조금씩 밝기를 달리해 결이 생긴다)
-      const cols3 = opts.color === "image" ? [.85, 1, 1.15].map(m => rgb([px[i * 4], px[i * 4 + 1], px[i * 4 + 2]], m * px[i * 4 + 3] / top)) : null;
+      // 검은 글자(ink): 그림이 밝은 자리일수록 진한 먹색. 흰 바탕에서 원래 색 로고를 뒤집은 모습
+      const cols3 = opts.color === "image" ? [.85, 1, 1.15].map(m => rgb([px[i * 4], px[i * 4 + 1], px[i * 4 + 2]], m * px[i * 4 + 3] / top))
+        : opts.color === "ink" ? [.85, 1, 1.15].map(m => `rgba(17,17,20,${Math.min(1, k * m).toFixed(2)})`) : null;
       parts.push({ j: i, hx: i % cols * C + C / 2, hy: (i / cols | 0) * C + C / 2, ox: 0, oy: 0, vx: 0, vy: 0,
         lv: k > .75 ? 3 : k > .5 ? 2 : k > .28 ? 1 : 0, ch: text[parts.length], tone: Math.random() * 3 | 0, ord: Math.random(), cols3 });
     }
