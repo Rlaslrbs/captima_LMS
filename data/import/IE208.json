@@ -10428,345 +10428,6 @@
    "q_sub": "\\(\\hat{\\beta}_i\\)의 표준오차는 \\(X'X\\)의 해당 대각원소에 MSE를 곱한 뒤 제곱근을 취해 구한다."
   },
   {
-   "ext_id": "N11-111",
-   "no": "N11-111",
-   "chapter": "N11",
-   "kind": "short",
-   "star": false,
-   "q": "Four factor levels have sample sizes \\(12, 8, 13, 11\\) (total \\(N=44\\)). For the total sum of squares \\(\\mathrm{SST}=485.53\\) and error sum of squares \\(\\mathrm{SSE}=323.34\\), find \\(\\mathrm{SSTr}\\) (2 decimal places).",
-   "q_sub": "네 수준의 표본 크기는 \\(12, 8, 13, 11\\)(총 \\(N=44\\))이다. \\(\\mathrm{SST}=485.53\\), \\(\\mathrm{SSE}=323.34\\)일 때 \\(\\mathrm{SSTr}\\)을 구하시오. (소수 둘째 자리)",
-   "a": "162.19",
-   "num": 162.19,
-   "tol": 0.01,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\mathrm{SSTr}=\\mathrm{SST}-\\mathrm{SSE}=485.53-323.34=162.19\\)이다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.5"
-    ]
-   ],
-   "topic": "c11_ss",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-112",
-   "no": "N11-112",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "In the ANOVA of the four-level experiment above (\\(\\mathrm{df}_{\\mathrm{Error}} = ?\\)), what is the error degrees of freedom?",
-   "q_sub": "위 네 수준 실험(\\(n=44\\), \\(k=4\\))의 오차 자유도는?",
-   "opts": [
-    "43",
-    "3",
-    "40",
-    "44"
-   ],
-   "ans": 2,
-   "s": "<p>\\(\\mathrm{df}_{\\mathrm{Error}}=N-k=44-4=40\\), \\(\\mathrm{df}_{\\mathrm{Tr}}=k-1=3\\), \\(\\mathrm{df}_{\\mathrm{Total}}=43\\)이다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.5"
-    ]
-   ],
-   "topic": "c11_ftest",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-113",
-   "no": "N11-113",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "The four-level experiment gives \\(\\mathrm{MSTr}=54.06\\) and \\(\\mathrm{MSE}=8.08\\), so \\(F=6.69\\). With \\(F_{0.05,3,40}=2.84\\), what is the conclusion at \\(\\alpha=0.05\\)?",
-   "q_sub": "네 수준 실험에서 \\(\\mathrm{MSTr}=54.06\\), \\(\\mathrm{MSE}=8.08\\)이라 \\(F=6.69\\)이다. \\(F_{0.05,3,40}=2.84\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
-   "opts": [
-    "Do not reject \\(H_0\\): \\(6.69<2.84\\)",
-    "Reject \\(H_0\\): \\(6.69>2.84\\), so the four means are not all equal",
-    "Do not reject \\(H_0\\): the test statistic is less than 1",
-    "Reject \\(H_0\\): \\(2.84<3\\)"
-   ],
-   "ans": 1,
-   "s": "<p>\\(F = 54.06/8.08 = 6.69 > F_{0.05,3,40} = 2.84\\) → \\(H_0\\) 기각. 네 수준의 평균이 모두 같지는 않다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.5"
-    ]
-   ],
-   "topic": "c11_ftest",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-114",
-   "no": "N11-114",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "Three production lines (30 sheets each) give \\(F=0.24\\). With \\(F_{0.05,2,87}\\approx 3.10\\), what is the conclusion at \\(\\alpha=0.05\\)?",
-   "q_sub": "세 생산라인(각 30장)에서 \\(F=0.24\\)이다. \\(F_{0.05,2,87}\\approx 3.10\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
-   "opts": [
-    "Reject \\(H_0\\): \\(0.24>0.05\\)",
-    "Reject \\(H_0\\): the sample means \\(3.015\\) and \\(3.018\\) differ",
-    "Reject \\(H_0\\): \\(0.24<3.10\\) shows the lines differ",
-    "Do not reject \\(H_0\\): \\(0.24<3.10\\), so there is not sufficient evidence of a difference"
-   ],
-   "ans": 3,
-   "s": "<p>\\(F = 0.24 < F_{0.05,2,87} \\approx 3.10\\) → \\(H_0\\) 기각하지 못함. 세 라인의 두께에 유의한 차이가 없다. (\\(F_{0.05,2,87}\\)은 표준표의 df 60과 120 사이 보간값)</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.13"
-    ]
-   ],
-   "topic": "c11_ftest",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-115",
-   "no": "N11-115",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "Three days (Mon, Wed, Fri) with \\(n=20, 15, 18\\) and means \\(20.44, 16.33, 15.34\\). A 95% confidence interval for \\(\\mu_1-\\mu_2\\) is \\((3.06, 5.16)\\). What does it show?",
-   "q_sub": "월·수·금의 표본 크기는 \\(20, 15, 18\\), 평균은 \\(20.44, 16.33, 15.34\\)이다. \\(\\mu_1-\\mu_2\\)의 95% 신뢰구간이 \\((3.06, 5.16)\\)일 때 옳은 해석은?",
-   "opts": [
-    "Monday's mean is significantly larger than Wednesday's mean",
-    "Monday and Wednesday have the same mean since the interval is positive",
-    "Wednesday is significantly slower than Monday",
-    "The interval contains zero, so no difference"
-   ],
-   "ans": 0,
-   "s": "<p>구간이 0을 포함하지 않고 양수이므로 \\(\\mu_1>\\mu_2\\)이다. 월요일 처리시간이 수요일보다 유의하게 길다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.14"
-    ]
-   ],
-   "topic": "c11_pair",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-116",
-   "no": "N11-116",
-   "chapter": "N11",
-   "kind": "short",
-   "star": false,
-   "q": "Using \\(s_1=1.338, s_2=1.267, s_3=1.209\\) with sizes \\(20, 15, 18\\), find \\(\\mathrm{SSE}\\) (1 decimal place).",
-   "q_sub": "표준편차 \\(s_1=1.338, s_2=1.267, s_3=1.209\\), 표본 크기 \\(20, 15, 18\\)일 때 \\(\\mathrm{SSE}\\)를 구하시오. (소수 첫째 자리)",
-   "a": "81.3",
-   "num": 81.3,
-   "tol": 0.05,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\mathrm{SSE}=\\sum (n_i-1)s_i^2=19(1.338)^2+14(1.267)^2+17(1.209)^2\\approx 81.3\\)이다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.14"
-    ]
-   ],
-   "topic": "c11_ss",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-117",
-   "no": "N11-117",
-   "chapter": "N11",
-   "kind": "short",
-   "star": false,
-   "q": "Catalysts A, B, C have sizes \\(8, 11, 10\\) and sample standard deviations \\(5.33, 4.01, 5.10\\). Find \\(\\mathrm{SSE}\\) (2 decimal places).",
-   "q_sub": "촉매 A, B, C의 표본 크기는 \\(8, 11, 10\\), 표준편차는 \\(5.33, 4.01, 5.10\\)이다. \\(\\mathrm{SSE}\\)를 구하시오. (소수 둘째 자리)",
-   "a": "593.75",
-   "num": 593.75,
-   "tol": 0.05,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\mathrm{SSE}=7(5.33)^2+10(4.01)^2+9(5.10)^2=593.75\\)이다. 자유도는 \\(29-3=26\\)이다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.19"
-    ]
-   ],
-   "topic": "c11_ss",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-118",
-   "no": "N11-118",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "For the three catalysts, \\(F=0.131\\). With \\(F_{0.05,2,26}=3.37\\), what is the conclusion at \\(\\alpha=0.05\\)?",
-   "q_sub": "세 촉매에서 \\(F=0.131\\)이다. \\(F_{0.05,2,26}=3.37\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
-   "opts": [
-    "Do not reject \\(H_0\\): \\(0.131<3.37\\), so there is not sufficient evidence that the catalysts differ",
-    "Reject \\(H_0\\): \\(\\mathrm{SSTr}>\\mathrm{SSE}\\)",
-    "Reject \\(H_0\\): catalyst B has the largest mean",
-    "Reject \\(H_0\\): \\(0.131\\) is smaller than 1"
-   ],
-   "ans": 0,
-   "s": "<p>\\(F = 0.131 < F_{0.05,2,26} = 3.37\\) → \\(H_0\\) 기각하지 못함. 촉매 간 강도 차이의 증거가 없다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.19"
-    ]
-   ],
-   "topic": "c11_ftest",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-119",
-   "no": "N11-119",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "Five treatments have sizes \\(10,9,9,7,10\\), means \\(46.09, 42.21, 55.32, 54.62, 38.79\\), and \\(\\hat\\sigma=4.33\\). Which pair's 95% pairwise confidence interval contains 0?",
-   "q_sub": "다섯 처리의 크기는 \\(10,9,9,7,10\\), 평균은 \\(46.09, 42.21, 55.32, 54.62, 38.79\\), \\(\\hat\\sigma=4.33\\)이다. 95% 쌍별 신뢰구간이 0을 포함하는 쌍은?",
-   "opts": [
-    "\\(\\mu_1\\) and \\(\\mu_5\\)",
-    "\\(\\mu_1\\) and \\(\\mu_4\\)",
-    "\\(\\mu_3\\) and \\(\\mu_5\\)",
-    "\\(\\mu_1\\) and \\(\\mu_2\\)"
-   ],
-   "ans": 3,
-   "s": "<p>\\(|46.09-42.21|=3.88\\)이고, 반폭은 \\(q_{0.05,5,43}\\hat\\sigma/\\sqrt2\\cdot\\sqrt{1/10+1/9}\\approx 5.7\\)로 0을 포함한다. 나머지 쌍은 차이가 반폭보다 커서 0을 포함하지 않는다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.21"
-    ]
-   ],
-   "topic": "c11_pair",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-120",
-   "no": "N11-120",
-   "chapter": "N11",
-   "kind": "short",
-   "star": false,
-   "q": "Four alloys have sizes \\(8, 8, 9, 6\\) and means \\(10.50, 9.22, 6.32, 11.39\\), with \\(\\mathrm{SSTr}=116.79\\). Find \\(\\mathrm{MSTr}\\) (2 decimal places).",
-   "q_sub": "네 합금의 표본 크기는 \\(8, 8, 9, 6\\), 평균은 \\(10.50, 9.22, 6.32, 11.39\\), \\(\\mathrm{SSTr}=116.79\\)이다. \\(\\mathrm{MSTr}\\)을 구하시오. (소수 둘째 자리)",
-   "a": "38.93",
-   "num": 38.93,
-   "tol": 0.01,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\mathrm{MSTr}=\\mathrm{SSTr}/(k-1)=116.79/3=38.93\\)이다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.22"
-    ]
-   ],
-   "topic": "c11_ss",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N11-121",
-   "no": "N11-121",
-   "chapter": "N11",
-   "kind": "mc",
-   "star": false,
-   "q": "Among the four alloys, which has the largest sample mean strength?",
-   "q_sub": "네 합금 중 표본평균 강도가 가장 큰 것은?",
-   "opts": [
-    "Type D (mean 11.39)",
-    "Type A (mean 10.50)",
-    "Type B (mean 9.22)",
-    "Type C (mean 6.32)"
-   ],
-   "ans": 0,
-   "s": "<p>표본평균은 D가 11.39로 가장 크고 C가 6.32로 가장 작다. 다만 A와 D의 차이는 쌍별 비교로 구분되지 않을 수 있다.</p>",
-   "src": [
-    [
-     "EX11",
-     "11.1.22"
-    ]
-   ],
-   "topic": "c11_model",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N12-111",
-   "no": "N12-111",
-   "chapter": "N12",
-   "kind": "short",
-   "star": false,
-   "q": "The model is \\(y=5+0.9x\\) with \\(\\sigma=1.4\\). What is the expected value of \\(y\\) when \\(x=20\\)?",
-   "q_sub": "모형 \\(y=5+0.9x\\), \\(\\sigma=1.4\\)에서 \\(x=20\\)일 때 \\(y\\)의 기댓값은?",
-   "a": "23.0",
-   "num": 23,
-   "tol": 0.01,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(E(y)=5+0.9\\times 20=23.0\\)이다. 오차 \\(\\sigma\\)는 기댓값에 영향이 없다.</p>",
-   "src": [
-    [
-     "EX12",
-     "12.1.3"
-    ]
-   ],
-   "topic": "c12_model",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N12-112",
-   "no": "N12-112",
-   "chapter": "N12",
-   "kind": "short",
-   "star": false,
-   "q": "A regression \\(y=675.30-5.87x\\) with \\(\\sigma=7.32\\). At \\(x=80\\), \\(P(y<220)=P(Z<z)\\). Find \\(z=(220-E(y))/\\sigma\\) (2 decimal places). The table gives \\(\\Phi(1.95)=0.974\\).",
-   "q_sub": "회귀식 \\(y=675.30-5.87x\\), \\(\\sigma=7.32\\)에서 \\(x=80\\)일 때 \\(P(y<220)=P(Z<z)\\)이다. \\(z=(220-E(y))/\\sigma\\)를 구하시오. (소수 둘째 자리, 표준정규표 \\(\\Phi(1.95)=0.974\\))",
-   "a": "1.95",
-   "num": 1.95,
-   "tol": 0.01,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(E(y)=675.30-5.87\\times80=205.7\\)이므로 \\(z=(220-205.7)/7.32\\approx1.95\\)이다. 그러면 \\(P(y<220)=\\Phi(1.95)\\approx0.974\\)이다.</p>",
-   "src": [
-    [
-     "EX12",
-     "12.1.5"
-    ]
-   ],
-   "topic": "c12_pred",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
    "ext_id": "N12-113",
    "no": "N12-113",
    "chapter": "N12",
@@ -10794,302 +10455,3808 @@
    ]
   },
   {
-   "ext_id": "N12-114",
-   "no": "N12-114",
-   "chapter": "N12",
+   "ext_id": "N11-201",
+   "no": "N11-201",
+   "chapter": "N11",
    "kind": "short",
    "star": false,
-   "q": "A simple regression has \\(\\mathrm{SSR}=40.53\\) and \\(\\mathrm{SST}=617.04\\). Find \\(R^2\\) (2 decimal places).",
-   "q_sub": "단순회귀에서 \\(\\mathrm{SSR}=40.53\\), \\(\\mathrm{SST}=617.04\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
-   "a": "0.07",
-   "num": 0.07,
-   "tol": 0.005,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(R^2=\\mathrm{SSR}/\\mathrm{SST}\\approx40.53/617.04\\approx0.07\\)이다.</p>",
+   "q": "Data for a one-factor layout with 3 treatments (N=12): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=12): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 35, 34, 36, 전체 평균은 35이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=8.00\\).</p>",
    "src": [
     [
-     "EX12",
-     "12.6.1"
+     "EX11",
+     "연습(새 자료) 분산분석 1"
     ]
    ],
-   "topic": "c12_r2",
+   "topic": "c11_ss",
    "tags": [
     "연습문제"
-   ]
+   ],
+   "a": "8.00",
+   "num": 8.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "base"
+   }
   },
   {
-   "ext_id": "N12-115",
-   "no": "N12-115",
-   "chapter": "N12",
+   "ext_id": "N11-202",
+   "no": "N11-202",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=12): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=12): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=184.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 1"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "184.00",
+   "num": 184.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N11-203",
+   "no": "N11-203",
+   "chapter": "N11",
    "kind": "mc",
    "star": false,
-   "q": "The regression ANOVA gives \\(F=2.32\\). With \\(F_{0.05,1,33}\\approx 4.14\\), what is the conclusion at \\(\\alpha=0.05\\)?",
-   "q_sub": "회귀 분산분석에서 \\(F=2.32\\)이다. \\(F_{0.05,1,33}\\approx 4.14\\)일 때 \\(\\alpha=0.05\\)의 결론은?",
+   "q": "Data for a one-factor layout with 3 treatments (N=12): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "3개 처리의 일원배치 자료(N=12): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=12-3=9\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 1"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
    "opts": [
-    "Reject \\(H_0\\): \\(R^2>0\\)",
-    "Reject \\(H_0\\): \\(2.32>1\\)",
-    "Do not reject \\(H_0: \\beta_1=0\\): \\(2.32<4.14\\)",
-    "Do not reject \\(H_0\\): \\(2.32>4.14\\)"
+    "11",
+    "9",
+    "3",
+    "12"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N11-204",
+   "no": "N11-204",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=12): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=12): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/2\\), \\(MS_E=SS_E/9=20.44\\), \\(F=0.20\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 1"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.20",
+   "num": 0.2,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N11-205",
+   "no": "N11-205",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=12): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,2,9}=4.26\\). What is the conclusion?",
+   "q_sub": "3개 처리의 일원배치 자료(N=12): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,2,9}=4.26\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=0.20\\) < \\(F_{0.05,2,9}=4.26\\) → \\(H_0\\) 기각 못 함.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 1"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0\\): \\(F=0.20\\) < \\(F_{0.05,2,9}=4.26\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\): \\(F=0.20\\) < \\(F_{0.05,2,9}=4.26\\)",
+    "Do not reject \\(H_0\\) because the sample means differ"
    ],
    "ans": 2,
-   "s": "<p>\\(F = 2.32 < F_{0.05,1,33} \\approx 4.14\\) → \\(H_0: \\beta_1=0\\) 기각하지 못함. \\(R^2\\)가 0보다 크다는 사실만으로는 유의성을 말할 수 없다. (\\(F_{0.05,1,33}\\)은 df 30과 40 사이 보간값)</p>",
-   "src": [
-    [
-     "EX12",
-     "12.6.1"
-    ]
-   ],
-   "topic": "c12_anova",
-   "tags": [
-    "연습문제"
-   ]
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "base"
+   }
   },
   {
-   "ext_id": "N12-116",
-   "no": "N12-116",
+   "ext_id": "N11-206",
+   "no": "N11-206",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=12): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> Tukey: \\(q_{0.05,3,9}=3.95\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "3개 처리의 일원배치 자료(N=12): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>32</td><td>28</td><td>39</td></tr><tr><td>34</td><td>32</td><td>31</td></tr><tr><td>37</td><td>40</td><td>32</td></tr><tr><td>37</td><td>36</td><td>42</td></tr></table> Tukey: \\(q_{0.05,3,9}=3.95\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{3}-\\bar x_{1}=1.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{3}+1/n_{1})}=8.93\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 1"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Yes: treatment 3 is significantly higher than treatment 1",
+    "Yes: treatment 1 is significantly higher than treatment 3",
+    "No, because the largest mean belongs to treatment 1",
+    "No: treatment 3 is not significantly higher than treatment 1"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N11-207",
+   "no": "N11-207",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 30, 19, 13, 28, 23, 전체 평균은 22이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=1120.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 2"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1120.00",
+   "num": 1120.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-208",
+   "no": "N11-208",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=400.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 2"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "400.00",
+   "num": 400.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-209",
+   "no": "N11-209",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=30-5=25\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 2"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "27",
+    "5",
+    "25",
+    "30"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-210",
+   "no": "N11-210",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/4\\), \\(MS_E=SS_E/25=16.00\\), \\(F=17.50\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 2"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "17.50",
+   "num": 17.5,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-211",
+   "no": "N11-211",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,4,25}=2.76\\). What is the conclusion?",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,4,25}=2.76\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=17.50\\) > \\(F_{0.05,4,25}=2.76\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 2"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0\\): \\(F=17.50\\) > \\(F_{0.05,4,25}=2.76\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\) because the sample means differ",
+    "Reject \\(H_0\\): \\(F=17.50\\) > \\(F_{0.05,4,25}=2.76\\)"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-212",
+   "no": "N11-212",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> Tukey: \\(q_{0.05,5,25}=4.15\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>24</td><td>16</td><td>13</td><td>32</td><td>24</td></tr><tr><td>31</td><td>21</td><td>11</td><td>28</td><td>17</td></tr><tr><td>35</td><td>22</td><td>13</td><td>33</td><td>23</td></tr><tr><td>32</td><td>14</td><td>10</td><td>26</td><td>24</td></tr><tr><td>28</td><td>22</td><td>18</td><td>21</td><td>20</td></tr><tr><td></td><td></td><td>16</td><td></td><td>20</td></tr><tr><td></td><td></td><td>10</td><td></td><td>25</td></tr><tr><td></td><td></td><td></td><td></td><td>31</td></tr></table> Tukey: \\(q_{0.05,5,25}=4.15\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{1}-\\bar x_{4}=2.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{1}+1/n_{4})}=7.42\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 2"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "No: treatment 1 is not significantly higher than treatment 4",
+    "Yes: treatment 1 is significantly higher than treatment 4",
+    "Yes: treatment 4 is significantly higher than treatment 1",
+    "No, because the largest mean belongs to treatment 4"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-213",
+   "no": "N11-213",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 13, 29, 32, 전체 평균은 27이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=1016.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 3"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1016.00",
+   "num": 1016.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-214",
+   "no": "N11-214",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=220.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 3"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "220.00",
+   "num": 220.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-215",
+   "no": "N11-215",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=20-3=17\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 3"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "19",
+    "3",
+    "20",
+    "17"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-216",
+   "no": "N11-216",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/2\\), \\(MS_E=SS_E/17=12.94\\), \\(F=39.25\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 3"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "39.25",
+   "num": 39.25,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-217",
+   "no": "N11-217",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,2,17}=3.59\\). What is the conclusion?",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,2,17}=3.59\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=39.25\\) > \\(F_{0.05,2,17}=3.59\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 3"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0\\): \\(F=39.25\\) > \\(F_{0.05,2,17}=3.59\\)",
+    "Do not reject \\(H_0\\): \\(F=39.25\\) > \\(F_{0.05,2,17}=3.59\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\) because the sample means differ"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-218",
+   "no": "N11-218",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> Tukey: \\(q_{0.05,3,17}=3.63\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>7</td><td>27</td><td>27</td></tr><tr><td>17</td><td>27</td><td>38</td></tr><tr><td>13</td><td>28</td><td>33</td></tr><tr><td>15</td><td>32</td><td>33</td></tr><tr><td></td><td>26</td><td>36</td></tr><tr><td></td><td>28</td><td>31</td></tr><tr><td></td><td>29</td><td>28</td></tr><tr><td></td><td>35</td><td>30</td></tr></table> Tukey: \\(q_{0.05,3,17}=3.63\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{3}-\\bar x_{2}=3.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{3}+1/n_{2})}=4.62\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 3"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Yes: treatment 3 is significantly higher than treatment 2",
+    "No: treatment 3 is not significantly higher than treatment 2",
+    "Yes: treatment 2 is significantly higher than treatment 3",
+    "No, because the largest mean belongs to treatment 2"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-219",
+   "no": "N11-219",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 13, 23, 29, 29, 21, 전체 평균은 23이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=704.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 4"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "704.00",
+   "num": 704.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-220",
+   "no": "N11-220",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=252.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 4"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "252.00",
+   "num": 252.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-221",
+   "no": "N11-221",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "5개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=20-5=15\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 4"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "15",
+    "17",
+    "5",
+    "20"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-222",
+   "no": "N11-222",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/4\\), \\(MS_E=SS_E/15=16.80\\), \\(F=10.48\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 4"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "10.48",
+   "num": 10.48,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-223",
+   "no": "N11-223",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,4,15}=3.06\\). What is the conclusion?",
+   "q_sub": "5개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,4,15}=3.06\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=10.48\\) > \\(F_{0.05,4,15}=3.06\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 4"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0\\): \\(F=10.48\\) > \\(F_{0.05,4,15}=3.06\\)",
+    "Reject \\(H_0\\): \\(F=10.48\\) > \\(F_{0.05,4,15}=3.06\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\) because the sample means differ"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-224",
+   "no": "N11-224",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> Tukey: \\(q_{0.05,5,15}=4.37\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "5개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>23</td><td>29</td><td>32</td><td>24</td></tr><tr><td>13</td><td>22</td><td>30</td><td>34</td><td>19</td></tr><tr><td>15</td><td>20</td><td>34</td><td>25</td><td>26</td></tr><tr><td>15</td><td>27</td><td>23</td><td>25</td><td>15</td></tr></table> Tukey: \\(q_{0.05,5,15}=4.37\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{3}-\\bar x_{4}=0.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{3}+1/n_{4})}=8.96\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 4"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Yes: treatment 3 is significantly higher than treatment 4",
+    "Yes: treatment 4 is significantly higher than treatment 3",
+    "No: treatment 3 is not significantly higher than treatment 4",
+    "No, because the largest mean belongs to treatment 4"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-225",
+   "no": "N11-225",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=14): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=14): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 35, 29, 23, 전체 평균은 29이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=360.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 5"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "360.00",
+   "num": 360.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-226",
+   "no": "N11-226",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=14): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=14): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=252.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 5"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "252.00",
+   "num": 252.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-227",
+   "no": "N11-227",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=14): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "3개 처리의 일원배치 자료(N=14): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=14-3=11\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 5"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "13",
+    "11",
+    "3",
+    "14"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-228",
+   "no": "N11-228",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=14): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=14): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/2\\), \\(MS_E=SS_E/11=22.91\\), \\(F=7.86\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 5"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "7.86",
+   "num": 7.86,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-229",
+   "no": "N11-229",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=14): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,2,11}=3.98\\). What is the conclusion?",
+   "q_sub": "3개 처리의 일원배치 자료(N=14): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,2,11}=3.98\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=7.86\\) > \\(F_{0.05,2,11}=3.98\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 5"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0\\): \\(F=7.86\\) > \\(F_{0.05,2,11}=3.98\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Reject \\(H_0\\): \\(F=7.86\\) > \\(F_{0.05,2,11}=3.98\\)",
+    "Do not reject \\(H_0\\) because the sample means differ"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-230",
+   "no": "N11-230",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=14): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> Tukey: \\(q_{0.05,3,11}=3.82\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "3개 처리의 일원배치 자료(N=14): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>34</td><td>20</td></tr><tr><td>36</td><td>34</td><td>23</td></tr><tr><td>30</td><td>26</td><td>18</td></tr><tr><td>40</td><td>22</td><td>26</td></tr><tr><td>31</td><td></td><td>28</td></tr></table> Tukey: \\(q_{0.05,3,11}=3.82\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{1}-\\bar x_{2}=6.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{1}+1/n_{2})}=8.67\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 5"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Yes: treatment 1 is significantly higher than treatment 2",
+    "Yes: treatment 2 is significantly higher than treatment 1",
+    "No, because the largest mean belongs to treatment 2",
+    "No: treatment 1 is not significantly higher than treatment 2"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-231",
+   "no": "N11-231",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 4 treatments (N=29): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "4개 처리의 일원배치 자료(N=29): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 14, 13, 28, 26, 전체 평균은 21이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=1304.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 6"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1304.00",
+   "num": 1304.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-232",
+   "no": "N11-232",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 4 treatments (N=29): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "4개 처리의 일원배치 자료(N=29): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=472.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 6"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "472.00",
+   "num": 472.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-233",
+   "no": "N11-233",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 4 treatments (N=29): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "4개 처리의 일원배치 자료(N=29): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=29-4=25\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 6"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "27",
+    "4",
+    "25",
+    "29"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-234",
+   "no": "N11-234",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 4 treatments (N=29): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "4개 처리의 일원배치 자료(N=29): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/3\\), \\(MS_E=SS_E/25=18.88\\), \\(F=23.02\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 6"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "23.02",
+   "num": 23.02,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-235",
+   "no": "N11-235",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 4 treatments (N=29): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,3,25}=2.99\\). What is the conclusion?",
+   "q_sub": "4개 처리의 일원배치 자료(N=29): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,3,25}=2.99\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=23.02\\) > \\(F_{0.05,3,25}=2.99\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 6"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0\\): \\(F=23.02\\) > \\(F_{0.05,3,25}=2.99\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\) because the sample means differ",
+    "Reject \\(H_0\\): \\(F=23.02\\) > \\(F_{0.05,3,25}=2.99\\)"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-236",
+   "no": "N11-236",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 4 treatments (N=29): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> Tukey: \\(q_{0.05,4,25}=3.89\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "4개 처리의 일원배치 자료(N=29): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th></tr><tr><td>13</td><td>18</td><td>26</td><td>32</td></tr><tr><td>16</td><td>17</td><td>29</td><td>20</td></tr><tr><td>16</td><td>13</td><td>31</td><td>26</td></tr><tr><td>19</td><td>8</td><td>24</td><td>20</td></tr><tr><td>8</td><td>9</td><td>28</td><td>28</td></tr><tr><td>11</td><td></td><td>29</td><td>29</td></tr><tr><td>20</td><td></td><td>26</td><td>20</td></tr><tr><td>9</td><td></td><td>31</td><td>33</td></tr></table> Tukey: \\(q_{0.05,4,25}=3.89\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{3}-\\bar x_{4}=2.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{3}+1/n_{4})}=5.98\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 6"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "No: treatment 3 is not significantly higher than treatment 4",
+    "Yes: treatment 3 is significantly higher than treatment 4",
+    "Yes: treatment 4 is significantly higher than treatment 3",
+    "No, because the largest mean belongs to treatment 4"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-237",
+   "no": "N11-237",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 13, 23, 21, 27, 18, 전체 평균은 20이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=758.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 7"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "758.00",
+   "num": 758.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-238",
+   "no": "N11-238",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=426.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 7"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "426.00",
+   "num": 426.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-239",
+   "no": "N11-239",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=30-5=25\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 7"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "27",
+    "5",
+    "30",
+    "25"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-240",
+   "no": "N11-240",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/4\\), \\(MS_E=SS_E/25=17.04\\), \\(F=11.12\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 7"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "11.12",
+   "num": 11.12,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-241",
+   "no": "N11-241",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,4,25}=2.76\\). What is the conclusion?",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,4,25}=2.76\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=11.12\\) > \\(F_{0.05,4,25}=2.76\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 7"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0\\): \\(F=11.12\\) > \\(F_{0.05,4,25}=2.76\\)",
+    "Do not reject \\(H_0\\): \\(F=11.12\\) > \\(F_{0.05,4,25}=2.76\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\) because the sample means differ"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-242",
+   "no": "N11-242",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 5 treatments (N=30): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th><th>Treatment 4</th><th>Treatment 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> Tukey: \\(q_{0.05,5,25}=4.15\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "5개 처리의 일원배치 자료(N=30): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th><th>처리 4</th><th>처리 5</th></tr><tr><td>9</td><td>21</td><td>26</td><td>28</td><td>17</td></tr><tr><td>9</td><td>17</td><td>17</td><td>23</td><td>12</td></tr><tr><td>16</td><td>27</td><td>23</td><td>29</td><td>24</td></tr><tr><td>14</td><td>27</td><td>18</td><td>28</td><td>18</td></tr><tr><td>12</td><td></td><td></td><td>30</td><td>15</td></tr><tr><td>16</td><td></td><td></td><td>31</td><td>13</td></tr><tr><td>15</td><td></td><td></td><td>20</td><td>22</td></tr><tr><td></td><td></td><td></td><td></td><td>23</td></tr></table> Tukey: \\(q_{0.05,5,25}=4.15\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{4}-\\bar x_{2}=4.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{4}+1/n_{2})}=7.59\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 7"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Yes: treatment 4 is significantly higher than treatment 2",
+    "No: treatment 4 is not significantly higher than treatment 2",
+    "Yes: treatment 2 is significantly higher than treatment 4",
+    "No, because the largest mean belongs to treatment 2"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-243",
+   "no": "N11-243",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=16): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=16): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 36, 32, 12, 전체 평균은 28이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=1408.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 8"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1408.00",
+   "num": 1408.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-244",
+   "no": "N11-244",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=16): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=16): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=300.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 8"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "300.00",
+   "num": 300.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-245",
+   "no": "N11-245",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=16): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "3개 처리의 일원배치 자료(N=16): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=16-3=13\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 8"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "13",
+    "15",
+    "3",
+    "16"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-246",
+   "no": "N11-246",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=16): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=16): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/2\\), \\(MS_E=SS_E/13=23.08\\), \\(F=30.51\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 8"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "30.51",
+   "num": 30.51,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-247",
+   "no": "N11-247",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=16): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,2,13}=3.81\\). What is the conclusion?",
+   "q_sub": "3개 처리의 일원배치 자료(N=16): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,2,13}=3.81\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=30.51\\) > \\(F_{0.05,2,13}=3.81\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 8"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0\\): \\(F=30.51\\) > \\(F_{0.05,2,13}=3.81\\)",
+    "Reject \\(H_0\\): \\(F=30.51\\) > \\(F_{0.05,2,13}=3.81\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Do not reject \\(H_0\\) because the sample means differ"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-248",
+   "no": "N11-248",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=16): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> Tukey: \\(q_{0.05,3,13}=3.73\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "3개 처리의 일원배치 자료(N=16): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>38</td><td>35</td><td>16</td></tr><tr><td>31</td><td>31</td><td>17</td></tr><tr><td>31</td><td>26</td><td>6</td></tr><tr><td>44</td><td>34</td><td>9</td></tr><tr><td></td><td>36</td><td></td></tr><tr><td></td><td>27</td><td></td></tr><tr><td></td><td>34</td><td></td></tr><tr><td></td><td>33</td><td></td></tr></table> Tukey: \\(q_{0.05,3,13}=3.73\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{1}-\\bar x_{2}=4.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{1}+1/n_{2})}=7.76\\). 차이가 임계차보다 작으므로 유의하지 않다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 8"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Yes: treatment 1 is significantly higher than treatment 2",
+    "Yes: treatment 2 is significantly higher than treatment 1",
+    "No: treatment 1 is not significantly higher than treatment 2",
+    "No, because the largest mean belongs to treatment 2"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-249",
+   "no": "N11-249",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> Find \\(SS_{Tr}\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> \\(SS_{Tr}\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>처리별 평균은 20, 32, 13, 전체 평균은 21.5이다. \\(SS_{Tr}=\\sum n_i(\\bar x_{i\\cdot}-\\bar x_{\\cdot\\cdot})^2=1113.00\\).</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 9"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1113.00",
+   "num": 1113.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sstr",
+    "depth": 2,
+    "family": "fw11_sstr",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-250",
+   "no": "N11-250",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> Find \\(SS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> \\(SS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>각 처리 안에서 평균과의 편차제곱합을 더하면 \\(SS_E=276.00\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 9"
+    ]
+   ],
+   "topic": "c11_ss",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "276.00",
+   "num": 276.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ss.sse",
+    "depth": 2,
+    "family": "fw11_sse",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-251",
+   "no": "N11-251",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> What is the error degrees of freedom \\(df_E\\)?",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> 오차 자유도 \\(df_E\\)는?",
+   "s": "<p>\\(df_E=N-k=20-3=17\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 9"
+    ]
+   ],
+   "topic": "c11_rbtable",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "19",
+    "17",
+    "3",
+    "20"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c11_rbtable.df",
+    "depth": 2,
+    "family": "fw11_df",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-252",
+   "no": "N11-252",
+   "chapter": "N11",
+   "kind": "short",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> Compute \\(F=MS_{Tr}/MS_E\\) (2 decimal places).",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> \\(F=MS_{Tr}/MS_E\\)를 구하시오. (소수 둘째 자리)",
+   "s": "<p>\\(MS_{Tr}=SS_{Tr}/2\\), \\(MS_E=SS_E/17=16.24\\), \\(F=34.28\\)이다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 9"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "34.28",
+   "num": 34.28,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c11_ftest.f",
+    "depth": 2,
+    "family": "fw11_f",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-253",
+   "no": "N11-253",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> Test \\(H_0:\\mu_1=\\cdots=\\mu_k\\) at \\(\\alpha=0.05\\) with \\(F_{0.05,2,17}=3.59\\). What is the conclusion?",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> \\(\\alpha=0.05\\), \\(F_{0.05,2,17}=3.59\\)로 \\(H_0:\\mu_1=\\cdots=\\mu_k\\)를 검정하시오. 결론은?",
+   "s": "<p>\\(F=34.28\\) > \\(F_{0.05,2,17}=3.59\\) → \\(H_0\\) 기각.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 9"
+    ]
+   ],
+   "topic": "c11_ftest",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0\\): \\(F=34.28\\) > \\(F_{0.05,2,17}=3.59\\)",
+    "Reject \\(H_0\\) because \\(F\\) is greater than 1",
+    "Reject \\(H_0\\): \\(F=34.28\\) > \\(F_{0.05,2,17}=3.59\\)",
+    "Do not reject \\(H_0\\) because the sample means differ"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c11_ftest.why",
+    "depth": 3,
+    "family": "fw11_concl",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N11-254",
+   "no": "N11-254",
+   "chapter": "N11",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for a one-factor layout with 3 treatments (N=20): <table><tr><th>Treatment 1</th><th>Treatment 2</th><th>Treatment 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> Tukey: \\(q_{0.05,3,17}=3.63\\). Is the treatment with the largest mean significantly higher than the treatment with the second largest mean?",
+   "q_sub": "3개 처리의 일원배치 자료(N=20): <table><tr><th>처리 1</th><th>처리 2</th><th>처리 3</th></tr><tr><td>17</td><td>32</td><td>12</td></tr><tr><td>24</td><td>26</td><td>19</td></tr><tr><td>23</td><td>30</td><td>13</td></tr><tr><td>15</td><td>36</td><td>18</td></tr><tr><td>18</td><td>37</td><td>10</td></tr><tr><td>21</td><td>31</td><td>6</td></tr><tr><td>23</td><td></td><td></td></tr><tr><td>19</td><td></td><td></td></tr></table> Tukey: \\(q_{0.05,3,17}=3.63\\). 평균이 가장 큰 처리는 둘째로 큰 처리보다 유의하게 큰가?",
+   "s": "<p>\\(\\bar x_{2}-\\bar x_{1}=12.00\\), 임계차 \\(q\\sqrt{MS_E/2\\,(1/n_{2}+1/n_{1})}=5.59\\). 차이가 임계차보다 크므로 유의하다.</p>",
+   "src": [
+    [
+     "EX11",
+     "연습(새 자료) 분산분석 9"
+    ]
+   ],
+   "topic": "c11_pair",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "No: treatment 2 is not significantly higher than treatment 1",
+    "Yes: treatment 1 is significantly higher than treatment 2",
+    "No, because the largest mean belongs to treatment 1",
+    "Yes: treatment 2 is significantly higher than treatment 1"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c11_pair.simul",
+    "depth": 3,
+    "family": "fw11_pair",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-201",
+   "no": "N12-201",
    "chapter": "N12",
    "kind": "short",
    "star": false,
-   "q": "A simple regression has \\(\\mathrm{SSR}=120.61\\) and \\(\\mathrm{SST}=474.80\\). Find \\(R^2\\) (2 decimal places).",
-   "q_sub": "단순회귀에서 \\(\\mathrm{SSR}=120.61\\), \\(\\mathrm{SST}=474.80\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
-   "a": "0.25",
-   "num": 0.25,
-   "tol": 0.005,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(R^2=120.61/474.80\\approx0.25\\)이다.</p>",
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=10\\), \\(\\bar y=8\\), \\(S_{xx}=34\\), \\(S_{xy}=54\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=1.59\\).</p>",
    "src": [
     [
      "EX12",
-     "12.6.2"
+     "연습(새 자료) 회귀 1"
     ]
    ],
-   "topic": "c12_r2",
+   "topic": "c12_fit",
    "tags": [
     "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N12-117",
-   "no": "N12-117",
-   "chapter": "N12",
-   "kind": "ox",
-   "star": false,
-   "q": "In the regression with \\(F=6.47\\), the slope is significantly different from 0 at \\(\\alpha=0.05\\), since \\(F_{0.05,1,19}\\approx 4.38\\) is less than \\(6.47\\).",
-   "q_sub": "\\(F=6.47\\)인 회귀에서 \\(F_{0.05,1,19}\\approx 4.38\\)이 6.47보다 작으므로 기울기는 \\(\\alpha=0.05\\)에서 0과 유의하게 다르다.",
-   "ox": true,
-   "s": "<p>\\(F = 6.47 > F_{0.05,1,19} \\approx 4.38\\) → \\(H_0: \\beta_1=0\\) 기각. (\\(F_{0.05,1,19}\\)은 df 18과 20 사이 보간값)</p>",
-   "src": [
-    [
-     "EX12",
-     "12.6.2"
-    ]
    ],
-   "topic": "c12_anova",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N13-111",
-   "no": "N13-111",
-   "chapter": "N13",
-   "kind": "short",
-   "star": false,
-   "q": "A multiple regression with \\(n=30\\), \\(\\mathrm{SST}=108.9\\), \\(\\mathrm{SSE}=12.4\\). Find \\(R^2\\) (2 decimal places).",
-   "q_sub": "다중회귀에서 \\(n=30\\), \\(\\mathrm{SST}=108.9\\), \\(\\mathrm{SSE}=12.4\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
-   "a": "0.89",
-   "num": 0.89,
-   "tol": 0.005,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(R^2=1-\\mathrm{SSE}/\\mathrm{SST}=1-12.4/108.9\\approx0.886\\approx0.89\\)이다.</p>",
-   "src": [
-    [
-     "EX13",
-     "13.1.1"
-    ]
-   ],
-   "topic": "c13_r2",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N13-112",
-   "no": "N13-112",
-   "chapter": "N13",
-   "kind": "short",
-   "star": false,
-   "q": "The same model (\\(n=30\\), \\(\\mathrm{SSE}=12.4\\), three input variables). Find \\(\\hat\\sigma^2\\) (3 decimal places).",
-   "q_sub": "같은 모형(\\(n=30\\), \\(\\mathrm{SSE}=12.4\\), 입력변수 3개)에서 \\(\\hat\\sigma^2\\)을 구하시오. (소수 셋째 자리)",
-   "a": "0.477",
-   "num": 0.477,
-   "tol": 0.001,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\hat\\sigma^2=\\mathrm{SSE}/(n-k-1)=12.4/26\\approx0.477\\)이다.</p>",
-   "src": [
-    [
-     "EX13",
-     "13.1.1"
-    ]
-   ],
-   "topic": "c13_anova",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N13-113",
-   "no": "N13-113",
-   "chapter": "N13",
-   "kind": "short",
-   "star": false,
-   "q": "A multiple regression with \\(n=45\\), \\(\\mathrm{SST}=11.62\\), \\(\\mathrm{SSE}=8.95\\). Find \\(R^2\\) (2 decimal places).",
-   "q_sub": "다중회귀에서 \\(n=45\\), \\(\\mathrm{SST}=11.62\\), \\(\\mathrm{SSE}=8.95\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
-   "a": "0.23",
-   "num": 0.23,
-   "tol": 0.005,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(R^2=1-8.95/11.62\\approx0.23\\)이다.</p>",
-   "src": [
-    [
-     "EX13",
-     "13.1.2"
-    ]
-   ],
-   "topic": "c13_r2",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N13-114",
-   "no": "N13-114",
-   "chapter": "N13",
-   "kind": "short",
-   "star": false,
-   "q": "A multiple regression with \\(n=12\\) has \\(\\hat\\beta_2=132.4\\), \\(\\mathrm{s.e.}(\\hat\\beta_2)=27.6\\). Find the lower limit of the two-sided 95% confidence interval for \\(\\beta_2\\) (1 decimal place). Use \\(t_{0.025,7}=2.365\\).",
-   "q_sub": "다중회귀에서 \\(n=12\\), \\(\\hat\\beta_2=132.4\\), \\(\\mathrm{s.e.}(\\hat\\beta_2)=27.6\\)이다. \\(\\beta_2\\)의 양측 95% 신뢰구간 하한을 구하시오. (소수 첫째 자리, \\(t_{0.025,7}=2.365\\))",
-   "a": "67.1",
-   "num": 67.1,
-   "tol": 0.1,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>자유도는 \\(n-k-1=12-4-1=7\\)이다. 하한 \\(=132.4-2.365\\times27.6=67.1\\)이다.</p>",
-   "src": [
-    [
-     "EX13",
-     "13.1.3"
-    ]
-   ],
-   "topic": "c13_ttest",
-   "tags": [
-    "연습문제"
-   ]
-  },
-  {
-   "ext_id": "N13-115",
-   "no": "N13-115",
-   "chapter": "N13",
-   "kind": "short",
-   "star": false,
-   "q": "The fitted model \\(\\hat y=104.9+12.76x_1+409.6x_2\\). Find \\(\\hat y\\) at \\(x_1=10\\), \\(x_2=0.3\\) (2 decimal places).",
-   "q_sub": "적합식 \\(\\hat y=104.9+12.76x_1+409.6x_2\\)에서 \\(x_1=10\\), \\(x_2=0.3\\)일 때 \\(\\hat y\\)를 구하시오. (소수 둘째 자리)",
-   "a": "355.38",
-   "num": 355.38,
+   "a": "1.59",
+   "num": 1.59,
    "tol": 0.01,
    "ph": "숫자만 입력",
    "strict": true,
-   "s": "<p>\\(\\hat y=104.9+127.6+122.88=355.38\\)이다.</p>",
-   "src": [
-    [
-     "EX13",
-     "13.1.9"
-    ]
-   ],
-   "topic": "c13_fit",
-   "tags": [
-    "연습문제"
-   ]
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "base"
+   }
   },
   {
-   "ext_id": "N13-116",
-   "no": "N13-116",
-   "chapter": "N13",
+   "ext_id": "N12-202",
+   "no": "N12-202",
+   "chapter": "N12",
    "kind": "short",
    "star": false,
-   "q": "The fitted model \\(\\hat y=65.98+23.65x_1+82.04x_2+17.04x_3\\). Find \\(\\hat y\\) at \\(x_1=1.5\\), \\(x_2=1.5\\), \\(x_3=2.0\\) (1 decimal place).",
-   "q_sub": "적합식 \\(\\hat y=65.98+23.65x_1+82.04x_2+17.04x_3\\)에서 \\(x_1=1.5\\), \\(x_2=1.5\\), \\(x_3=2.0\\)일 때 \\(\\hat y\\)를 구하시오. (소수 첫째 자리)",
-   "a": "258.6",
-   "num": 258.6,
-   "tol": 0.05,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\hat y=65.98+35.475+123.06+34.08=258.595\\approx258.6\\)이다.</p>",
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=-7.88\\).</p>",
    "src": [
     [
-     "EX13",
-     "13.1.10"
+     "EX12",
+     "연습(새 자료) 회귀 1"
     ]
    ],
-   "topic": "c13_fit",
+   "topic": "c12_fit",
    "tags": [
     "연습문제"
-   ]
+   ],
+   "a": "-7.88",
+   "num": -7.88,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "base"
+   }
   },
   {
-   "ext_id": "N13-117",
-   "no": "N13-117",
-   "chapter": "N13",
+   "ext_id": "N12-203",
+   "no": "N12-203",
+   "chapter": "N12",
    "kind": "short",
    "star": false,
-   "q": "A multiple regression with \\(n=22\\), \\(\\mathrm{SST}=45.76\\), \\(\\mathrm{SSE}=23.98\\). Find \\(R^2\\) (2 decimal places).",
-   "q_sub": "다중회귀에서 \\(n=22\\), \\(\\mathrm{SST}=45.76\\), \\(\\mathrm{SSE}=23.98\\)이다. \\(R^2\\)을 구하시오. (소수 둘째 자리)",
-   "a": "0.48",
-   "num": 0.48,
-   "tol": 0.005,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(R^2=1-\\mathrm{SSE}/\\mathrm{SST}=1-23.98/45.76\\approx1-0.52=0.48\\)이다.</p>",
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=24.24\\), \\(\\hat\\sigma^2=24.24/4=6.06\\).</p>",
    "src": [
     [
-     "EX13",
-     "13.1.12"
+     "EX12",
+     "연습(새 자료) 회귀 1"
     ]
    ],
-   "topic": "c13_r2",
+   "topic": "c12_fit",
    "tags": [
     "연습문제"
-   ]
+   ],
+   "a": "6.06",
+   "num": 6.06,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "base"
+   }
   },
   {
-   "ext_id": "N13-118",
-   "no": "N13-118",
-   "chapter": "N13",
+   "ext_id": "N12-204",
+   "no": "N12-204",
+   "chapter": "N12",
    "kind": "short",
    "star": false,
-   "q": "The same model (\\(n=22\\), \\(k=4\\) input variables, \\(\\mathrm{SSE}=23.98\\)). Find \\(\\hat\\sigma^2\\) (2 decimal places).",
-   "q_sub": "같은 모형(\\(n=22\\), 입력변수 4개, \\(\\mathrm{SSE}=23.98\\))에서 \\(\\hat\\sigma^2\\)을 구하시오. (소수 둘째 자리)",
-   "a": "1.41",
-   "num": 1.41,
-   "tol": 0.005,
-   "ph": "숫자만 입력",
-   "strict": true,
-   "s": "<p>\\(\\hat\\sigma^2=23.98/(22-4-1)=23.98/17\\approx1.41\\)이다.</p>",
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> Predict \\(\\hat y\\) at \\(x=11\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> \\(x=11\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 11=9.59\\).</p>",
    "src": [
     [
-     "EX13",
-     "13.1.12"
+     "EX12",
+     "연습(새 자료) 회귀 1"
     ]
    ],
-   "topic": "c13_anova",
+   "topic": "c12_pred",
    "tags": [
     "연습문제"
-   ]
+   ],
+   "a": "9.59",
+   "num": 9.59,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N12-205",
+   "no": "N12-205",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.78\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 1"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.78",
+   "num": 0.78,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N12-206",
+   "no": "N12-206",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,4}=2.776\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>8</td><td>7</td></tr><tr><td>2</td><td>10</td><td>4</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>9</td><td>6</td></tr><tr><td>5</td><td>7</td><td>4</td></tr><tr><td>6</td><td>14</td><td>16</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,4}=2.776\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=3.76\\), \\(|t|=3.76\\) > \\(t_{0.025,4}=2.776\\) → 기각.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 1"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=3.76\\) > \\(t_{0.025,4}=2.776\\)",
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=3.76\\) > \\(t_{0.025,4}=2.776\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "base"
+   }
+  },
+  {
+   "ext_id": "N12-207",
+   "no": "N12-207",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=10\\), \\(\\bar y=15\\), \\(S_{xx}=84\\), \\(S_{xy}=-90\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=-1.07\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 2"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "-1.07",
+   "num": -1.07,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-208",
+   "no": "N12-208",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=25.71\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 2"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "25.71",
+   "num": 25.71,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-209",
+   "no": "N12-209",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=23.57\\), \\(\\hat\\sigma^2=23.57/4=5.89\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 2"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "5.89",
+   "num": 5.89,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-210",
+   "no": "N12-210",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> Predict \\(\\hat y\\) at \\(x=1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> \\(x=1\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 1=24.64\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 2"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "24.64",
+   "num": 24.64,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-211",
+   "no": "N12-211",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.80\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 2"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.80",
+   "num": 0.8,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-212",
+   "no": "N12-212",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,4}=2.776\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>11</td><td>11</td></tr><tr><td>2</td><td>15</td><td>8</td></tr><tr><td>3</td><td>5</td><td>20</td></tr><tr><td>4</td><td>6</td><td>20</td></tr><tr><td>5</td><td>14</td><td>14</td></tr><tr><td>6</td><td>9</td><td>17</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,4}=2.776\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=-4.05\\), \\(|t|=4.05\\) > \\(t_{0.025,4}=2.776\\) → 기각.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 2"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=4.05\\) > \\(t_{0.025,4}=2.776\\)",
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=4.05\\) > \\(t_{0.025,4}=2.776\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-213",
+   "no": "N12-213",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=10\\), \\(\\bar y=12\\), \\(S_{xx}=56\\), \\(S_{xy}=18\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=0.32\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 3"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.32",
+   "num": 0.32,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-214",
+   "no": "N12-214",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=8.79\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 3"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "8.79",
+   "num": 8.79,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-215",
+   "no": "N12-215",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=184.21\\), \\(\\hat\\sigma^2=184.21/5=36.84\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 3"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "36.84",
+   "num": 36.84,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-216",
+   "no": "N12-216",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> Predict \\(\\hat y\\) at \\(x=2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> \\(x=2\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 2=9.43\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 3"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "9.43",
+   "num": 9.43,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-217",
+   "no": "N12-217",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.03\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 3"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.03",
+   "num": 0.03,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-218",
+   "no": "N12-218",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,5}=2.571\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>14</td><td>14</td></tr><tr><td>2</td><td>8</td><td>18</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>4</td><td>9</td><td>19</td></tr><tr><td>5</td><td>10</td><td>4</td></tr><tr><td>6</td><td>11</td><td>11</td></tr><tr><td>7</td><td>13</td><td>12</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,5}=2.571\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=0.40\\), \\(|t|=0.40\\) < \\(t_{0.025,5}=2.571\\) → 기각 못 함.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 3"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=0.40\\) < \\(t_{0.025,5}=2.571\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=0.40\\) < \\(t_{0.025,5}=2.571\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-219",
+   "no": "N12-219",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=9\\), \\(\\bar y=17\\), \\(S_{xx}=98\\), \\(S_{xy}=-67\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=-0.68\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 4"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "-0.68",
+   "num": -0.68,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-220",
+   "no": "N12-220",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=23.15\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 4"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "23.15",
+   "num": 23.15,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-221",
+   "no": "N12-221",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=10.19\\), \\(\\hat\\sigma^2=10.19/4=2.55\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 4"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "2.55",
+   "num": 2.55,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-222",
+   "no": "N12-222",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> Predict \\(\\hat y\\) at \\(x=2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> \\(x=2\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 2=21.79\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 4"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "21.79",
+   "num": 21.79,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-223",
+   "no": "N12-223",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.82\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 4"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.82",
+   "num": 0.82,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-224",
+   "no": "N12-224",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,4}=2.776\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>9</td><td>18</td></tr><tr><td>2</td><td>12</td><td>17</td></tr><tr><td>3</td><td>3</td><td>20</td></tr><tr><td>4</td><td>5</td><td>20</td></tr><tr><td>5</td><td>15</td><td>11</td></tr><tr><td>6</td><td>10</td><td>16</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,4}=2.776\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=-4.24\\), \\(|t|=4.24\\) > \\(t_{0.025,4}=2.776\\) → 기각.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 4"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=4.24\\) > \\(t_{0.025,4}=2.776\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance",
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=4.24\\) > \\(t_{0.025,4}=2.776\\)"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-225",
+   "no": "N12-225",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=8\\), \\(\\bar y=14\\), \\(S_{xx}=60\\), \\(S_{xy}=64\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=1.07\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 5"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1.07",
+   "num": 1.07,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-226",
+   "no": "N12-226",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=5.47\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 5"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "5.47",
+   "num": 5.47,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-227",
+   "no": "N12-227",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=17.73\\), \\(\\hat\\sigma^2=17.73/4=4.43\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 5"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "4.43",
+   "num": 4.43,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-228",
+   "no": "N12-228",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> Predict \\(\\hat y\\) at \\(x=10\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> \\(x=10\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 10=16.13\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 5"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "16.13",
+   "num": 16.13,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-229",
+   "no": "N12-229",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.79\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 5"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.79",
+   "num": 0.79,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-230",
+   "no": "N12-230",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,4}=2.776\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=6): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>12</td><td>20</td></tr><tr><td>2</td><td>11</td><td>14</td></tr><tr><td>3</td><td>9</td><td>15</td></tr><tr><td>4</td><td>3</td><td>8</td></tr><tr><td>5</td><td>8</td><td>16</td></tr><tr><td>6</td><td>5</td><td>11</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,4}=2.776\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=3.92\\), \\(|t|=3.92\\) > \\(t_{0.025,4}=2.776\\) → 기각.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 5"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=3.92\\) > \\(t_{0.025,4}=2.776\\)",
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=3.92\\) > \\(t_{0.025,4}=2.776\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-231",
+   "no": "N12-231",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=9\\), \\(\\bar y=9\\), \\(S_{xx}=90\\), \\(S_{xy}=112\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=1.24\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 6"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "1.24",
+   "num": 1.24,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-232",
+   "no": "N12-232",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=-2.20\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 6"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "-2.20",
+   "num": -2.2,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-233",
+   "no": "N12-233",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=46.62\\), \\(\\hat\\sigma^2=46.62/5=9.32\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 6"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "9.32",
+   "num": 9.32,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-234",
+   "no": "N12-234",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> Predict \\(\\hat y\\) at \\(x=10\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> \\(x=10\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 10=10.24\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 6"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "10.24",
+   "num": 10.24,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-235",
+   "no": "N12-235",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.75\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 6"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.75",
+   "num": 0.75,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-236",
+   "no": "N12-236",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,5}=2.571\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=7): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>14</td></tr><tr><td>2</td><td>4</td><td>5</td></tr><tr><td>3</td><td>11</td><td>7</td></tr><tr><td>4</td><td>14</td><td>19</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>9</td><td>9</td></tr><tr><td>7</td><td>7</td><td>4</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,5}=2.571\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=3.87\\), \\(|t|=3.87\\) > \\(t_{0.025,5}=2.571\\) → 기각.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 6"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=3.87\\) > \\(t_{0.025,5}=2.571\\)",
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=3.87\\) > \\(t_{0.025,5}=2.571\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 1,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-237",
+   "no": "N12-237",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=6\\), \\(\\bar y=12\\), \\(S_{xx}=116\\), \\(S_{xy}=10\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=0.09\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 7"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.09",
+   "num": 0.09,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-238",
+   "no": "N12-238",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=11.48\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 7"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "11.48",
+   "num": 11.48,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-239",
+   "no": "N12-239",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=169.14\\), \\(\\hat\\sigma^2=169.14/7=24.16\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 7"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "24.16",
+   "num": 24.16,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-240",
+   "no": "N12-240",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> Predict \\(\\hat y\\) at \\(x=5\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> \\(x=5\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 5=11.91\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 7"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "11.91",
+   "num": 11.91,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-241",
+   "no": "N12-241",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.01\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 7"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.01",
+   "num": 0.01,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-242",
+   "no": "N12-242",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,7}=2.365\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>6</td><td>4</td></tr><tr><td>2</td><td>7</td><td>12</td></tr><tr><td>3</td><td>12</td><td>11</td></tr><tr><td>4</td><td>2</td><td>7</td></tr><tr><td>5</td><td>10</td><td>11</td></tr><tr><td>6</td><td>9</td><td>19</td></tr><tr><td>7</td><td>4</td><td>17</td></tr><tr><td>8</td><td>3</td><td>14</td></tr><tr><td>9</td><td>1</td><td>13</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,7}=2.365\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=0.19\\), \\(|t|=0.19\\) < \\(t_{0.025,7}=2.365\\) → 기각 못 함.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 7"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=0.19\\) < \\(t_{0.025,7}=2.365\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=0.19\\) < \\(t_{0.025,7}=2.365\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 2,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-243",
+   "no": "N12-243",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=10\\), \\(\\bar y=10\\), \\(S_{xx}=114\\), \\(S_{xy}=112\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=0.98\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 8"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.98",
+   "num": 0.98,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-244",
+   "no": "N12-244",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=0.18\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 8"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.18",
+   "num": 0.18,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-245",
+   "no": "N12-245",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=67.96\\), \\(\\hat\\sigma^2=67.96/7=9.71\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 8"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "9.71",
+   "num": 9.71,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-246",
+   "no": "N12-246",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> Predict \\(\\hat y\\) at \\(x=4\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> \\(x=4\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 4=4.11\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 8"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "4.11",
+   "num": 4.11,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-247",
+   "no": "N12-247",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.62\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 8"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.62",
+   "num": 0.62,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-248",
+   "no": "N12-248",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,7}=2.365\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>13</td><td>20</td></tr><tr><td>2</td><td>14</td><td>13</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>11</td><td>10</td></tr><tr><td>5</td><td>15</td><td>13</td></tr><tr><td>6</td><td>10</td><td>9</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>6</td></tr><tr><td>9</td><td>9</td><td>7</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,7}=2.365\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=3.37\\), \\(|t|=3.37\\) > \\(t_{0.025,7}=2.365\\) → 기각.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 8"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=3.37\\) > \\(t_{0.025,7}=2.365\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance",
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=3.37\\) > \\(t_{0.025,7}=2.365\\)"
+   ],
+   "ans": 3,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-249",
+   "no": "N12-249",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> Fit \\(y=\\beta_0+\\beta_1x\\) by least squares. Find \\(\\hat\\beta_1\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> 최소제곱 직선 \\(y=\\beta_0+\\beta_1x\\)을 구하시오. \\(\\hat\\beta_1\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\bar x=6\\), \\(\\bar y=13\\), \\(S_{xx}=120\\), \\(S_{xy}=0\\)이므로 \\(\\hat\\beta_1=S_{xy}/S_{xx}=0.00\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 9"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.00",
+   "num": 0.0,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b1",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-250",
+   "no": "N12-250",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> Find \\(\\hat\\beta_0\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> \\(\\hat\\beta_0\\)을 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=13.00\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 9"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "13.00",
+   "num": 13.0,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.ls",
+    "depth": 2,
+    "family": "fw12_b0",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-251",
+   "no": "N12-251",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> Find \\(\\hat\\sigma^2=SSE/(n-2)\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> \\(\\hat\\sigma^2=SSE/(n-2)\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(SSE=S_{yy}-\\hat\\beta_1S_{xy}=220.00\\), \\(\\hat\\sigma^2=220.00/7=31.43\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 9"
+    ]
+   ],
+   "topic": "c12_fit",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "31.43",
+   "num": 31.43,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_fit.sig",
+    "depth": 2,
+    "family": "fw12_s2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-252",
+   "no": "N12-252",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> Predict \\(\\hat y\\) at \\(x=11\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> \\(x=11\\)일 때 \\(\\hat y\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(\\hat y=\\hat\\beta_0+\\hat\\beta_1\\cdot 11=13.00\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 9"
+    ]
+   ],
+   "topic": "c12_pred",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "13.00",
+   "num": 13.0,
+   "tol": 0.02,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_pred.fitted",
+    "depth": 2,
+    "family": "fw12_pred",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-253",
+   "no": "N12-253",
+   "chapter": "N12",
+   "kind": "short",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> Compute \\(R^2\\) (2 decimal places).",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> \\(R^2\\)를 소수 둘째 자리까지 구하시오.",
+   "s": "<p>\\(R^2=S_{xy}^2/(S_{xx}S_{yy})=0.00\\).</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 9"
+    ]
+   ],
+   "topic": "c12_r2",
+   "tags": [
+    "연습문제"
+   ],
+   "a": "0.00",
+   "num": 0.0,
+   "tol": 0.01,
+   "ph": "숫자만 입력",
+   "strict": true,
+   "dx": {
+    "facet": "c12_r2.def",
+    "depth": 2,
+    "family": "fw12_r2",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
+  },
+  {
+   "ext_id": "N12-254",
+   "no": "N12-254",
+   "chapter": "N12",
+   "kind": "mc",
+   "star": false,
+   "q": "Data for simple linear regression (n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> Test \\(H_0:\\beta_1=0\\) vs \\(H_1:\\beta_1\\neq 0\\) at \\(\\alpha=0.05\\) with \\(t_{0.025,7}=2.365\\). What is the conclusion?",
+   "q_sub": "단순선형회귀 자료(n=9): <table><tr><th>i</th><th>\\(x_i\\)</th><th>\\(y_i\\)</th></tr><tr><td>1</td><td>1</td><td>16</td></tr><tr><td>2</td><td>12</td><td>9</td></tr><tr><td>3</td><td>10</td><td>10</td></tr><tr><td>4</td><td>5</td><td>19</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>8</td><td>17</td></tr><tr><td>7</td><td>9</td><td>16</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>18</td></tr></table> \\(H_0:\\beta_1=0\\) 대 \\(H_1:\\beta_1\\neq 0\\)을 \\(\\alpha=0.05\\), \\(t_{0.025,7}=2.365\\)로 검정하시오. 결론은?",
+   "s": "<p>\\(t=\\hat\\beta_1/\\mathrm{s.e.}(\\hat\\beta_1)=0.00\\), \\(|t|=0.00\\) < \\(t_{0.025,7}=2.365\\) → 기각 못 함.</p>",
+   "src": [
+    [
+     "EX12",
+     "연습(새 자료) 회귀 9"
+    ]
+   ],
+   "topic": "c12_infer",
+   "tags": [
+    "연습문제"
+   ],
+   "opts": [
+    "Do not reject \\(H_0:\\beta_1=0\\): \\(|t|=0.00\\) < \\(t_{0.025,7}=2.365\\)",
+    "Reject \\(H_0:\\beta_1=0\\): \\(|t|=0.00\\) < \\(t_{0.025,7}=2.365\\)",
+    "Reject \\(H_0\\) because \\(R^2>0\\)",
+    "The test cannot be done without the error variance"
+   ],
+   "ans": 0,
+   "dx": {
+    "facet": "c12_infer.test",
+    "depth": 3,
+    "family": "fw12_t",
+    "role": "iso",
+    "delta": [
+     "surface",
+     "다른 자료로 같은 질문"
+    ]
+   }
   }
  ]
 }
