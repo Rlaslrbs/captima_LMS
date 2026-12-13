@@ -3,7 +3,7 @@
    - 스크롤 가장자리: 글이 바 밑으로 지나가면 html.lq-scrolled → 화면 위 띠가 흐려진다
    - 빛: 마우스 · 손가락이 닿은 자리(--mx · --my)에서 유리 테두리가 더 밝게 빛난다
    - 굴절: Chrome 계열에서, 유리 크기에 맞춘 렌즈 지도(SVG)로 가장자리 띠에서 뒤가 휘게 한다 (--lq-lens).
-     글자가 유리 가장자리에 닿는 순간부터 안으로 끌려 들듯 늘어나며 휘고, 가운데는 그대로 비친다 */
+     애플 리퀴드 글라스 화면 녹화를 프레임마다 재서 맞췄다: 띠에서는 안쪽 뒤가 거울처럼 뒤집혀 비치고, 가운데는 그대로 비친다 */
 const root = document.documentElement;
 const GLASS = ".top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet";
 
@@ -56,7 +56,7 @@ document.addEventListener("pointerdown", track, { passive: true });
 document.addEventListener("touchstart", () => { }, { passive: true });   // iOS Safari가 누르는 동안(:active) 단추를 부풀리게
 
 /* ---- 굴절 렌즈: backdrop-filter에 SVG 필터를 거는 것은 Chrome 계열만 된다.
-   뒤가 움직일 때마다 다시 계산하지만 바 두세 개의 가장자리 띠뿐이라 가벼워서 폰에서도, 문제를 넘기는 동안에도 켜 둔다 ---- */
+   뒤가 움직일 때마다 다시 계산하지만 바 두세 개의 가장자리 띠뿐이라 가벼워서 폰에서도, 스크롤 · 문제를 넘기는 동안에도 켜 둔다 ---- */
 const chromium = !!navigator.userAgentData?.brands?.some(b => b.brand === "Chromium");
 if (chromium) {
   const NS = "http://www.w3.org/2000/svg";
@@ -67,13 +67,14 @@ if (chromium) {
   const lenses = new Map();   // 유리 → { id, f(필터), img(렌즈 지도), map(지도 → 휘는 정도), key(크기) }
   let n = 0;
 
-  // 렌즈 지도: 위에서 내려다본 유리판. 가운데(평평한 곳)는 그대로 두고, 둥근 가장자리 띠(b)에서만 휜다.
-  // 띠 맨 바깥 줄은 제자리를 비춰 유리 밖 글자와 끊기지 않고(닿는 순간부터 보인다), 그 안쪽은 가장자리 쪽 뒤를 끌어와 늘여 보여 준다
-  // → 유리에 닿은 글자가 안으로 빨려 들듯 늘어나며 휘고, 띠 안쪽 끝에서 다시 제자리로 돌아온다 (접히거나 사라지는 곳이 없다).
-  // 끌어오는 양: 띠 안 깊이 u(바깥 0 ~ 안쪽 1)에서 b·K·u·(1−u)². 맨 바깥에서 1/(1−K)배(10배)로 늘고, u = 1/3에서 가장 멀리(b·4K/27) 끌어온다.
-  // 빨강 = 가로, 초록 = 세로로 얼마나 끌어올지
-  const band = r => Math.max(6, Math.min(r * .65, 20));
-  const K = .9, FAR = 4 * K / 27;
+  // 렌즈 지도: 애플 리퀴드 글라스(검색 알약 · 둥근 단추) 화면 녹화를 프레임마다 재서 맞춘 모양 (2026-12-13).
+  // 가운데는 그대로 비치고, 둥근 가장자리 띠(b = 반지름 × 0.44)에서만 휜다. 가장자리에서 d만큼 들어온 점은
+  // 가운데 쪽으로 Δ(d) = 1.25b·(1 − d/b)^1.6 떨어진 뒤를 비춘다 (영상에서 잰 값: 반지름 48 → 띠 21, 가장자리 줄은 26 안쪽을 비춘다)
+  // → 띠 바깥 2/3에서는 안쪽 뒤가 거울처럼 뒤집혀 비치고, 그 경계에서 늘어난 줄이 생긴다(볼록한 가장자리가 상을 뒤집는다).
+  //   스크롤로 글자 · 그림이 바 밑으로 들어오면 띠 안쪽 끝에서 늘어나며 나타나 바로 선 상과 뒤집힌 상으로 갈라지고, 나갈 때는 거꾸로.
+  //   늘 안쪽만 비추므로 유리 상자 밖을 읽을 필요가 없다. 빨강 = 가로, 초록 = 세로로 얼마나 옮겨 비출지
+  const band = r => Math.max(5, Math.min(r * .44, 18));
+  const PULL = 1.25, POW = 1.6;
   const lensMap = (w, h, r) => {
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const g = c.getContext("2d"), im = g.createImageData(w, h), D = im.data;
@@ -87,8 +88,8 @@ if (chromium) {
         let nx = 0, ny = 0;   // 바깥(가장자리) 쪽
         if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); nx = qx / l * Math.sign(qx0); ny = qy / l * Math.sign(qy0); }
         else if (qx > qy) nx = Math.sign(qx0); else ny = Math.sign(qy0);
-        const u = -sd / b, m = u * (1 - u) * (1 - u) * K / FAR;   // 0 ~ 1
-        dx = nx * m; dy = ny * m;
+        const m = Math.pow(1 + sd / b, POW);   // 가장자리 1 → 띠 안쪽 끝 0
+        dx = -nx * m; dy = -ny * m;            // 가운데 쪽 뒤를 비춘다
       }
       const i = (y * w + x) * 4;
       D[i] = 128 + dx * 127; D[i + 1] = 128 + dy * 127; D[i + 2] = 128; D[i + 3] = 255;
@@ -104,7 +105,7 @@ if (chromium) {
     if (L.key !== key) {
       L.key = key;
       L.img.setAttribute("href", lensMap(w, h, r)); L.img.setAttribute("width", w); L.img.setAttribute("height", h);
-      L.map.setAttribute("scale", (2 * FAR * band(r)).toFixed(2));   // 지도 값 1 = 가장 멀리 끌어오는 거리(b·4K/27)
+      L.map.setAttribute("scale", (2 * PULL * band(r)).toFixed(2));   // 지도 값 1 = 가장자리 줄이 비추는 거리(1.25b)
     }
     el.style.setProperty("--lq-lens", `url(#${L.id})`);
   };
