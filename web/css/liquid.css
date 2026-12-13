@@ -2,18 +2,18 @@
    app.css · glass.css · calm.css 위에 덮어쓴다(맨 뒤에 와야 한다). index.html에서 이 줄과 liquid.js 줄을 빼면 예전 유리로 돌아간다.
    글이 놓이는 면(문제 카드 · 과목 타일)은 calm.css 그대로 둔다. 애플도 유리는 조작하는 층에만 쓴다.
    기본(마이페이지 막대 "맑게")은 바로 위에서 내려다본 맑은 유리판이다
-   - 가운데는 색도 흐림도 없이 뒤가 그대로 보이고, 가장자리 띠에서만 굴절한다. 글자가 유리에 닿는 순간부터 안으로 끌려 들듯 늘어나며 휜다
-     (Chrome 계열은 liquid.js의 SVG 렌즈 지도로 뒤가 실제로 휘고, Safari 등은 가장자리 빛 · 그늘로 두께만 보인다)
+   - 가운데는 색도 흐림도 없이 뒤가 그대로 보이고, 가장자리 띠에서만 굴절한다. 띠에서는 안쪽 뒤가 거울처럼 뒤집혀 비친다
+     (애플 화면 녹화를 프레임마다 재서 맞춘 모양. Chrome 계열은 liquid.js의 SVG 렌즈 지도로 뒤가 실제로 휘고, Safari 등은 가장자리 빛 · 그늘로 두께만 보인다)
    - 바 위 글자는 둘레에 바탕색 번짐을 둘러, 뒤가 비쳐도 읽힌다
    - 글 위에 뜨는 메뉴 · 창 · 시트 · 알림은 읽어야 하니 살짝 흐리게 둔다
-   막대를 "진하게" 쪽으로 밀면 iOS 27처럼 색 농도와 흐림이 함께 늘고, 글이 바 밑으로 지나갈 때 화면 가장자리 띠도 흐려진다.
+   막대를 "진하게" 쪽으로 밀면 iOS 27처럼 흰 막과 흐림이 함께 늘고(가운데쯤이 영상 속 애플 유리: 흰 막 45% · 흐림 1.5px), 글이 바 밑으로 지나갈 때 화면 가장자리 띠도 흐려진다.
    투명도 줄이기 · 대비 높이기 설정을 따른다 */
 
 :root{
   --lq-t:calc(var(--lg-v,0) / 100);              /* 0 = 가장 맑게(맑은 유리판), 1 = 가장 진하게 */
   --lq-tint:255,255,255;                          /* 유리 색 */
   --lq-a:calc(.88 * var(--lq-t));                 /* 바 · 단추: 맑게에서는 색이 전혀 없다 */
-  --lq-blur:calc(24px * var(--lq-t));             /* 바 · 단추: 맑게에서는 흐림도 없다 */
+  --lq-blur:calc(3px * var(--lq-t));              /* 바 · 단추: 맑게에서는 흐림도 없다. 애플 유리처럼 진하게여도 뒤 모양이 보일 만큼만 */
   --lq-sat:calc(100% + 85% * var(--lq-t)); --lq-bri:calc(1 + .05 * var(--lq-t));
   --lq-a-read:calc(.32 + .62 * var(--lq-t));      /* 글 위에 뜨는 메뉴 · 창 · 시트: 맑게에서도 뒤 글자가 얼룩으로 비치지 않을 만큼만 */
   --lq-blur-read:calc(22px + 12px * var(--lq-t));
@@ -140,7 +140,7 @@
 html.lq-scrolled .lq-edge.t,html.fx-has-bar .lq-edge.b{opacity:var(--lq-t);visibility:visible;transition-delay:0s}
 html.spot .lq-edge{opacity:0;visibility:hidden}
 
-/* 화면 · 문제를 넘기는 동안에도 굴절은 그대로: 글자가 바에 닿는 순간 늘 휜다 (glass.css의 같은 규칙이 흐림을 3px로 바꾸던 것을 되돌린다) */
+/* 화면 · 문제를 넘기는 동안에도 굴절은 그대로: 스크롤할 때처럼 뒤가 렌즈 띠를 지나며 휜다 (glass.css의 같은 규칙이 흐림을 3px로 바꾸던 것을 되돌린다) */
 html.fx-moving :is(.top,.fx-bar){
   -webkit-backdrop-filter:blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri));backdrop-filter:var(--lq-lens,) blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri))}
 html.fx-moving .nudge{-webkit-backdrop-filter:blur(var(--lq-blur-read)) saturate(170%);backdrop-filter:blur(var(--lq-blur-read)) saturate(170%)}
