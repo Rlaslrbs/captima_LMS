@@ -168,7 +168,7 @@
 
 /* 첫 소개 화면의 예시 리포트: 소개 화면은 늘 어두운 바탕이라 어두운 색으로 */
 .onb-ins { overflow: hidden; --sheet: #2c2c2e; --ink: #f5f5f7; --muted: #98989d; --line: rgba(255,255,255,.1); --fill: rgba(118,118,128,.24); --fill2: rgba(118,118,128,.16);
-  --ok: #30d158; --red: #ff453a; --hl: #ffd60a; --hl-ink: #ffd60a; --ins-glass: color-mix(in srgb, #2c2c2e 72%, transparent);
+  --ok: #30d158; --red: #ff6961; --hl: #ffd60a; --hl-ink: #ffd60a; --ins-glass: color-mix(in srgb, #2c2c2e 72%, transparent);
   --ins-rim: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06); color: var(--ink);
   --d1t: var(--d1); --d2t: var(--d2); --d3t: var(--d3); --d4t: var(--d4); }
 .onb-ins .ins-scope { margin-bottom: 4px; }
