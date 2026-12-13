@@ -5,7 +5,7 @@
    - 굴절: Chrome 계열에서, 유리 크기에 맞춘 렌즈 지도(SVG)로 가장자리 띠에서 뒤가 휘게 한다 (--lq-lens).
      애플 리퀴드 글라스 화면 녹화를 프레임마다 재서 맞췄다: 띠에서는 안쪽 뒤가 거울처럼 뒤집혀 비치고, 가운데는 그대로 비친다 */
 const root = document.documentElement;
-const GLASS = ".top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet";
+const GLASS = ".top,.fx-bar,.toast,.nudge,.spot-btn,.pm,.dialog,.bsheet,.onb-header,.onb-tile";
 
 /* ---- 스크롤 가장자리 띠 (위 · 아래) ---- */
 for (const s of ["t", "b"]) {
@@ -122,8 +122,8 @@ if (chromium) {
     ro.observe(el);
   };
   const unwatch = el => { const L = lenses.get(el); if (!L) return; ro.unobserve(el); L.f.remove(); lenses.delete(el); };
-  // 떠 있는 바 · 버튼만: 위쪽 바, 탐조등 버튼, 문제 화면의 아래 이동 바(focus.js가 body에 붙였다 뗀다)
-  const LENS = ".top,.spot-btn,.fx-bar";
+  // 떠 있는 바 · 버튼만: 위쪽 바, 탐조등 버튼, 문제 화면의 아래 이동 바(focus.js가 body에 붙였다 뗀다), 첫 방문 소개 화면의 위쪽 바(소개 화면째 붙었다 떨어진다)
+  const LENS = ".top,.spot-btn,.fx-bar,.onb-header";
   const each = (el, f) => { if (el.nodeType !== 1) return; if (el.matches(LENS)) f(el); el.querySelectorAll(LENS).forEach(f); };
   document.querySelectorAll(LENS).forEach(watch);
   new MutationObserver(ms => ms.forEach(m => {
