@@ -1,19 +1,19 @@
 /* iOS 27 리퀴드 글라스 — 떠 있는 층(위쪽 바 · 아래 이동 바 · ⋯ 메뉴 · 창 · 시트 · 알림 · 탐조등 버튼)만 유리로 만든다.
    app.css · glass.css · calm.css 위에 덮어쓴다(맨 뒤에 와야 한다). index.html에서 이 줄과 liquid.js 줄을 빼면 예전 유리로 돌아간다.
    글이 놓이는 면(문제 카드 · 과목 타일)은 calm.css 그대로 둔다. 애플도 유리는 조작하는 층에만 쓴다.
-   기본(마이페이지 막대 가운데)은 제미나이 입력창 기준 사진에 맞춘 유리다 (_참고/리퀴드글라스_기준사진/분석.md): 흰 막 76% · 흐림 1.6px.
+   기본(마이페이지 막대 가운데)은 제미나이 입력창 기준 사진에 맞춘 유리다 (_참고/리퀴드글라스_기준사진/분석.md): 막 76% · 흐림 0.8px (기준 사진은 2배 화면 캡처라 사진의 σ 1.6px이 화면 0.8px이다).
    - 가장자리 띠에서만 굴절한다. 띠에서는 안쪽 뒤가 거울처럼 뒤집혀 비친다
      (기준 사진을 픽셀로 재서 맞춘 모양. Chrome 계열은 liquid.js의 SVG 렌즈 지도로 뒤가 실제로 휘고, Safari 등은 가장자리 빛 · 그늘로 두께만 보인다)
    - 바 위 글자는 둘레에 바탕색 번짐을 둘러, 뒤가 비쳐도 읽힌다
    - 글 위에 뜨는 메뉴 · 창 · 시트 · 알림은 읽어야 하니 살짝 흐리게 둔다
    막대는 이 기본값(가운데, 50)을 중심으로 양옆에 있다: "맑게" 쪽으로 밀면 막과 흐림이 함께 줄고, "진하게" 쪽으로 밀면 iOS 27처럼 늘어난다.
-   글이 바 밑으로 지나갈 때 화면 가장자리 띠도 같은 비율로 흐려진다(막대가 0이면 안 흐려짐). 투명도 줄이기 · 대비 높이기 설정을 따른다 */
+   화면 가장자리 흐림 띠는 막대가 가운데(50)보다 진할 때만 켜진다. 투명도 줄이기 · 대비 높이기 설정을 따른다 */
 
 :root{
   --lq-t:calc(var(--lg-v,0) / 100);              /* 0 = 가장 맑게(맑은 유리판), 1 = 가장 진하게 */
-  --lq-tint:255,255,255;                          /* 유리 색 */
+  --lq-tint:255,255,255;                          /* 유리 색 (글 위에 뜨는 메뉴 · 창 · 시트) */
   --lq-a:calc(.55 + .42 * var(--lq-t));           /* 바 · 단추: 50(기본)에서 흰 막 76%(기준 사진), 0에서 55%, 100에서 97% */
-  --lq-blur:calc(.6px + 2px * var(--lq-t));       /* 바 · 단추: 50(기본)에서 흐림 1.6px(기준 사진 σ), 0에서 .6px, 100에서 2.6px */
+  --lq-blur:calc(.3px + 1px * var(--lq-t));       /* 바 · 단추: 50(기본)에서 흐림 .8px(기준 사진 σ 1.6 ÷ 2), 0에서 .3px, 100에서 1.3px */
   --lq-sat:calc(100% + 85% * var(--lq-t)); --lq-bri:calc(1 + .05 * var(--lq-t));
   --lq-a-read:calc(.32 + .62 * var(--lq-t));      /* 글 위에 뜨는 메뉴 · 창 · 시트: 맑게에서도 뒤 글자가 얼룩으로 비치지 않을 만큼만 */
   --lq-blur-read:calc(22px + 12px * var(--lq-t));
@@ -24,6 +24,10 @@
   --lq-shade:rgba(20,25,45,.1);                   /* 아래 가장자리 안쪽 그늘 */
   --lq-edge:rgba(0,0,0,.09); --lq-edge-w:.5px;    /* 바깥 옅은 회색 선 (기준 사진: rgba(0,0,0,.08~.1)) */
   --lq-drop:0 4px 16px rgba(30,35,70,.07);
+  --lq-bar-tint:239,239,236;                      /* 바 · 단추 막 색 = 바탕(--paper #efefec): 기준 사진처럼 바탕과 거의 같게 */
+  --lq-bar-lo:rgba(255,255,255,.9);               /* 아래 가장자리도 위처럼 흰 선 */
+  --lq-bar-shade:transparent;
+  --lq-bar-drop:0 10px 12px -10px rgba(0,0,0,.05);   /* 그림자는 아래로만 옅게 */
   --lq-spec:#fff; --lq-spec-2:rgba(255,255,255,.4);   /* 빛 테두리: 가장 밝은 곳 · 중간 */
   --lq-halo:0 0 2px var(--paper),0 0 8px var(--paper);   /* 맑은 유리 위 글자 둘레 번짐 */
   --lq-pill:var(--fill); --lq-pill-up:rgba(255,255,255,.6);   /* 위쪽 바에서 고른 칸 렌즈 · 움직이는 동안 */
@@ -40,6 +44,7 @@
   --lq-tint:44,44,50; --lq-a:calc(.55 + .42 * var(--lq-t)); --lq-a-read:calc(.36 + .58 * var(--lq-t)); --lq-bri:1;   /* 라이트와 같은 세기(50에서 76%) */
   --lq-hi:rgba(255,255,255,.26); --lq-lo:rgba(255,255,255,.08); --lq-ring:rgba(255,255,255,.1); --lq-glow:rgba(255,255,255,.08); --lq-shade:rgba(0,0,0,.35);
   --lq-edge:rgba(0,0,0,.6); --lq-drop:0 6px 20px rgba(0,0,0,.35);
+  --lq-bar-tint:44,44,50; --lq-bar-lo:rgba(255,255,255,.08); --lq-bar-shade:rgba(0,0,0,.35); --lq-bar-drop:0 6px 20px rgba(0,0,0,.35);
   --lq-spec:rgba(255,255,255,.6); --lq-spec-2:rgba(255,255,255,.12);
   --lq-pill-up:rgba(255,255,255,.2); --lq-seg-hi:rgba(255,255,255,.12);
 }}
@@ -47,6 +52,7 @@
   --lq-tint:44,44,50; --lq-a:calc(.55 + .42 * var(--lq-t)); --lq-a-read:calc(.36 + .58 * var(--lq-t)); --lq-bri:1;   /* 라이트와 같은 세기(50에서 76%) */
   --lq-hi:rgba(255,255,255,.26); --lq-lo:rgba(255,255,255,.08); --lq-ring:rgba(255,255,255,.1); --lq-glow:rgba(255,255,255,.08); --lq-shade:rgba(0,0,0,.35);
   --lq-edge:rgba(0,0,0,.6); --lq-drop:0 6px 20px rgba(0,0,0,.35);
+  --lq-bar-tint:44,44,50; --lq-bar-lo:rgba(255,255,255,.08); --lq-bar-shade:rgba(0,0,0,.35); --lq-bar-drop:0 6px 20px rgba(0,0,0,.35);
   --lq-spec:rgba(255,255,255,.6); --lq-spec-2:rgba(255,255,255,.12);
   --lq-pill-up:rgba(255,255,255,.2); --lq-seg-hi:rgba(255,255,255,.12);
 }
@@ -58,6 +64,8 @@
   backdrop-filter:var(--lq-lens,) blur(var(--lq-blur)) saturate(var(--lq-sat)) brightness(var(--lq-bri));
   box-shadow:inset 0 1px 0 var(--lq-hi),inset 0 -1px 0 var(--lq-lo),inset 0 0 0 1px var(--lq-ring),inset 0 0 12px -2px var(--lq-glow),inset 0 -3px 5px -3px var(--lq-shade),
     0 0 0 var(--lq-edge-w) var(--lq-edge),var(--lq-drop)}
+/* 바 · 단추(렌즈를 받는 것)만 기준 사진 값: 바탕색 막 · 아래 흰 선 · 아래로만 옅은 그림자. 메뉴 · 창 · 시트는 위 값 그대로 */
+.top,.fx-bar,.spot-btn{--lq-tint:var(--lq-bar-tint);--lq-lo:var(--lq-bar-lo);--lq-shade:var(--lq-bar-shade);--lq-drop:var(--lq-bar-drop)}
 /* 글 위에 뜨는 것: 살짝 흐리게 (뒤 글자가 비쳐 겹쳐 보이지 않게) */
 .pm,.dialog,.bsheet,.sh-card,.nudge{background:rgba(var(--lq-tint),var(--lq-a-read));
   -webkit-backdrop-filter:blur(var(--lq-blur-read)) saturate(170%);backdrop-filter:blur(var(--lq-blur-read)) saturate(170%)}
@@ -130,14 +138,15 @@
 @keyframes lq-pop{from{transform:scale(.92)}}
 
 /* ── 스크롤 가장자리: 글이 위쪽 바 밑으로 지나가면 화면 위 띠가 고르게 흐려진다. 문제 화면에서는 아래 이동 바 뒤도.
-   막대를 진하게 쪽으로 밀수록 나타난다 (맑게에서는 없다: 뒤가 그대로 보이게) ── */
+   막대가 가운데(50)보다 진할 때만 나타난다 (기본에서는 없다: 바 너머와 바로 옆 글이 또렷하게) ── */
 .lq-edge{position:fixed;left:0;right:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s;
-  -webkit-backdrop-filter:blur(calc(6px * var(--lq-t))) saturate(calc(100% + 50% * var(--lq-t)));backdrop-filter:blur(calc(6px * var(--lq-t))) saturate(calc(100% + 50% * var(--lq-t)))}
+  --lq-te:max(0,calc(var(--lq-t) * 2 - 1));      /* 띠의 세기: 50 이하 0, 100에서 1 */
+  -webkit-backdrop-filter:blur(calc(6px * var(--lq-te))) saturate(calc(100% + 50% * var(--lq-te)));backdrop-filter:blur(calc(6px * var(--lq-te))) saturate(calc(100% + 50% * var(--lq-te)))}
 .lq-edge.t{top:0;height:calc(var(--barh) + 34px);z-index:59;background:linear-gradient(color-mix(in srgb,var(--paper) 78%,transparent),transparent);
   -webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
 .lq-edge.b{bottom:0;height:calc(104px + env(safe-area-inset-bottom,0px));z-index:49;background:linear-gradient(to top,color-mix(in srgb,var(--paper) 78%,transparent),transparent);
   -webkit-mask-image:linear-gradient(to top,#000 45%,transparent);mask-image:linear-gradient(to top,#000 45%,transparent)}
-html.lq-scrolled .lq-edge.t,html.fx-has-bar .lq-edge.b{opacity:var(--lq-t);visibility:visible;transition-delay:0s}
+html.lq-scrolled .lq-edge.t,html.fx-has-bar .lq-edge.b{opacity:var(--lq-te);visibility:visible;transition-delay:0s}
 html.spot .lq-edge{opacity:0;visibility:hidden}
 
 /* 화면 · 문제를 넘기는 동안에도 굴절은 그대로: 스크롤할 때처럼 뒤가 렌즈 띠를 지나며 휜다 (glass.css의 같은 규칙이 흐림을 3px로 바꾸던 것을 되돌린다) */
