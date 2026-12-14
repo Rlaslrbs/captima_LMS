@@ -18,8 +18,9 @@ body{letter-spacing:-.011em}
 .big,.sum b,.eb-d b,.sline .sl-n b{font-weight:760;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
 :root{
-  /* 유리 불투명도: 마이페이지 막대(--lg-v 0~100, 기본 0 = 가장 맑게)로 조절. 50 = ×1, 0 = 가장 맑게(×0.35), 100 = 거의 불투명(×3) */
-  --lg-v:0; --lg-k:calc(.35 + min(var(--lg-v), 50) * .013 + max(var(--lg-v) - 50, 0) * .04);
+  /* 유리 불투명도: 마이페이지 막대(--lg-v 0~100, 기본 50 = 기준 사진)로 조절. 50 = ×1, 0 = 가장 맑게(×0.35), 100 = 거의 불투명(×3)
+     (--lg-k는 이 파일의 옛 유리 표면식에만 쓰이고 지금은 전부 calm.css · liquid.css가 덮어써서 안 보인다. --lg-v 자체는 liquid.css의 --lq-t가 그대로 쓴다) */
+  --lg-v:50; --lg-k:calc(.35 + min(var(--lg-v), 50) * .013 + max(var(--lg-v) - 50, 0) * .04);
   /* 라이트 모드 흰색: 순백(#fff) 대신 아주 살짝 따뜻하고 낮은 흰색으로 눈부심을 줄인다 */
   --paper:#efefec; --sheet:#f9f9f6;
   --lg-card:rgba(249,249,246,min(1,calc(.66 * var(--lg-k))));
@@ -109,12 +110,12 @@ body:has(> #view.v-home),body:has(> #view.v-course){--logo-a:0;--lg-card-glass:r
 /* 과목 배지: 색 유리 구슬 */
 .badge{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%),linear-gradient(145deg,color-mix(in srgb,var(--bc) 78%,#fff),var(--bc));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.12),0 4px 12px color-mix(in srgb,var(--c,#06c) 30%,transparent)}
 
-/* ── 빛의 굴절: 떠 있는 유리는 뒤(로고 · 빛)를 살짝 휘게 + 덜 흐리게 해서 굴절이 보이게 ──
-   backdrop-filter는 var() 없이 값을 그대로 써야 url()을 모르는 브라우저(Safari 등)가 앞 줄의 보통 유리로 남는다.
+/* ── 이 블록의 배경 · backdrop-filter는 아래 두 곳에서 전부 덮어써서 지금은 안 보인다(기준 사진에는 무지개 분산이 없어서 뺐다):
+   .top·.sh-card·.pm·.dialog·.fx-bar·.nudge는 liquid.css가, .onb-card는 더 안 쓰는 클래스라 애초에 안 그려진다.
    위 가장자리에서 들어온 빛(정반사)을 얇은 그라데이션으로 얹는다. */
 .top,.sh-card,.pm,.onb-card,.dialog,.fx-bar,.nudge{
   background:linear-gradient(160deg,var(--lg-spec),transparent 38%),var(--lg-chrome);
-  backdrop-filter:url(#lg-refract) blur(3px) saturate(190%) brightness(1.05)}
+  backdrop-filter:blur(3px) saturate(190%) brightness(1.05)}
 .sh-card{background:linear-gradient(160deg,var(--lg-spec),transparent 38%),var(--lg-card-hi)}
 /* 굴절(SVG)은 뒤가 움직일 때마다 다시 계산해서 비싸다. 손가락 화면(폰·태블릿)에서는 보통 유리로 */
 @media (hover:none),(pointer:coarse){ .top,.sh-card,.pm,.onb-card,.dialog,.fx-bar,.nudge{backdrop-filter:blur(3px) saturate(190%) brightness(1.05)} }
@@ -123,10 +124,11 @@ body:has(> #view.v-home),body:has(> #view.v-course){--logo-a:0;--lg-card-glass:r
   :root{--lg-card-glass:rgba(249,249,246,min(1,calc(.24 * var(--lg-k))))}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lg-card-glass:rgba(40,40,48,min(1,calc(.24 * var(--lg-k))))}}
   :root[data-theme="dark"]{--lg-card-glass:rgba(40,40,48,min(1,calc(.24 * var(--lg-k))))}
+  /* 이 블록도 calm.css · insight.css가 다 flat(backdrop-filter:none)으로 덮어써서 지금은 안 보인다(기준 사진에 무지개 분산이 없어서 뺐다) */
   .course,.hc,.ctile,.next-up,.resume-big,.exam-big,.overall,.sum,.panel,.ins-card,.sline,.review{
     background:linear-gradient(160deg,var(--lg-spec),transparent 34%),var(--lg-card-glass);
     -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
-    backdrop-filter:url(#lg-refract) blur(2px) saturate(180%) brightness(1.04)}
+    backdrop-filter:blur(2px) saturate(180%) brightness(1.04)}
   .ctile.off{background:linear-gradient(160deg,var(--lg-spec),transparent 34%),rgba(255,255,255,.3)}
   /* 학년을 바꿔 타일이 미끄러지는 동안은 굴절(SVG)을 잠깐 끈다: 움직이는 타일마다 매 프레임 다시 계산해서 끊겼다. 끝나면 app.js가 클래스를 지워 다시 켠다 */
   .years.from-r .ctile,.years.from-l .ctile{backdrop-filter:blur(2px) saturate(180%) brightness(1.04)}

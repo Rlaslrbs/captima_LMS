@@ -67,14 +67,15 @@ if (chromium) {
   const lenses = new Map();   // 유리 → { id, f(필터), img(렌즈 지도), map(지도 → 휘는 정도), key(크기) }
   let n = 0;
 
-  // 렌즈 지도: 애플 리퀴드 글라스(검색 알약 · 둥근 단추) 화면 녹화를 프레임마다 재서 맞춘 모양 (2026-12-13).
-  // 가운데는 그대로 비치고, 둥근 가장자리 띠(b = 반지름 × 0.44)에서만 휜다. 가장자리에서 d만큼 들어온 점은
-  // 가운데 쪽으로 Δ(d) = 1.25b·(1 − d/b)^1.6 떨어진 뒤를 비춘다 (영상에서 잰 값: 반지름 48 → 띠 21, 가장자리 줄은 26 안쪽을 비춘다)
-  // → 띠 바깥 2/3에서는 안쪽 뒤가 거울처럼 뒤집혀 비치고, 그 경계에서 늘어난 줄이 생긴다(볼록한 가장자리가 상을 뒤집는다).
+  // 렌즈 지도: 제미나이 입력창 기준 사진을 픽셀로 재서 맞춘 모양 (2026-12-15, docs: _참고/리퀴드글라스_기준사진/분석.md).
+  // 가운데는 그대로 비치고, 둥근 가장자리 띠(b = 반지름 × 0.67)에서만 휜다. 가장자리에서 d만큼 들어온 점은
+  // 가운데 쪽으로 Δ(d) = 1.07b·(1 − d/b)^3.3 떨어진 뒤를 비춘다
+  // → 띠 바깥 0.28R(= 0.42b, 접힘 경계)에서는 안쪽 뒤가 거울처럼 뒤집혀 비치고, 그 경계에서 늘어난 줄이 생긴다(볼록한 가장자리가 상을 뒤집는다).
+  //   접힘 안쪽(0.28R~b)은 바로 선 상이 가장자리에 수직으로 커진다. 맨 가장자리 줄(d=0)은 약 0.72R 안쪽을 비춘다.
   //   스크롤로 글자 · 그림이 바 밑으로 들어오면 띠 안쪽 끝에서 늘어나며 나타나 바로 선 상과 뒤집힌 상으로 갈라지고, 나갈 때는 거꾸로.
   //   늘 안쪽만 비추므로 유리 상자 밖을 읽을 필요가 없다. 빨강 = 가로, 초록 = 세로로 얼마나 옮겨 비출지
-  const band = r => Math.max(5, Math.min(r * .44, 18));
-  const PULL = 1.25, POW = 1.6;
+  const band = r => Math.max(3, r * .67);
+  const PULL = 1.07, POW = 3.3;
   const lensMap = (w, h, r) => {
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const g = c.getContext("2d"), im = g.createImageData(w, h), D = im.data;
@@ -105,7 +106,7 @@ if (chromium) {
     if (L.key !== key) {
       L.key = key;
       L.img.setAttribute("href", lensMap(w, h, r)); L.img.setAttribute("width", w); L.img.setAttribute("height", h);
-      L.map.setAttribute("scale", (2 * PULL * band(r)).toFixed(2));   // 지도 값 1 = 가장자리 줄이 비추는 거리(1.25b)
+      L.map.setAttribute("scale", (2 * PULL * band(r)).toFixed(2));   // 지도 값 1 = 가장자리 줄이 비추는 거리(1.07b)
     }
     el.style.setProperty("--lq-lens", `url(#${L.id})`);
   };
