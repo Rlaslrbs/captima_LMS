@@ -27,7 +27,7 @@ export function mountMe(view, ctx) {
       <div class="kv"><span>화면</span><div class="seg sm" role="radiogroup" aria-label="화면 테마">${[["auto", "자동"], ["light", "라이트"], ["dark", "다크"]].map(([v, l]) =>
         `<label><input type="radio" name="theme" value="${v}" ${th === v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div></div>
       <div class="kv"><span>소개 화면</span><button type="button" class="btn sm" id="btnReplayOnboarding">다시 보기</button></div>
-      ${glassOn() ? `<div class="kv"><span>유리 효과</span><label class="glass-r">맑게<input type="range" id="glassR" min="0" max="100" step="1" value="${LS.get("glass2", 0)}" aria-label="유리 효과: 맑게에서 진하게">진하게</label></div>` : ""}
+      ${glassOn() ? `<div class="kv"><span>유리 효과</span><label class="glass-r">맑게<input type="range" id="glassR" min="0" max="100" step="1" value="${LS.get("glass2", 50)}" aria-label="유리 효과: 맑게에서 진하게">진하게</label></div>` : ""}
     </section>`;
   }
 
