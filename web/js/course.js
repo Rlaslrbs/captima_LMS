@@ -533,6 +533,7 @@ export async function mountCourse(view, route, ctx) {
     // 챕터 카드 (묶음이 있으면 묶음별로)
     const groups = []; CHS.forEach(c => { const g = c.group || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, list: [] }); G.list.push(c); });
     groups.forEach(G => {
+      if (!G.list.some(c => P.some(p => p.chapter_id === c.id))) return;      // 공개된 문제가 없는 묶음은 제목도 안 보인다
       h += `<div class="hubh">${esc(G.g || "단원별")}</div><div class="hubgrid">${G.list.map(c => {
         const list = P.filter(p => p.chapter_id === c.id); if (!list.length) return "";
         const kinds = ["ox", "mc", "short", "essay"].filter(k => list.some(p => p.kind === k)).map(k => `${KIND[k]} ${list.filter(p => p.kind === k).length}`).join(" · ");
